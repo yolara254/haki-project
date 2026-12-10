@@ -37,3 +37,9 @@ HAKI-EVAL v0.1 expects paired `reference` and `prediction` values. This corpus i
 ## Versioning
 
 Freeze a corpus release before generating predictions. Record the corpus version, code commit, prediction tool/model version, prompt and preprocessing configuration, and all exclusions in any subsequent report.
+
+## Annotation review status
+
+The v0.1 reference annotations have **not** undergone independent semantic review. They are provisional, model-authored research scaffolding prepared for pipeline development. The mechanical span/structure audit does not establish semantic correctness. Treat all reference labels as unverified until reviewed; do not describe this release as a validated gold-standard benchmark or use its scores as evidence of legal-document accuracy.
+
+The decision to proceed without reviewers is a workflow choice, not a waiver of this limitation. Any published evaluation must disclose that the references were not independently reviewed.
