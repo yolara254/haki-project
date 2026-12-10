@@ -86,3 +86,23 @@ jobs:
           name: haki-eval-ocr-baseline
           path: artifacts/haki-eval-ocr-baseline/
           if-no-files-found: error
+
+  context-extraction-analysis:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Generate independent context-cued extraction predictions
+        run: python -m tools.run_context_extraction_baseline --corpus evaluation/datasets/synthetic-kenyan-legal-seed-v0.1/synthetic-legal-documents.jsonl --output /tmp/haki-context-extraction-predictions.jsonl
+      - name: Generate exploratory error analysis
+        run: python -m tools.analyze_extraction_baseline --corpus evaluation/datasets/synthetic-kenyan-legal-seed-v0.1/synthetic-legal-documents.jsonl --predictions /tmp/haki-context-extraction-predictions.jsonl --output /tmp/haki-context-extraction-analysis.json
+      - name: Upload context extraction analysis
+        uses: actions/upload-artifact@v4
+        with:
+          name: haki-eval-context-extraction-analysis
+          path: /tmp/haki-context-extraction-analysis.json
+          if-no-files-found: error
