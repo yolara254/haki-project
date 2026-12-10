@@ -1,69 +1,81 @@
 # HAKI by YOLARA
 
-**Digital justice. Accessible legal assistance. Technology grounded in human rights.**
+**AI-enabled digital access to justice. Secure case management. Human-led legal support.**
 
-HAKI is a digital justice initiative by **Young Offenders Legal Aid and Reform Advocacy (YOLARA)**. It is designed to connect people navigating the criminal justice system with pro bono legal assistance and to explore how secure, accessible technology can reduce barriers to getting legal help.
+HAKI is an AI-enabled digital legal assistance and case-management platform developed by **Young Offenders Legal Aid and Reform Advocacy (YOLARA)** in Kenya.
 
-**Project website:** https://haki.yolara.org  
-**Organisation:** https://www.yolara.org
+HAKI brings together digital legal service delivery, secure case management and AI-assisted document intelligence to help people request legal assistance and help advocates organise, review and manage legal matters. Its technology is designed to support legal professionals—not replace their judgement or responsibility.
 
----
-
-## The challenge
-
-People navigating the criminal justice system can face significant barriers to finding legal assistance, communicating their needs and sharing the information an advocate needs to understand their matter. These barriers can be especially difficult for people who are underserved or in restricted environments.
-
-HAKI responds to this challenge by exploring practical, rights-respecting ways to make access to legal assistance more accessible and effective.
-
-## What HAKI is working towards
-
-HAKI brings together three connected areas of work:
-
-### 1. Digital access to pro bono legal assistance
-
-The HAKI initiative is designed to provide a digital pathway through which people can request legal assistance, share relevant case information and connect with legal advocates.
-
-### 2. Responsible AI for legal support
-
-HAKI explores how responsible artificial intelligence may assist legal professionals with tasks such as organising case information, reviewing documents and preparing matters. AI is intended to support—not replace—advocates. Legal judgement, advice and decisions remain the responsibility of qualified human professionals.
-
-### 3. Accessible technology in custodial settings
-
-YOLARA is exploring the feasibility of extending digital access to legal assistance into custodial settings, including through a controlled access model. This work is at the feasibility and institutional-engagement stage; it should not be understood as an operational prison deployment or an approved prison pilot.
+**Live platform:** https://haki.yolara.org  
+**Developed by:** https://www.yolara.org
 
 ---
 
-## Principles guiding the work
+## What HAKI does
 
-- **Human oversight:** Technology should strengthen professional judgement, not replace it.
-- **Privacy and confidentiality:** Sensitive legal information must be handled with care and protected against inappropriate access or disclosure.
-- **Human dignity:** People interacting with the initiative should be treated respectfully and fairly.
-- **Accessibility:** Digital services should account for the needs and circumstances of underserved users.
-- **Accountability:** The use of AI and other technologies should be explainable, reviewable and subject to appropriate safeguards.
-- **Responsible innovation:** New capabilities should be tested carefully, with attention to potential risks and unintended consequences.
+### 1. Digital legal assistance
 
-## Current stage
+HAKI provides a structured digital channel for individuals to register, submit requests for legal assistance, share case information and engage with legal representatives.
 
-HAKI is an existing digital justice initiative. Its continuing development includes work on responsible AI, privacy-conscious legal information handling and the feasibility of access in custodial environments.
+### 2. AI-assisted document intelligence
 
-The custodial component remains subject to feasibility findings, institutional engagement and the relevant approvals. Proposed capabilities are not represented here as completed or deployed.
+AI-enabled document workflows support the processing and review of legal documents, including scanned and digitally submitted materials. OCR and document analysis help turn document content into information advocates can work with.
 
-## What this repository contains
+### 3. Privacy-conscious case analysis
 
-This repository is the public project overview for HAKI. It may be used to share:
+HAKI incorporates privacy safeguards into its document-processing approach, including pseudonymisation designed to separate identifying details from information used for case analysis.
 
-- Project background, goals and public-facing updates.
-- Research and learning about digital access to justice.
-- High-level, non-sensitive design principles and reference materials.
-- Public documentation of outputs that are suitable for open sharing.
+### 4. AI-assisted case preparation
 
-It is **not** a repository for production application code, confidential legal information, personal data, security-sensitive configurations or institutional correspondence.
+AI-assisted analysis and summarisation help organise case information and support advocates in reviewing document-heavy matters. Outputs are intended to assist professional review, not to provide autonomous legal decisions.
 
-## About YOLARA
+### 5. Digital case management
+
+HAKI brings case information into a structured workspace, including case records, documents, case events, hearing information, advocate notes and progress updates.
+
+### 6. Advocate and administrative workspaces
+
+Dedicated workspaces support advocates handling assigned matters and authorised administrators overseeing case allocation and operational workflows.
+
+### 7. Access controls and accountability
+
+Role-based permissions, controlled access to sensitive case information and audit mechanisms support responsible management of legal records.
+
+---
+
+## Designed around human oversight
+
+HAKI is built on the principle that technology should strengthen access to justice while respecting privacy, confidentiality and human dignity.
+
+- **Advocate-led decisions:** AI assists with information-intensive tasks; qualified legal professionals remain responsible for legal judgement and action.
+- **Privacy by design:** Sensitive information requires safeguards throughout collection, access and processing.
+- **Accountability:** Access and operational activity are subject to appropriate controls.
+- **Accessibility:** Digital workflows aim to reduce practical barriers to seeking and managing legal assistance.
+- **Responsible innovation:** AI capabilities must be used within defined safeguards and professional oversight.
+
+---
+
+## Why HAKI matters
+
+People navigating the criminal justice system can face obstacles in finding legal assistance, communicating their circumstances, sharing documents and following the progress of their matters.
+
+HAKI addresses these challenges through a connected digital environment for legal assistance and case management, with AI-assisted document workflows intended to reduce administrative friction and support advocates handling complex information.
+
+---
+
+## Developed by YOLARA
 
 **Young Offenders Legal Aid and Reform Advocacy (YOLARA)** is a Kenyan non-profit organisation working to prevent the criminalisation of disadvantaged children and young people through access to justice, safe spaces and economic opportunities.
 
-HAKI is an initiative of YOLARA.
+HAKI is YOLARA's digital justice innovation: combining legal assistance, case-management infrastructure and responsible AI to strengthen the delivery of legal support.
+
+---
+
+## Project and technical documentation
+
+This repository shares public-facing project information and selected high-level technical and research materials. It does not contain HAKI's confidential client records, personal data, production credentials or private case documents.
+
+For the detailed public profile, see [HAKI: Platform and Capabilities](docs/HAKI-PUBLIC-PROFILE.md).
 
 ---
 
