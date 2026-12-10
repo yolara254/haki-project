@@ -1,0 +1,16 @@
+flowchart TD
+ A[Versioned synthetic reference records] --> B[Input validation]
+ B --> C[Supplied system predictions]
+ C --> D[HAKI-EVAL metrics]
+ D --> E[OCR: WER and CER]
+ D --> F[Identifier spans: precision, recall, F1]
+ D --> G[Structured fields: exact match]
+ D --> H[Direct-string privacy checks]
+ D --> I[Optional human-review rubric]
+ E --> J[Machine-readable JSON report]
+ F --> J
+ G --> J
+ H --> J
+ I --> J
+ J --> K[Researcher error analysis]
+ K --> L[Documented limitations and release]
