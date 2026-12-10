@@ -43,6 +43,26 @@ jobs:
       - name: Run illustrative CLI smoke test
         run: python -m haki_eval --input examples/illustrative_records.jsonl --output /tmp/haki-eval-report.json
 
+  extraction-analysis:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Generate independent extraction predictions
+        run: python -m tools.run_extraction_baseline --corpus evaluation/datasets/synthetic-kenyan-legal-seed-v0.1/synthetic-legal-documents.jsonl --output /tmp/haki-extraction-predictions.jsonl
+      - name: Generate exploratory error analysis
+        run: python -m tools.analyze_extraction_baseline --corpus evaluation/datasets/synthetic-kenyan-legal-seed-v0.1/synthetic-legal-documents.jsonl --predictions /tmp/haki-extraction-predictions.jsonl --output /tmp/haki-extraction-error-analysis.json
+      - name: Upload extraction analysis
+        uses: actions/upload-artifact@v4
+        with:
+          name: haki-eval-extraction-analysis
+          path: /tmp/haki-extraction-error-analysis.json
+          if-no-files-found: error
+
   ocr-baseline:
     runs-on: ubuntu-latest
     steps:
