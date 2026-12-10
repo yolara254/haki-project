@@ -5,6 +5,7 @@ on:
     paths:
       - "haki_eval/**"
       - "tests/**"
+      - "tools/**"
       - "examples/**"
       - "evaluation/datasets/**"
       - ".github/workflows/haki-eval-tests.yml"
@@ -12,6 +13,7 @@ on:
     paths:
       - "haki_eval/**"
       - "tests/**"
+      - "tools/**"
       - "examples/**"
       - "evaluation/datasets/**"
       - ".github/workflows/haki-eval-tests.yml"
