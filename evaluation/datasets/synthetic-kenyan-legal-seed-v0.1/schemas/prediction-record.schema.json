@@ -1,0 +1,50 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "HAKI-EVAL Independent Prediction Record",
+  "type": "object",
+  "required": [
+    "document_id",
+    "ocr_text",
+    "entities",
+    "fields"
+  ],
+  "properties": {
+    "document_id": {
+      "type": "string",
+      "pattern": "^SYN-DOC-[0-9]{4}$"
+    },
+    "ocr_text": {
+      "type": "string"
+    },
+    "entities": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "start",
+          "end",
+          "label"
+        ],
+        "properties": {
+          "start": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "end": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "label": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "fields": {
+      "type": "object"
+    }
+  },
+  "additionalProperties": false
+}

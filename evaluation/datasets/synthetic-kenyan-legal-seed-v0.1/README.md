@@ -32,8 +32,14 @@ The 25 records cover illustrative intake, hearing, witness, bond, property, cust
 
 ## Use with HAKI-EVAL
 
-HAKI-EVAL v0.1 expects paired `reference` and `prediction` values. This corpus intentionally has no prediction values and therefore is **not directly consumable by the v0.1 CLI**. A future adapter should take model/OCR outputs generated independently, preserve the original reference annotations, and construct paired evaluation records without modifying the gold labels.
+HAKI-EVAL v0.1 expects paired `reference` and `prediction` values. This corpus intentionally has no prediction values and therefore is **not directly consumable by the v0.1 CLI**. A future adapter should take model/OCR outputs generated independently, preserve the original reference annotations, and construct paired evaluation records without modifying the reference labels.
 
 ## Versioning
 
 Freeze a corpus release before generating predictions. Record the corpus version, code commit, prediction tool/model version, prompt and preprocessing configuration, and all exclusions in any subsequent report.
+
+## Annotation review status
+
+The v0.1 reference annotations have **not** undergone independent semantic review. They are provisional, model-authored research scaffolding prepared for pipeline development. The mechanical span/structure audit does not establish semantic correctness. Reference labels remain provisional pending independent review; do not describe this release as a validated gold-standard benchmark or use its scores as evidence of legal-document accuracy.
+
+The decision to proceed without reviewers is a workflow choice, not a waiver of this limitation. Any published evaluation must disclose that the references were not independently reviewed.
