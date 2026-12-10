@@ -23,6 +23,8 @@ def _load_records(path):
                 record = json.loads(line)
             except json.JSONDecodeError as exc:
                 raise ValueError(f"Invalid JSON on line {line_number}: {exc.msg}") from exc
+            if not isinstance(record, dict):
+                raise ValueError(f"Line {line_number} must contain a JSON object.")
             if record.get("synthetic") is not True:
                 raise ValueError(
                     f"Line {line_number} is not explicitly marked synthetic=true. "
@@ -32,11 +34,15 @@ def _load_records(path):
             missing = required - set(record)
             if missing:
                 raise ValueError(f"Line {line_number} is missing: {', '.join(sorted(missing))}")
+            if not isinstance(record["document_id"], str) or not record["document_id"].startswith("SYN-"):
+                raise ValueError(f"Line {line_number} document_id must use the SYN- prefix.")
             for section, keys in {
                 "ocr": {"reference", "prediction"},
                 "identifiers": {"reference", "prediction"},
                 "fields": {"reference", "prediction"},
             }.items():
+                if not isinstance(record[section], dict):
+                    raise ValueError(f"Line {line_number} section '{section}' must be an object.")
                 absent = keys - set(record[section])
                 if absent:
                     raise ValueError(
@@ -74,6 +80,7 @@ def evaluate(records):
             "human_review": human_review_metrics(records),
         },
         "limitations": [
+            "The synthetic flag and SYN- identifier prefix are declarations, not proof that data is synthetic.",
             "This report evaluates supplied predictions; it does not run OCR or an AI model.",
             "OCR WER/CER are case-insensitive and whitespace-normalised.",
             "Identifier scores require exact start, end and label matches.",
