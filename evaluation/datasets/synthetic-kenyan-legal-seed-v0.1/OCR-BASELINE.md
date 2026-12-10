@@ -46,3 +46,19 @@ The command requires Tesseract language data `eng` and `swa`. It fails clearly i
 ## Reproducibility
 
 Record the Git commit, Tesseract version, language-data versions, operating system, Python version and generated report with any publication or grant application. Do not compare results across environments without recording these details.
+
+
+## First CI baseline result (2026-12-10)
+
+The first successful GitHub Actions run completed using Tesseract 5.5.0. It generated 25 page images and OCR predictions for all 25 records.
+
+| Language | Records | WER | CER | Word edits | Character edits |
+|---|---:|---:|---:|---:|---:|
+| English | 20 | 0.4474% | 0.0735% | 4 | 4 |
+| Kiswahili | 5 | 0.0000% | 0.0000% | 0 | 0 |
+
+Configuration: page segmentation mode 6; 200 DPI; deterministic mild skew and light blur on selected pages. WER/CER are case-insensitive and whitespace-normalised using the current HAKI-EVAL implementation.
+
+These are observed results on this small, clean, generated fixture set only. The zero error result for five Kiswahili examples must not be interpreted as general Kiswahili OCR accuracy. The English and Kiswahili samples are small, synthetic and not representative of real case files, low-quality scans, handwriting, stamps, photocopies or varied layouts. The results do not establish production readiness or OCR performance in prison/court settings.
+
+The generated predictions and full machine-readable report are retained as the GitHub Actions artifact named `haki-eval-ocr-baseline` from workflow run #36. The run used source commit `5ece3f23f0afb8934afb768e8f7198607812a99c`. The report records the Tesseract version and configuration.
