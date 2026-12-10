@@ -1,0 +1,76 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "HAKI-EVAL Synthetic Corpus Reference Record",
+  "type": "object",
+  "required": [
+    "document_id",
+    "synthetic",
+    "language",
+    "document_type",
+    "source_text",
+    "reference"
+  ],
+  "properties": {
+    "document_id": {
+      "type": "string",
+      "pattern": "^SYN-DOC-[0-9]{4}$"
+    },
+    "synthetic": {
+      "const": true
+    },
+    "language": {
+      "enum": [
+        "en",
+        "sw"
+      ]
+    },
+    "document_type": {
+      "type": "string",
+      "minLength": 1
+    },
+    "source_text": {
+      "type": "string",
+      "minLength": 1
+    },
+    "reference": {
+      "type": "object",
+      "required": [
+        "entities",
+        "fields"
+      ],
+      "properties": {
+        "entities": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "start",
+              "end",
+              "label"
+            ],
+            "properties": {
+              "start": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "end": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "label": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "fields": {
+          "type": "object"
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}
