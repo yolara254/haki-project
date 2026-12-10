@@ -34,9 +34,35 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: ${{ matrix.python-version }}
+      - name: Install image test dependency
+        run: python -m pip install Pillow
       - name: Run unit tests
         run: python -m unittest discover -s tests -v
       - name: Audit synthetic corpus annotations
         run: python -m tools.audit_synthetic_corpus
       - name: Run illustrative CLI smoke test
         run: python -m haki_eval --input examples/illustrative_records.jsonl --output /tmp/haki-eval-report.json
+
+  ocr-baseline:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Install Tesseract and language data
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y tesseract-ocr tesseract-ocr-eng tesseract-ocr-swa fonts-dejavu-core
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install image dependency
+        run: python -m pip install Pillow
+      - name: Generate synthetic scans and run OCR baseline
+        run: python -m tools.run_ocr_baseline --output-dir artifacts/haki-eval-ocr-baseline
+      - name: Upload OCR baseline report and predictions
+        uses: actions/upload-artifact@v4
+        with:
+          name: haki-eval-ocr-baseline
+          path: artifacts/haki-eval-ocr-baseline/
+          if-no-files-found: error
