@@ -38,9 +38,8 @@ The example file is an illustrative smoke-test fixture, not a representative ben
 
 ## Input format
 
-One JSON object per line (JSONL). Every record must have `"synthetic": true` and contain:
+One JSON object per line (JSONL). Every record must have `"synthetic": true`, a `document_id` beginning with `SYN-`, and contain:
 
-- `document_id`
 - `ocr.reference` and `ocr.prediction`
 - `identifiers.reference` and `identifiers.prediction`
 - `fields.reference` and `fields.prediction`
@@ -52,6 +51,8 @@ Optional sections:
 - `human_review`: criterion-to-score object, with scores from 1 to 5.
 
 Identifier spans use zero-based, half-open character offsets: `start` is inclusive and `end` is exclusive. Labels are compared case-insensitively.
+
+**Important:** The `synthetic` flag and `SYN-` prefix are declarations, not proof that content is synthetic. Dataset authors remain responsible for verifying that all content is fictional before evaluation or publication.
 
 ## Interpretation
 
