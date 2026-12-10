@@ -34,13 +34,12 @@ python -m tools.build_eval_input \
   --predictions /tmp/haki-extraction-predictions.jsonl \
   --output /tmp/haki-extraction-eval-input.jsonl
 
-python -m tools.haki_eval \
-  --input /tmp/haki-extraction-eval-input.jsonl
+python -m haki_eval \
+  --input /tmp/haki-extraction-eval-input.jsonl \
+  --output /tmp/haki-extraction-report.json
 ```
 
-The final command name and options should be checked against the installed
-HAKI-EVAL CLI version; the first two commands are the baseline and adapter
-interfaces.
+The evaluation command follows the repository's HAKI-EVAL CLI interface.
 
 ## Interpretation limits
 
