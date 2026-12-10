@@ -36,5 +36,7 @@ jobs:
           python-version: ${{ matrix.python-version }}
       - name: Run unit tests
         run: python -m unittest discover -s tests -v
+      - name: Audit synthetic corpus annotations
+        run: python -m tools.audit_synthetic_corpus
       - name: Run illustrative CLI smoke test
         run: python -m haki_eval --input examples/illustrative_records.jsonl --output /tmp/haki-eval-report.json
