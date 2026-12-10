@@ -8,33 +8,32 @@ import json
 import re
 from pathlib import Path
 
-CASE_REFERENCE_RE = re.compile(r"\\bSYN-CASE-\\d{4}\\b")
+CASE_REFERENCE_RE = re.compile(r"\bSYN-CASE-\d{4}\b")
 MONTHS = (
     "January|February|March|April|May|June|July|August|September|October|November|December|"
     "Januari|Februari|Machi|Aprili|Mei|Juni|Julai|Agosti|Septemba|Oktoba|Novemba|Desemba"
 )
-DATE_RE = re.compile(rf"\\b\\d{{1,2}}\\s+(?:{MONTHS})\\s+\\d{{4}}\\b", re.IGNORECASE)
+DATE_RE = re.compile(rf"\b\d{{1,2}}\s+(?:{MONTHS})\s+\d{{4}}\b", re.IGNORECASE)
 
 # A name is emitted only when a nearby phrase explicitly signals a person role.
 PERSON_CUES = (
-    re.compile(r"\\b(?:I,|the accused,|accused,|witness,|client,|applicant,|"
+    re.compile(r"\b(?:I,|the accused,|accused,|witness,|client,|applicant,|"
                r"the named accused is|named accused is|the named party is|named party is|"
                r"the party is|the notice is addressed to|addressed to|under the name|"
                r"concerning|the fictional file concerning|the named person is|"
-               r"the name is|name recorded as)\\s+([A-Z][a-z]+(?:[-'][A-Z]?[a-z]+)?"
-               r"(?:\\s+[A-Z][a-z]+(?:[-'][A-Z]?[a-z]+)?){1,2})", re.IGNORECASE),
-    re.compile(r"\\b(?:Mimi,|jina lililo kwenye arifa ni|jina lililotajwa ni|"
-               r"jina ni|mwombaji|mhusika|shahidi)\\s+([A-Z][a-z]+"
-               r"(?:\\s+[A-Z][a-z]+){1,2})", re.IGNORECASE),
+               r"the name is|name recorded as)\s+([A-Z][a-z]+(?:[-'][A-Z]?[a-z]+)?"
+               r"(?:\s+[A-Z][a-z]+(?:[-'][A-Z]?[a-z]+)?){1,2})", re.IGNORECASE),
+    re.compile(r"\b(?:Mimi,|jina lililo kwenye arifa ni|jina lililotajwa ni|"
+               r"jina ni|mwombaji|mhusika|shahidi)\s+([A-Z][a-z]+"
+               r"(?:\s+[A-Z][a-z]+){1,2})", re.IGNORECASE),
 )
 LOCATION_CUES = (
-    # Court names are captured as a single phrase, including the court descriptor.
-    re.compile(r"\\b(?:[A-Z][a-z]+\\s+){0,3}(?:Law Courts|Mahakama ya Sheria ya [A-Z][a-z]+)\\b"),
-    re.compile(r"\\b(?:at|in|from|to|location in|court location is|listed in|"
-               r"recorded at|recorded in|meeting location in)\\s+"
-               r"((?:[A-Z][a-z]+(?:[-'][A-Z]?[a-z]+)?)(?:\\s+[A-Z][a-z]+){0,2})\\b"),
-    re.compile(r"\\b(?:huko|eneo la|mahali pa kurekodi mali)\\s+"
-               r"((?:[A-Z][a-z]+)(?:\\s+[A-Z][a-z]+){0,2})\\b"),
+    re.compile(r"\b(?:[A-Z][a-z]+\s+){0,3}(?:Law Courts|Mahakama ya Sheria ya [A-Z][a-z]+)\b"),
+    re.compile(r"\b(?:at|in|from|to|location in|court location is|listed in|"
+               r"recorded at|recorded in|meeting location in)\s+"
+               r"((?:[A-Z][a-z]+(?:[-'][A-Z]?[a-z]+)?)(?:\s+[A-Z][a-z]+){0,2})\b"),
+    re.compile(r"\b(?:huko|eneo la|mahali pa kurekodi mali)\s+"
+               r"((?:[A-Z][a-z]+)(?:\s+[A-Z][a-z]+){0,2})\b"),
 )
 
 
@@ -92,7 +91,7 @@ def main(argv=None):
         output = Path(args.output)
         output.parent.mkdir(parents=True, exist_ok=True)
         output.write_text(
-            "".join(json.dumps(item, ensure_ascii=False) + "\\n" for item in records),
+            "".join(json.dumps(item, ensure_ascii=False) + "\n" for item in records),
             encoding="utf-8",
         )
     except (OSError, ValueError, KeyError, json.JSONDecodeError) as exc:
