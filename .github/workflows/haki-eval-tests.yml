@@ -7,13 +7,13 @@ on:
       - "tests/**"
       - "examples/**"
       - "evaluation/datasets/**"
-      - "evaluation/datasets/**"
       - ".github/workflows/haki-eval-tests.yml"
   pull_request:
     paths:
       - "haki_eval/**"
       - "tests/**"
       - "examples/**"
+      - "evaluation/datasets/**"
       - ".github/workflows/haki-eval-tests.yml"
 
 permissions:
