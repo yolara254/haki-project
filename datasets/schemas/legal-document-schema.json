@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "HAKI Synthetic Legal Document Record",
+  "type": "object",
+  "required": ["document_id", "document_type", "synthetic", "language", "text", "identifiers", "fields"],
+  "properties": {
+    "document_id": {"type": "string", "pattern": "^SYN-[A-Z0-9-]+$"},
+    "document_type": {"type": "string", "enum": ["charge_sheet", "bail_bond", "proceedings", "remand_admin", "application_submission", "other"]},
+    "synthetic": {"const": true},
+    "language": {"type": "string", "enum": ["en", "sw", "mixed", "other"]},
+    "text": {"type": "string"},
+    "identifiers": {"type": "array", "items": {"type": "object", "required": ["start", "end", "label"], "properties": {"start": {"type": "integer", "minimum": 0}, "end": {"type": "integer", "minimum": 1}, "label": {"type": "string"}}}},
+    "fields": {"type": "object", "additionalProperties": {"type": ["string", "number", "boolean", "null"]}}
+  },
+  "additionalProperties": false
+}
