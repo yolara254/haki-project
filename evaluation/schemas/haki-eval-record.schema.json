@@ -1,0 +1,62 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "HAKI-EVAL Synthetic Evaluation Record",
+  "type": "object",
+  "required": ["document_id", "synthetic", "ocr", "identifiers", "fields"],
+  "properties": {
+    "document_id": {"type": "string", "pattern": "^SYN-[A-Z0-9-]+$"},
+    "synthetic": {"const": true},
+    "ocr": {
+      "type": "object",
+      "required": ["reference", "prediction"],
+      "properties": {
+        "reference": {"type": "string"},
+        "prediction": {"type": "string"}
+      },
+      "additionalProperties": false
+    },
+    "identifiers": {
+      "type": "object",
+      "required": ["reference", "prediction"],
+      "properties": {
+        "reference": {"type": "array", "items": {"$ref": "#/$defs/span"}},
+        "prediction": {"type": "array", "items": {"$ref": "#/$defs/span"}}
+      },
+      "additionalProperties": false
+    },
+    "fields": {
+      "type": "object",
+      "required": ["reference", "prediction"],
+      "properties": {
+        "reference": {"type": "object"},
+        "prediction": {"type": "object"}
+      },
+      "additionalProperties": false
+    },
+    "privacy": {
+      "type": "object",
+      "properties": {
+        "prohibited_values": {"type": "array", "items": {"type": "string"}},
+        "outputs": {"type": "array", "items": {"type": "string"}}
+      },
+      "additionalProperties": false
+    },
+    "human_review": {
+      "type": "object",
+      "additionalProperties": {"type": "number", "minimum": 1, "maximum": 5}
+    }
+  },
+  "$defs": {
+    "span": {
+      "type": "object",
+      "required": ["start", "end", "label"],
+      "properties": {
+        "start": {"type": "integer", "minimum": 0},
+        "end": {"type": "integer", "minimum": 1},
+        "label": {"type": "string", "minLength": 1}
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}
