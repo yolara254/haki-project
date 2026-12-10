@@ -35,3 +35,8 @@ The example input is a format demonstration only. Do not cite its output as a be
 ## 5. Deployment boundary
 
 Passing a research evaluation does not authorise processing real client documents or enabling production AI. Any non-synthetic data use or production consideration requires separate legal, ethical, security and data-protection review, documented authority and appropriate institutional approval.
+
+
+## Synthetic seed corpus (reference-only)
+
+The repository also contains `evaluation/datasets/synthetic-kenyan-legal-seed-v0.1/`, a 25-record text-only seed corpus with reference annotations and no predictions. It is intentionally separate from the HAKI-EVAL v0.1 paired input format. Do not report scores by copying its reference values into prediction fields. Any adapter must preserve reference labels and accept independently generated predictions. The seed corpus requires independent annotation review and is not representative of real legal documents.
