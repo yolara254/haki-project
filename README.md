@@ -48,6 +48,23 @@ HAKI is an existing digital justice initiative. Its continuing development inclu
 
 The custodial component remains subject to feasibility findings, institutional engagement and the relevant approvals. Proposed capabilities are not represented here as completed or deployed.
 
+## Technical and research documentation
+
+This repository now includes public, high-level materials covering:
+
+- [Reference architecture](docs/HAKI-REFERENCE-ARCHITECTURE.md)
+- [Platform status and capability boundaries](docs/PLATFORM-STATUS.md)
+- [Privacy-preserving AI design](docs/PRIVACY-PRESERVING-AI.md)
+- [Responsible AI principles](docs/RESPONSIBLE-AI-PRINCIPLES.md)
+- [Public threat model](docs/THREAT-MODEL.md)
+- [Technical roadmap](docs/TECHNICAL-ROADMAP.md)
+- [AI evaluation framework](research/HAKI-AI-EVALUATION-FRAMEWORK.md)
+- [Synthetic Kenyan legal-document benchmark](research/KENYAN-LEGAL-DOCUMENT-BENCHMARK.md)
+- [Advocate time-saving study protocol](research/ADVOCATE-TIME-SAVING-STUDY.md)
+- [Evaluation metrics and protocol](evaluation/metrics-definition.md)
+
+The [HAKI-EVAL starter](haki-eval/README.md) contains baseline metric utilities for synthetic-data research. It is not a validated benchmark or production AI system. Its performance targets are proposed research thresholds, not achieved results.
+
 ## What this repository contains
 
 This repository is the public project overview for HAKI. It may be used to share:
