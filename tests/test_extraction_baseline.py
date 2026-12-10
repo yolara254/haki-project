@@ -36,6 +36,3 @@ class ExtractionBaselineTests(unittest.TestCase):
         entities, _ = extract(text)
         self.assertEqual([e["start"] for e in entities], sorted(e["start"] for e in entities))
 
-
-if __ = "__main__":
-    unittest.main()
