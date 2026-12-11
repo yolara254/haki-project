@@ -27,7 +27,7 @@ HAKI's privacy-preserving approach is built around the following safeguards:
 9. **Professional review:** require advocate review before information is used in legal work.
 10. **Lifecycle controls:** define retention, deletion, backup and incident-handling requirements for each processing workflow.
 
-Pseudonymisation is not anonymisation. Context may still identify a person, and any re-identification mapping requires strict protection and access limitation.
+Pseudonymisation replaces direct personal identifiers with reference codes, but other details in a case may still reveal a person's identity. Any information linking those codes to actual clients must remain securely protected and accessible only to authorised personnel.
 
 ## Risks to manage
 
