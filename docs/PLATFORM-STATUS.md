@@ -4,13 +4,17 @@
 
 ## Digital legal assistance and case management
 
+**Platform status: Operational**
+
 The platform supports client registration and authentication, legal assistance requests, private document uploads, case timelines, client–advocate communication, advocate case workflows and administrative assignment.
 
-YOLARA has reported 200+ legal assistance requests and 40+ cases opened and assigned since October 2026. These are early usage figures, not resolved-case or outcome figures. They are organisationally reported figures and should be supported by an appropriate evidence record before external use.
+YOLARA has reported 200+ legal assistance requests and 40+ cases opened and assigned since October 2026. These are early usage figures, not resolved-case or outcome figures.
 
-## AI development direction
+## AI-assisted legal-document capabilities
 
-HAKI is being developed to assist legal professionals with document-intensive legal workflows. The AI development direction includes:
+**Development status: In development**
+
+HAKI is being developed to assist legal professionals with document-intensive legal workflows. The development areas include:
 
 - Legal-document reading and review support.
 - Optical Character Recognition (OCR) for scanned documents.
@@ -19,22 +23,18 @@ HAKI is being developed to assist legal professionals with document-intensive le
 - Case information organisation and analysis.
 - Human review and verification of AI-supported outputs.
 
-The intended approach combines privacy-conscious processing, controlled access, source traceability and human oversight. Capabilities should be assessed for accuracy, reliability, privacy risks and suitability to each task.
+The intended approach combines privacy-conscious processing, controlled access, source traceability and human oversight. These capabilities are under development; this document does not claim that the complete AI workflow is operational or that its accuracy and performance have been independently validated.
 
 ## Custodial kiosk feasibility
 
-YOLARA is undertaking feasibility work for a controlled HAKI kiosk model at **Nairobi Industrial Area Prison**. The work considers secure access to legal assistance, restricted sessions, document scanning, device hardening, confidentiality, accessibility, institutional procedures and data-protection safeguards.
+**Status: Feasibility and institutional engagement**
 
-The kiosk work is a feasibility and institutional-engagement activity. It should not be described as a completed prison-wide deployment or operational service.
+YOLARA is assessing a controlled HAKI kiosk model focused on **Nairobi Industrial Area Prison**. The work considers secure access to legal assistance, restricted sessions, document scanning, device hardening, confidentiality, accessibility, institutional procedures and data-protection safeguards.
 
-## Status vocabulary
+This work is at the feasibility and institutional-engagement stage. It is not a claim of a completed pilot, operational prison service or prison-wide deployment. Any testing or implementation is subject to the relevant institutional approvals and agreed procedures.
 
-Use these labels consistently in public materials:
+## Human oversight and privacy
 
-- **Operational:** verified in the production environment.
-- **Tested:** verified in a defined test environment or feasibility exercise.
-- **In development:** implementation is underway but not yet verified as operational.
-- **Research:** being investigated or evaluated.
-- **Proposed:** planned but not yet implemented.
+Human oversight and privacy safeguards are core design considerations for HAKI. Advocates remain responsible for legal judgement and decisions. Any AI-supported information must be reviewed against source material before it is relied upon in legal work.
 
-Describe AI capabilities as being developed to assist with the stated legal workflows. Do not present intended capabilities, proposed safeguards or feasibility objectives as independently verified outcomes.
+Access to sensitive case information is intended to be controlled according to user roles and responsibilities. Privacy, confidentiality, source traceability and appropriate data handling remain important requirements as the platform and its AI capabilities develop.
