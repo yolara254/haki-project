@@ -1,10 +1,85 @@
-flowchart TD
- A[Client / advocate] --> B[Digital legal-assistance platform]
- B --> C[Authorised document access]
- C --> D[Validation and ingestion]
- D --> E[OCR - future]
- E --> F[Privacy layer - future]
- F --> G[Model orchestration - future]
- G --> H[Structured output]
- H --> I[Advocate verification]
- I --> J[Human-approved workflow]
+---
+title: HAKI system architecture
+---
+flowchart TB
+
+    %% HAKI — digital legal assistance, case management and AI development
+
+    subgraph ACCESS["1. ACCESS TO HAKI"]
+        direction LR
+        CLIENT["Person seeking<br/>legal assistance"]
+        ADVOCATE["Legal advocate"]
+        ADMIN["Authorised administrator"]
+        KIOSK["Custodial kiosk<br/>feasibility at Nairobi<br/>Industrial Area Prison"]
+    end
+
+    subgraph PLATFORM["2. HAKI DIGITAL PLATFORM"]
+        direction TB
+        PORTAL["Secure web platform"]
+        INTAKE["Legal assistance<br/>request and intake"]
+        CASES["Case records<br/>and case timelines"]
+        DOCS["Private case documents"]
+        WORKSPACE["Advocate workspace<br/>and case management"]
+        ADMINOPS["Case assignment<br/>and operational oversight"]
+
+        PORTAL --> INTAKE
+        INTAKE --> CASES
+        CASES --> DOCS
+        CASES --> WORKSPACE
+        WORKSPACE --> ADMINOPS
+    end
+
+    CLIENT --> PORTAL
+    ADVOCATE --> WORKSPACE
+    ADMIN --> ADMINOPS
+    KIOSK -. "proposed controlled access" .-> PORTAL
+
+    subgraph AI["3. AI-ASSISTED DOCUMENT WORKFLOW — IN DEVELOPMENT"]
+        direction TB
+        INGEST["Authorised document<br/>selection and validation"]
+        OCR["OCR and text reading"]
+        IDENTIFY["Identify relevant<br/>case information"]
+        PSEUDO["Detect and pseudonymise<br/>identifiers"]
+        ANALYSE["AI-assisted case<br/>analysis"]
+        OUTPUT["Structured information<br/>and draft summaries"]
+
+        INGEST --> OCR
+        OCR --> IDENTIFY
+        IDENTIFY --> PSEUDO
+        PSEUDO --> ANALYSE
+        ANALYSE --> OUTPUT
+    end
+
+    DOCS -. "only when an AI workflow is authorised" .-> INGEST
+
+    subgraph OVERSIGHT["4. HUMAN REVIEW AND GOVERNANCE"]
+        direction TB
+        REVIEW["Advocate checks outputs<br/>against original documents"]
+        DECISION["Advocate makes<br/>legal decisions"]
+        AUDIT["Access controls,<br/>audit and accountability"]
+        PRIVACY["Privacy, confidentiality<br/>and data-protection safeguards"]
+
+        REVIEW --> DECISION
+    end
+
+    OUTPUT --> REVIEW
+    DOCS --> REVIEW
+    WORKSPACE --> REVIEW
+
+    AUDIT -.-> PLATFORM
+    AUDIT -.-> AI
+    PRIVACY -.-> PLATFORM
+    PRIVACY -.-> AI
+    PRIVACY -.-> OVERSIGHT
+
+    classDef people fill:#EAF4FF,stroke:#3973A8,color:#17324D,stroke-width:1.5px;
+    classDef platform fill:#E8F7EF,stroke:#26945D,color:#123D2A,stroke-width:1.5px;
+    classDef ai fill:#FFF3D9,stroke:#C28A24,color:#563B0A,stroke-width:1.5px;
+    classDef human fill:#F0EAFE,stroke:#7856B8,color:#30204D,stroke-width:1.5px;
+    classDef feasibility fill:#FCE8E8,stroke:#B75A5A,color:#542525,stroke-width:1.5px;
+
+    class CLIENT,ADVOCATE,ADMIN people;
+    class PORTAL,INTAKE,CASES,DOCS,WORKSPACE,ADMINOPS platform;
+    class INGEST,OCR,IDENTIFY,PSEUDO,ANALYSE,OUTPUT ai;
+    class REVIEW,DECISION,AUDIT,PRIVACY human;
+    class KIOSK feasibility;
