@@ -42,15 +42,15 @@ The development areas include:
 4. **Pseudonymisation:** replacing or masking identifiers in appropriately authorised workflows to reduce unnecessary exposure of personal information.
 5. **Case analysis:** supporting the organisation, examination and summarisation of case information for advocate review.
 
-These capabilities are being designed around task-specific safeguards, source traceability, privacy-conscious processing and meaningful human oversight. AI outputs are intended to assist professional work; they do not replace advocates' legal judgement or accountability. Their accuracy and suitability must be assessed before operational use.
+These capabilities are being designed around task-specific safeguards, source traceability, privacy-conscious processing and meaningful human oversight. Advocates remain responsible for checking AI-supported information against source documents and for all legal judgement and decisions. The AI capabilities are not presented as autonomous legal decision-making tools.
 
 ## Human oversight and responsible use
 
 - **Human responsibility:** Advocates remain responsible for reviewing information, exercising legal judgement and deciding what action to take.
 - **Privacy and confidentiality:** Sensitive legal information requires appropriate technical and organisational safeguards.
 - **Controlled access:** Users and staff should only access information permitted by their roles and responsibilities.
-- **Transparency:** AI-supported material should be identifiable and checked against source documents.
-- **Responsible development:** Capabilities should be assessed for accuracy, reliability, privacy risks and suitability to the task.
+- **Source verification:** AI-supported material should be checked against original case documents before it is relied upon.
+- **Responsible development:** Capabilities require appropriate assessment for accuracy, reliability, privacy risks and suitability to the task.
 
 ---
 
@@ -60,7 +60,7 @@ YOLARA is exploring how HAKI could extend secure digital access to legal assista
 
 The assessment considers device lockdown, controlled document scanning, restricted sessions, secure session teardown, confidentiality, accessibility, network availability, institutional procedures and data-protection safeguards.
 
-This is feasibility and institutional-engagement work, not a claim of an operational prison service, completed pilot or prison-wide deployment. Any testing or implementation requires the relevant institutional approvals and agreed procedures.
+This work is at the feasibility and institutional-engagement stage. Any testing or implementation requires the relevant institutional approvals and agreed procedures.
 
 ---
 
@@ -79,11 +79,5 @@ HAKI provides a connected digital environment for legal assistance and case mana
 HAKI is YOLARA's digital justice innovation, combining legal assistance, case-management infrastructure, responsible AI development and exploration of secure custodial access.
 
 ---
-
-## Scope and transparency
-
-This profile describes HAKI's digital platform, AI development direction and custodial feasibility work. It does not claim that AI makes autonomous legal decisions or replaces advocates. No AI accuracy, privacy or time-saving performance claims are made without documented evaluation.
-
-For a summary of current platform capabilities and development boundaries, see [Platform Status](PLATFORM-STATUS.md).
 
 *HAKI: Making legal assistance more accessible, organised and responsive through responsible technology.*
