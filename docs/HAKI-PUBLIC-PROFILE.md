@@ -1,18 +1,18 @@
 # HAKI by YOLARA
-## Digital access to justice and responsible AI research
+## AI-enabled digital justice and responsible legal technology
 
 ### Platform overview
 
-HAKI is a digital legal assistance and case-management platform developed by Young Offenders Legal Aid and Reform Advocacy (YOLARA) in Kenya.
+HAKI is an AI-enabled digital justice platform being developed by **Young Offenders Legal Aid and Reform Advocacy (YOLARA)** in Kenya. It brings together digital legal assistance, case management and responsible AI development to support people navigating the justice system and the legal professionals assisting them.
 
-It supports individuals seeking legal assistance and provides advocates with digital tools to receive, organise and manage legal matters. Alongside the operational platform, YOLARA is developing a responsible AI research programme focused on privacy-conscious document intelligence for legal workflows.
+Alongside its digital legal assistance and case-management workflows, HAKI is being developed to assist with legal-document reading, optical character recognition (OCR), information extraction, pseudonymisation and case analysis. These capabilities are designed to support professional review, with human oversight and privacy safeguards.
 
 **Platform:** https://haki.yolara.org  
 **Organisation:** https://www.yolara.org
 
 ---
 
-## Current platform capabilities
+## Digital platform capabilities
 
 ### Digital legal assistance
 HAKI provides a structured online pathway through which individuals can create accounts, submit requests for legal assistance, provide case information and engage with legal representatives.
@@ -28,25 +28,35 @@ Authorised administrators can manage case assignments and operational workflows.
 
 ---
 
-## Responsible AI research programme
+## AI-assisted legal-document intelligence
 
-YOLARA is developing and evaluating privacy-conscious document intelligence for legal workflows. The research programme is concerned with OCR quality, identifier detection, pseudonymisation, structured information extraction, summarisation, privacy leakage and human-review effort.
+YOLARA is developing HAKI's AI capabilities to assist legal professionals across key stages of working with document-heavy legal matters.
 
-**Status boundary:** AI document processing, OCR orchestration and LLM-assisted analysis are not enabled in the production platform at the time of this release. HAKI-EVAL is an initial public research tool for evaluating supplied predictions against synthetic reference data; it does not itself perform OCR or call an AI model.
+The development areas include:
 
-See [HAKI-EVAL](../evaluation/HAKI-EVAL-README.md) for its scope and limitations.
+1. **Legal-document reading:** supporting the review and interpretation of legal documents.
+2. **Optical Character Recognition (OCR):** converting scanned documents and pages into searchable, machine-readable text.
+3. **Information extraction:** identifying and structuring relevant names, dates, references, events and other case information for review.
+4. **Pseudonymisation:** replacing or masking identifiers in appropriately authorised workflows to reduce unnecessary exposure of personal information.
+5. **Case analysis:** supporting the organisation, examination and summarisation of case information for advocate review.
 
----
+These capabilities are being designed around task-specific safeguards, source traceability, privacy-conscious processing and meaningful human oversight. AI outputs are intended to assist professional work; they do not replace advocates' legal judgement or accountability.
 
 ## Human oversight and responsible use
 
-HAKI is designed to keep legal professionals at the centre of legal decision-making.
-
 - **Human responsibility:** Advocates remain responsible for reviewing information, exercising legal judgement and deciding what action to take.
-- **Privacy and confidentiality:** Sensitive legal information must be protected through appropriate technical and organisational safeguards.
+- **Privacy and confidentiality:** Sensitive legal information requires appropriate technical and organisational safeguards.
 - **Controlled access:** Users and staff should only access information permitted by their roles and responsibilities.
-- **Transparency:** Any future AI-generated material must be identified and checked against source documents.
-- **Responsible development:** Capabilities require task-specific evaluation, privacy review and appropriate approval before production use.
+- **Transparency:** AI-supported material should be identifiable and checked against source documents.
+- **Responsible development:** Capabilities should be assessed for accuracy, reliability, privacy risks and suitability to the task.
+
+---
+
+## Custodial access and kiosk feasibility
+
+YOLARA is exploring secure custodial access to legal assistance through a controlled kiosk model. HAKI's development includes **feasibility testing at Nairobi Industrial Area Prison** to assess how people in custody could access legal assistance through a restricted digital environment.
+
+The feasibility work considers device lockdown, controlled document scanning, restricted sessions, secure session teardown, confidentiality, accessibility, network availability, institutional procedures and data-protection safeguards. Any further implementation is subject to the findings and relevant institutional approvals.
 
 ---
 
@@ -54,7 +64,7 @@ HAKI is designed to keep legal professionals at the centre of legal decision-mak
 
 People navigating criminal justice systems can face difficulties finding legal assistance, explaining their circumstances, sharing documents and following the progress of their matters. Advocates, in turn, often work with document-heavy files and fragmented information.
 
-HAKI provides a connected digital environment for legal assistance and case management. Its research programme explores whether carefully governed document intelligence can reduce administrative burden without compromising confidentiality, factual reliability or advocate accountability.
+HAKI provides a connected digital environment for legal assistance and case management. Its AI development explores how document intelligence and structured information support can help legal professionals work with case material while preserving confidentiality, factual reliability and professional accountability.
 
 ---
 
@@ -62,14 +72,12 @@ HAKI provides a connected digital environment for legal assistance and case mana
 
 Young Offenders Legal Aid and Reform Advocacy (YOLARA) is a Kenyan non-profit organisation working to prevent the criminalisation of disadvantaged children and young people through access to justice, safe spaces and economic opportunities.
 
-HAKI is YOLARA's digital justice innovation, combining legal assistance, case-management infrastructure and responsible AI research.
+HAKI is YOLARA's digital justice innovation, combining legal assistance, case-management infrastructure, responsible AI development and exploration of secure custodial access.
 
 ---
 
 ## Scope and transparency
 
-This profile distinguishes the current digital platform from AI capabilities under research. It does not claim that AI makes autonomous legal decisions or replaces advocates. No AI accuracy, privacy or time-saving performance claims are made without documented evaluation.
+This profile describes HAKI's digital platform, AI development direction and custodial feasibility work. It does not claim that AI makes autonomous legal decisions or replaces advocates. No AI accuracy, privacy or time-saving performance claims are made without documented evaluation.
 
-Custodial access and kiosk deployment should be described separately and only as operational once the relevant deployment and institutional approvals are confirmed.
-
-*HAKI: Making legal assistance more accessible, organised and responsive through technology.*
+*HAKI: Making legal assistance more accessible, organised and responsive through responsible technology.*
