@@ -1,7 +1,5 @@
 # HAKI technical roadmap
 
-HAKI's roadmap brings together product development, privacy-preserving document intelligence, responsible AI and secure access to legal assistance. The work is organised into connected priorities so that improvements to the platform, its safeguards and the user experience reinforce one another.
-
 ## 1. Digital legal assistance and case management
 
 Strengthen the core platform used by people seeking legal assistance, advocates and authorised administrators.
@@ -74,7 +72,3 @@ Use operational learning, user feedback and evaluation findings to guide future 
 - Build partnerships and technical capacity to support responsible expansion.
 
 **Intended outcome:** a sustainable platform that can improve and expand while maintaining privacy, professional accountability and access to justice.
-
-## Development sequence
-
-The priorities are connected and will progress iteratively. Core platform improvements, privacy and security work provide the foundation for document intelligence and evaluation. Human oversight applies throughout AI-assisted workflows. Custodial testing follows institutional coordination and assessment of the proposed access model.
