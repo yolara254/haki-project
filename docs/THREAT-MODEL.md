@@ -20,7 +20,7 @@ Clients, advocates, administrators and YOLARA may be affected by security failur
 | Case records and accounts | Unauthorised access or compromised credentials | Exposure or alteration of confidential case information | Authentication, role-based permissions and database row-level security are part of the platform's access-control model. Access restrictions and auditability remain important safeguards. |
 | Uploaded and scanned documents | Malformed files, malware or hostile content | Unsafe file handling, service disruption or manipulation of downstream processing | Private document storage and controlled upload workflows support protection of case files. File validation and safe processing must be maintained and tested. |
 | Identity links | Disclosure of the mapping between reference codes and clients | Re-identification and exposure of sensitive legal information | Keep identity mappings separate from pseudonymised material and restrict access to authorised personnel. |
-| AI model inputs | Direct identifiers or unnecessary sensitive details included in prompts | Disclosure of client information to an AI service | Data minimisation, identifier detection and pseudonymisation are part of the AI privacy design. AI-assisted processing remains under development and is not enabled for live case processing. |
+| AI model inputs | Direct identifiers or unnecessary sensitive details included in prompts | Disclosure of client information to an AI service | Data minimisation, identifier detection and pseudonymisation are central to the AI privacy design. |
 | AI model outputs | Hallucinated facts, inaccurate extraction or misleading summaries | Incorrect information influencing legal work | Outputs must be checked against source documents and reviewed by an advocate before use. These controls must be evaluated as AI capabilities are developed. |
 | Document content | Prompt injection or malicious instructions embedded in files | Manipulated model behaviour or unreliable output | Treat document content as untrusted input. Processing controls must prevent document instructions from overriding system rules or authorisations. |
 | Logs and temporary processing data | Sensitive information retained or exposed | Secondary disclosure of client information | Minimise sensitive logging, restrict access and define retention and deletion controls for each processing workflow. |
@@ -32,7 +32,7 @@ Clients, advocates, administrators and YOLARA may be affected by security failur
 
 HAKI's digital platform uses authenticated access, database-level access controls and private document storage to protect case information.
 
-AI-assisted document reading, OCR, information extraction, pseudonymisation and case analysis are under development. AI processing is not enabled for live case processing. The safeguards described for those workflows are design and development controls that require testing before operational use.
+HAKI is developing AI-assisted document intelligence capabilities incorporating OCR, information extraction, pseudonymisation and case analysis. Privacy, access control, document integrity and advocate oversight are central to their design.
 
 ## Ongoing security priorities
 
