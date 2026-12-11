@@ -31,13 +31,13 @@ HAKI's AI development is focused on capabilities designed to assist with:
 - **Pseudonymisation** to reduce exposure of direct identifiers during appropriately authorised processing.
 - **Case analysis** to help organise and examine case information for professional review.
 
-AI is intended to assist legal professionals, not replace their judgement. Outputs require appropriate human verification, and privacy, confidentiality and accountability are core design considerations.
+AI is intended to assist legal professionals, not replace their judgement. Outputs require appropriate human verification, and privacy, confidentiality and accountability are core design considerations. These AI capabilities are in development and should not be understood as a claim that every capability is currently operational.
 
 ## Custodial access and kiosk feasibility
 
-YOLARA is assessing how HAKI could extend secure digital access to legal assistance into custodial environments. This includes **kiosk feasibility testing at Nairobi Industrial Area Prison**, examining a controlled access model for people in custody.
+YOLARA is assessing how HAKI could extend secure digital access to legal assistance into custodial environments. This includes feasibility work focused on **Nairobi Industrial Area Prison**, examining a proposed controlled-access kiosk model for people in custody.
 
-The feasibility work considers restricted sessions, secure document scanning, confidentiality, device controls, accessibility, institutional procedures and the safeguards required for a custodial environment. Any wider deployment remains subject to feasibility findings and the relevant institutional approvals.
+The feasibility work considers restricted sessions, secure document scanning, confidentiality, device controls, accessibility, institutional procedures and the safeguards required for a custodial environment. Any testing or wider deployment is subject to the relevant institutional approvals and agreed procedures. This work should not be understood as an operational prison service or an approved prison-wide deployment.
 
 ## Designed around people and professional oversight
 
@@ -55,7 +55,7 @@ HAKI is YOLARA's digital justice innovation, bringing together legal assistance,
 
 ## Project and technical documentation
 
-This repository shares public-facing project information and selected high-level technical materials. It does not contain confidential client records, personal data, production credentials or private case documents.
+This repository is a public project showcase containing project information and selected high-level technical materials. It is not the HAKI production application codebase. It does not contain confidential client records, personal data, production credentials or private case documents.
 
 - [HAKI: Platform and Capabilities](docs/HAKI-PUBLIC-PROFILE.md)
 - [Platform Status](docs/PLATFORM-STATUS.md)
