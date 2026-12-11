@@ -1,33 +1,40 @@
-# HAKI platform status
+# HAKI platform and development status
 
-**Status reviewed:** 10 December 2026
+**Status reviewed:** 11 December 2026
 
-## Operational platform
+## Digital legal assistance and case management
 
-The platform has been described by YOLARA as supporting client registration and authentication, legal assistance requests, private document uploads, case timelines, client–advocate communication, advocate case workflows and administrative assignment.
+The platform supports client registration and authentication, legal assistance requests, private document uploads, case timelines, client–advocate communication, advocate case workflows and administrative assignment.
 
 YOLARA has reported 200+ legal assistance requests and 40+ cases opened and assigned since October 2026. These are early usage figures, not resolved-case or outcome figures. They are organisationally reported figures and should be supported by an appropriate evidence record before external use.
 
-## AI research and development
+## AI development direction
 
-YOLARA's AI research direction includes OCR, identifier detection, pseudonymisation, structured extraction, summarisation, privacy leakage evaluation and human-review assessment.
+HAKI is being developed to assist legal professionals with document-intensive legal workflows. The AI development direction includes:
 
-**AI-assisted document analysis, OCR-driven AI document intelligence and LLM processing are not enabled in production at the time of this status review.** HAKI-EVAL v0.1 is a research evaluation harness; it measures supplied predictions and does not run OCR or AI models.
+- Legal-document reading and review support.
+- Optical Character Recognition (OCR) for scanned documents.
+- Identifier detection and pseudonymisation.
+- Structured information extraction.
+- Case information organisation and analysis.
+- Human review and verification of AI-supported outputs.
 
-## Not enabled or deployed
+The intended approach combines privacy-conscious processing, controlled access, source traceability and human oversight. Capabilities should be assessed for accuracy, reliability, privacy risks and suitability to each task.
 
-- AI-assisted document analysis and LLM processing are not enabled in production.
-- OCR-driven AI document intelligence is not represented as operational.
-- The custodial kiosk has not been deployed.
+## Custodial kiosk feasibility
+
+YOLARA is undertaking feasibility work for a controlled HAKI kiosk model at **Nairobi Industrial Area Prison**. The work considers secure access to legal assistance, restricted sessions, document scanning, device hardening, confidentiality, accessibility, institutional procedures and data-protection safeguards.
+
+The kiosk work is a feasibility and institutional-engagement activity. It should not be described as a completed prison-wide deployment or operational service.
 
 ## Status vocabulary
 
 Use these labels consistently in public materials:
 
 - **Operational:** verified in the production environment.
-- **Tested:** verified in a non-production environment.
+- **Tested:** verified in a defined test environment or feasibility exercise.
 - **In development:** implementation is underway but not yet verified as operational.
 - **Research:** being investigated or evaluated.
 - **Proposed:** planned but not yet implemented.
 
-Do not describe a research target as an achieved result or a proposed control as an implemented safeguard.
+Describe AI capabilities as being developed to assist with the stated legal workflows. Do not present intended capabilities, proposed safeguards or feasibility objectives as independently verified outcomes.
