@@ -1,8 +1,69 @@
-flowchart TD
- A[Permitted source document] --> B[Validation]
- B --> C[Text extraction - future]
- C --> D[Identifier detection - future]
- D --> E[Pseudonymisation - future]
- E --> F[Minimised model input - only after approval]
- F --> G[Output validation]
- G --> H[Advocate review]
+flowchart TB
+    subgraph CURRENT["1. Existing case-document boundary"]
+        A["Client or authorised user submits case documents"]
+        B["Documents are stored in the private case-document area"]
+        C["Original files remain unchanged"]
+        A --> B --> C
+    end
+
+    subgraph GATE["2. Authorisation and preparation"]
+        D["Authorised advocate selects documents for possible analysis"]
+        E{"Required approval and safeguards in place?"}
+        F["Do not send documents for AI processing"]
+        D --> E
+        E -- "No" --> F
+    end
+
+    subgraph DEVELOPMENT["3. Proposed privacy-preserving AI flow — in development"]
+        G["Validate selected files"]
+        H["OCR and text extraction"]
+        I["Detect personal and identifying information"]
+        J["Pseudonymise identifiers"]
+        K["Minimise the information included"]
+        L["AI-assisted analysis of pseudonymised text"]
+        M["Validate and structure the returned output"]
+        G --> H --> I --> J --> K --> L --> M
+    end
+
+    subgraph HUMAN["4. Advocate review and use"]
+        N["Advocate reviews the output"]
+        O["Check findings against the original documents"]
+        P{"Is the output reliable and relevant?"}
+        Q["Correct or reject the output"]
+        R["Advocate decides whether and how to use it"]
+        N --> O --> P
+        P -- "No" --> Q
+        Q --> N
+        P -- "Yes" --> R
+    end
+
+    E -- "Yes, after approval" --> G
+    C --> D
+    M --> N
+    F -.-> D
+
+    subgraph SAFEGUARDS["Privacy and security safeguards"]
+        S["Role-based access and case-level authorisation"]
+        T["Keep identifier-to-token mapping separate and server-side"]
+        U["Protect original documents; restrict AI input to minimised data"]
+        V["Audit access and processing; apply approved retention and deletion rules"]
+    end
+
+    S -.-> D
+    S -.-> N
+    T -.-> J
+    U -.-> K
+    V -.-> B
+    V -.-> L
+
+    classDef current fill:#E8F1FF,stroke:#3973B9,color:#17365D,stroke-width:1.5px;
+    classDef gate fill:#F0EAFE,stroke:#7956B5,color:#392568,stroke-width:1.5px;
+    classDef development fill:#FFF3D6,stroke:#C58A19,color:#664400,stroke-width:1.5px;
+    classDef human fill:#E8F6EC,stroke:#398653,color:#174D2B,stroke-width:1.5px;
+    classDef safeguards fill:#FCE8E8,stroke:#B94A48,color:#702B2B,stroke-width:1.5px;
+
+    class A,B,C current;
+    class D,E,F gate;
+    class G,H,I,J,K,L,M development;
+    class N,O,P,Q,R human;
+    class S,T,U,V safeguards;
