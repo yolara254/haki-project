@@ -9,7 +9,7 @@ flowchart TB
     subgraph GATE["2. Authorisation and preparation"]
         D["Authorised advocate selects documents for possible analysis"]
         E{"Required approval and safeguards in place?"}
-        F["Do not send documents for AI processing"]
+        F["Hold documents pending required approval and safeguards"]
         D --> E
         E -- "No" --> F
     end
