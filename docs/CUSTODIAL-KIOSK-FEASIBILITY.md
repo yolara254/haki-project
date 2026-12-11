@@ -72,23 +72,6 @@ A controlled feasibility test should establish whether the kiosk model is practi
 
 Findings from the test should identify practical problems, required changes and whether the model is suitable for a further pilot.
 
-## 7. Relationship to HAKI's AI development
+## 7. Institutional engagement
 
-The kiosk provides a potential access route to HAKI's legal-assistance and case-management platform. AI-assisted document reading, OCR, information extraction, pseudonymisation and case analysis are separate capabilities under development.
-
-Kiosk access does not depend on those AI capabilities. Any future use of AI-assisted document intelligence with material submitted through a custodial kiosk would require its own assessment of confidentiality, authorisation, data handling and human oversight.
-
-## 8. Institutional engagement and next steps
-
-The feasibility work focuses on Nairobi Industrial Area Prison. Progression to a test requires agreement with the relevant prison authorities on the testing scope, location, access arrangements, operating procedures, supervision, privacy and security requirements, and responsibilities for technical support.
-
-The proposed sequence is:
-
-1. Agree the purpose and scope of the feasibility test with the relevant authorities.
-2. Confirm the permitted device, scanner, network and physical arrangements.
-3. Review privacy, confidentiality and security controls.
-4. Configure and assess the kiosk in a controlled setting.
-5. Conduct the authorised test and document findings.
-6. Use the findings to determine whether a further pilot is practical and what changes or approvals would be required.
-
-Any pilot or operational deployment would proceed only after the relevant institutional approvals and agreed procedures are in place.
+YOLARA's custodial kiosk feasibility work focuses on Nairobi Industrial Area Prison. The proposed model is being considered in the context of institutional operating procedures, privacy, confidentiality and security requirements. Any testing will be undertaken in coordination with the relevant prison authorities.
