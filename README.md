@@ -31,7 +31,7 @@ HAKI's AI development is focused on capabilities designed to assist with:
 - **Pseudonymisation** to reduce exposure of direct identifiers during appropriately authorised processing.
 - **Case analysis** to help organise and examine case information for professional review.
 
-AI is intended to assist legal professionals, not replace their judgement. Outputs require appropriate human verification, and privacy, confidentiality and accountability are core design considerations. These AI capabilities are in development and should not be understood as a claim that every capability is currently operational.
+AI is designed to assist legal professionals, not replace their judgement. Outputs are subject to human verification, with privacy, confidentiality and accountability at the centre of the approach.
 
 ## Custodial access and kiosk feasibility
 
