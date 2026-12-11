@@ -19,5 +19,3 @@ These principles guide the design, development, evaluation and use of AI-assiste
 8. **Auditability:** Maintain proportionate records of access, processing and significant actions so that activity can be reviewed, while avoiding unnecessary copies or secondary stores of sensitive case information.
 
 9. **Continuous evaluation:** Test AI-assisted capabilities before they are introduced into legal workflows and monitor their performance, errors and risks as they change.
-
-10. **Honest claims:** Describe each capability according to its actual status: operational, tested, in development or proposed. Do not present planned features, experimental results or intended safeguards as proven operational capabilities.
