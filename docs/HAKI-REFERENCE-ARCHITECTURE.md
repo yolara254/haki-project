@@ -1,12 +1,10 @@
 # HAKI reference architecture
 
-**Status:** Public conceptual reference architecture
-
 ## Overview
 
 HAKI brings together digital legal assistance and case management with the development of privacy-conscious AI capabilities for document-intensive legal workflows. The architecture is organised around controlled access to case information, protection of original documents, professional review and accountable use.
 
-The digital platform supports client-facing legal-assistance workflows, advocate case management and authorised administrative operations. AI-assisted document intelligence is a separate capability under development; the conceptual flow below does not imply that the complete AI pipeline is operational.
+The digital platform supports client-facing legal-assistance workflows, advocate case management and authorised administrative operations. AI-assisted document intelligence is being developed to support legal professionals with document review and case analysis.
 
 ## Architecture components
 
@@ -19,15 +17,15 @@ The platform provides:
 - Advocate workspaces for assigned matters.
 - Administrative case assignment and operational oversight.
 
-Access to case information is intended to be limited according to user roles and case-level permissions.
+Access to case information is controlled according to user roles and case-level permissions.
 
 ### 2. Document handling
 
-Authorised users select case documents for review. Document handling includes validation and preservation of the original source material. Scanned documents may require OCR to make their text machine-readable.
+Authorised users select case documents for review. Document handling includes validation and preservation of the original source material. Scanned documents may require optical character recognition (OCR) to make their text machine-readable.
 
 ### 3. Privacy-preserving preparation — in development
 
-The planned privacy layer includes detection of identifying information, pseudonymisation and minimisation of information before any appropriately authorised AI processing.
+The privacy layer being developed includes detection of identifying information, pseudonymisation and minimisation of information before authorised AI processing.
 
 Pseudonymisation reduces exposure of direct identifiers; it is not anonymisation. Contextual details and separately held mappings may still permit re-identification. Original documents remain the source material against which extracted information must be checked.
 
@@ -47,19 +45,15 @@ An advocate reviews AI-supported material against the original documents, correc
 
 ### 6. Governance and safeguards
 
-The architecture is intended to support:
+HAKI's architecture incorporates the following privacy and accountability considerations:
 - Role-based and case-appropriate access.
 - Confidential handling of case documents.
 - Data minimisation and controlled processing.
 - Traceability to source material.
-- Appropriate records of access and processing.
+- Records of access and processing.
 - Retention and deletion practices aligned with approved requirements.
 
-These are design requirements; their implementation and effectiveness must be assessed in the relevant operational context.
-
 ## Conceptual architecture flow
-
-The diagram separates the existing digital platform from AI capabilities under development and the required advocate review.
 
 ```mermaid
 flowchart TB
@@ -116,22 +110,16 @@ flowchart TB
     SAFEGUARDS -.-> ANALYSE
     SAFEGUARDS -.-> REVIEW
 
-    KIOSK["Separate custodial kiosk feasibility pathway — subject to institutional approval"]
+    KIOSK["Custodial kiosk access — feasibility assessment"]
     KIOSK -.-> ACCESS
 ```
 
 ## Human oversight and privacy
 
-Advocates remain responsible for verifying source material, assessing AI-supported information and deciding what action to take. AI-generated or extracted material must not be treated as an authoritative case record without appropriate review.
+Advocates verify source material, assess AI-supported information and decide what action to take. AI-generated or extracted material is reviewed against original case documents before it is relied upon in legal work.
 
-Sensitive case information requires confidentiality, controlled access and appropriate data-handling safeguards. Pseudonymisation is a risk-reduction measure, not a guarantee that information cannot be re-identified.
+Sensitive case information is handled with confidentiality, controlled access and appropriate data-protection safeguards. Pseudonymisation is a risk-reduction measure, not a guarantee that information cannot be re-identified.
 
 ## Custodial access
 
-YOLARA is assessing the feasibility of a controlled kiosk model focused on **Nairobi Industrial Area Prison**. The proposed pathway considers restricted sessions, secure session teardown, document scanning, device hardening, confidentiality, accessibility, network availability, maintenance, institutional procedures and data-protection requirements.
-
-The kiosk is shown as a separate access pathway because its feasibility and any testing or deployment depend on institutional engagement, approvals and agreed procedures. It is not represented as an operational prison service.
-
-## Scope
-
-This document describes the public, conceptual architecture of HAKI. It is not a complete production deployment diagram and omits sensitive production topology, credentials and security configurations. The digital platform capabilities and AI development activities are described separately so that proposed or developing components are not mistaken for deployed production functionality.
+YOLARA is assessing the feasibility of a controlled kiosk model focused on **Nairobi Industrial Area Prison**. The assessment covers restricted sessions, secure session teardown, document scanning, device hardening, confidentiality, accessibility, network availability, maintenance, institutional procedures and data-protection requirements. Any testing or implementation will proceed in line with institutional engagement, approvals and agreed procedures.
