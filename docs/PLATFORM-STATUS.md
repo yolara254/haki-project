@@ -23,7 +23,7 @@ HAKI is being developed to assist legal professionals with document-intensive le
 - Case information organisation and analysis.
 - Human review and verification of AI-supported outputs.
 
-The intended approach combines privacy-conscious processing, controlled access, source traceability and human oversight. These capabilities are under development; this document does not claim that the complete AI workflow is operational or that its accuracy and performance have been independently validated.
+The approach combines privacy-conscious processing, controlled access, source traceability and human oversight. Evaluation focuses on accuracy, reliability, privacy risks and suitability for legal workflows.
 
 ## Custodial kiosk feasibility
 
