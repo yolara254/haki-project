@@ -1,57 +1,67 @@
 # HAKI by YOLARA
 
-**Digital access to justice. Secure case management. Responsible technology.**
+**An AI-enabled digital justice platform advancing access to legal assistance through responsible technology.**
 
-HAKI is a digital legal assistance and case-management platform developed by **Young Offenders Legal Aid and Reform Advocacy (YOLARA)** in Kenya.
+HAKI is being developed by **Young Offenders Legal Aid and Reform Advocacy (YOLARA)** in Kenya to make legal assistance more accessible, organised and responsive for people navigating the justice system.
 
-HAKI supports people seeking legal assistance and provides advocates with structured tools to receive, organise and manage legal matters.
+The platform brings together digital legal assistance, case management and the development of responsible AI capabilities for legal-document reading, optical character recognition (OCR), information extraction, pseudonymisation and case analysis. These capabilities are designed to support legal professionals, with human oversight and privacy safeguards at the centre.
 
 **Live platform:** https://haki.yolara.org  
 **Developed by:** https://www.yolara.org
 
 ---
 
-## What HAKI does
+## What HAKI brings together
 
 ### Digital legal assistance
-HAKI provides a structured digital channel for individuals to register, submit requests for legal assistance, share case information and engage with legal representatives.
+A structured digital channel for individuals to register, submit requests for legal assistance, share case information and engage with legal representatives.
 
 ### Digital case management
-HAKI provides structured case records and supporting workflows, including document management, case events, hearing information, advocate notes and progress updates.
+Structured case records and supporting workflows, including document management, case events, hearing information, advocate notes and progress updates.
 
 ### Advocate and administrative workspaces
 Dedicated workspaces support advocates handling assigned matters and authorised administrators overseeing case allocation and operational workflows.
 
-### Access controls and accountability
-Role-based permissions, controlled access to sensitive case information and audit mechanisms support responsible management of legal records.
+### Responsible AI for legal workflows
+HAKI's AI development is focused on capabilities designed to assist with:
+
+- **Legal-document reading** and review.
+- **Optical Character Recognition (OCR)** to convert scanned pages into machine-readable text.
+- **Information extraction** to identify and organise relevant case details.
+- **Pseudonymisation** to reduce exposure of direct identifiers during appropriately authorised processing.
+- **Case analysis** to help organise and examine case information for professional review.
+
+AI is intended to assist legal professionals, not replace their judgement. Outputs require appropriate human verification, and privacy, confidentiality and accountability are core design considerations.
+
+## Custodial access and kiosk feasibility
+
+YOLARA is assessing how HAKI could extend secure digital access to legal assistance into custodial environments. This includes **kiosk feasibility testing at Nairobi Industrial Area Prison**, examining a controlled access model for people in custody.
+
+The feasibility work considers restricted sessions, secure document scanning, confidentiality, device controls, accessibility, institutional procedures and the safeguards required for a custodial environment. Any wider deployment remains subject to feasibility findings and the relevant institutional approvals.
 
 ## Designed around people and professional oversight
 
-HAKI is intended to strengthen access to justice while respecting privacy, confidentiality and human dignity.
-
 - **Advocate-led decisions:** Qualified legal professionals remain responsible for legal judgement and action.
-- **Privacy and confidentiality:** Sensitive legal information requires appropriate safeguards.
-- **Accountability:** Access and operational activity are subject to appropriate controls.
+- **Privacy and confidentiality:** Sensitive legal information is handled with privacy safeguards and controlled access in mind.
+- **Human oversight:** AI-supported information must remain subject to professional review.
+- **Accountability:** Role-based permissions and audit mechanisms support responsible management of legal records.
 - **Accessibility:** Digital workflows aim to reduce practical barriers to seeking and managing legal assistance.
-
-## Why HAKI matters
-
-People navigating the criminal justice system can face obstacles in finding legal assistance, communicating their circumstances, sharing documents and following the progress of their matters. HAKI provides a connected digital environment for legal assistance and case management.
 
 ## Developed by YOLARA
 
 **Young Offenders Legal Aid and Reform Advocacy (YOLARA)** is a Kenyan non-profit organisation working to prevent the criminalisation of disadvantaged children and young people through access to justice, safe spaces and economic opportunities.
 
-HAKI is YOLARA's digital justice innovation.
+HAKI is YOLARA's digital justice innovation, bringing together legal assistance, case-management infrastructure, responsible AI development and exploration of secure custodial access.
 
 ## Project and technical documentation
 
-This repository shares public-facing project information and selected high-level technical materials. It does not contain HAKI's confidential client records, personal data, production credentials or private case documents.
+This repository shares public-facing project information and selected high-level technical materials. It does not contain confidential client records, personal data, production credentials or private case documents.
 
 - [HAKI: Platform and Capabilities](docs/HAKI-PUBLIC-PROFILE.md)
 - [Platform Status](docs/PLATFORM-STATUS.md)
 - [Reference Architecture](docs/HAKI-REFERENCE-ARCHITECTURE.md)
 - [Responsible AI Principles](docs/RESPONSIBLE-AI-PRINCIPLES.md)
-- [Privacy-Preserving Technology](docs/PRIVACY-PRESERVING-AI.md)
+- [Privacy-Preserving AI](docs/PRIVACY-PRESERVING-AI.md)
+- [Custodial Kiosk Feasibility](docs/CUSTODIAL-KIOSK-FEASIBILITY.md)
 
 *Technology should expand access to justice while protecting privacy, confidentiality and human dignity.*
