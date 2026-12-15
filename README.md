@@ -2,7 +2,7 @@
 
 **Connecting people to justice. Equipping advocates with intelligence.**
 
-HAKI is an integrated digital justice platform being developed by **Young Offenders Legal Aid and Reform Advocacy (YOLARA)** in Kenya. It begins with a simple conviction: access to justice should not depend on how much money a person has, where they live or how much time away from work they can afford.
+HAKI is an integrated digital justice platform developed by **Young Offenders Legal Aid and Reform Advocacy (YOLARA)** in Kenya. It begins with a simple conviction: access to justice should not depend on how much money a person has, where they live or how much time away from work they can afford.
 
 For a low-income family, travelling to a legal-aid office can mean choosing between paying for transport and meeting another household need. For someone who earns a living through casual work, taking a day to visit an office may mean losing that day's income — and sometimes risking the next day's work as well. For people living outside Nairobi, the distance can make seeking help even harder. A visit to ask for legal assistance should never become another source of financial vulnerability.
 
@@ -11,8 +11,8 @@ These realities shape HAKI. We use technology to make legal assistance easier to
 HAKI brings three connected capabilities into one platform:
 
 - **Access to justice:** a digital route for people to request legal assistance, share relevant information and remain connected to the legal-assistance process without every interaction requiring a physical office visit.
-- **Custodial access:** a controlled kiosk model being developed and assessed to extend access to HAKI within prison environments, including for people who may not have personal devices or unrestricted internet access.
-- **Advocate intelligence:** privacy-conscious, evidence-grounded AI capabilities in development to help authorised advocates organise, analyse, research and verify complex case information.
+- **Custodial access:** YOLARA has started exploring how HAKI kiosks extend the same digital legal-assistance service into prisons and correctional facilities. Feasibility testing has started at Nairobi Industrial Area Remand Prison.
+- **Advocate intelligence:** privacy-conscious, evidence-grounded AI capabilities that help authorised advocates understand potential matters and prepare accepted cases with stronger document, evidence and research support.
 
 These are not three separate products. They are connected parts of one justice infrastructure: making it easier to seek help, extending that possibility to people in custody, and strengthening the advocates working on their behalf.
 
@@ -28,7 +28,7 @@ Access to justice is often discussed in terms of laws, courts and legal rights. 
 
 A client may need transport fare they do not have. They may live several hours from Nairobi, where our offices are based. They may be a casual labourer whose family depends on the wages earned that day. Taking time off to visit an office can mean losing income needed for food, rent or school costs. In insecure work, being absent can also mean being replaced. The decision to seek legal help should not force a family to take on another financial risk.
 
-The same practical pressures affect the organisations trying to provide that help. Physical prison visits take advocates' time and money, especially when travel is frequent or distances are long. Grassroots organisations work with limited budgets and small teams. They cannot always afford extensive travel or dedicated research capacity, even when a case deserves careful attention. That does not mean their clients should receive less thoughtful support.
+The same practical pressures affect the organisations trying to provide that help. Physical prison visits take advocates' time and money, especially when travel is frequent or distances are long. Grassroots organisations work with limited budgets and small teams. They cannot always afford extensive travel or dedicated research capacity, even when a case deserves careful attention. That does not mean their clients deserve less thoughtful support.
 
 HAKI is our response to these realities. It is not technology for its own sake. It is an effort to remove avoidable barriers between people and legal assistance, while helping a small team use its time and resources more effectively.
 
@@ -36,7 +36,7 @@ HAKI is our response to these realities. It is not technology for its own sake. 
 
 ### 1. Digital access to legal assistance
 
-The digital justice layer provides a structured pathway between a person seeking help and an authorised advocate. It is intended to reduce the need for routine physical visits where a matter can be initiated, information shared or progress managed remotely.
+The digital justice layer provides a structured pathway between a person seeking help and an authorised advocate.
 
 Current platform workflows include:
 - User registration and authentication.
@@ -47,90 +47,100 @@ Current platform workflows include:
 - Advocate workspaces for assigned matters.
 - Administrative case allocation and operational oversight.
 
-Digital access cannot remove every need for a physical meeting, court attendance or in-person support. It can, however, reduce avoidable journeys and make it easier for people to take the first step without immediately sacrificing a day's wages or paying transport they may not have.
+Digital access does not remove every need for a physical meeting, court attendance or in-person support. It reduces avoidable journeys and makes it easier for people to take the first step without immediately sacrificing a day's wages or paying transport they do not have.
 
-The platform does not, by itself, guarantee representation, a particular legal outcome or the resolution of a case.
+The platform does not guarantee representation, a particular legal outcome or the resolution of a case.
 
 ### 2. Custodial access through secure kiosks
 
-For people in custody, the barriers are different but just as real. Personal phones and unrestricted internet access may not be available. Physical visits by advocates can involve travel, scheduling and costs that are difficult for both clients and resource-constrained legal-aid organisations to sustain.
+For people in custody, the barriers are different but just as real. Personal phones and unrestricted internet access are often unavailable. Physical visits by advocates involve travel, scheduling and costs that are difficult for both clients and resource-constrained legal-aid organisations to sustain.
 
-HAKI's custodial kiosk work explores a controlled access point through which people in prison could reach the same legal-assistance platform. The model is being assessed with a focus on Nairobi Industrial Area Prison.
+YOLARA has started exploring how HAKI kiosks extend the same digital legal-assistance service into prisons and correctional facilities. Feasibility testing has started at **Nairobi Industrial Area Remand Prison**.
 
-Its technical design considers:
+The technical design examines:
 - A managed Windows 11 Pro kiosk environment with restricted access.
 - A touchscreen interface and locked-down browser.
 - Controlled document scanning, with the Epson WorkForce DS-530 II identified as the scanner target.
-- A local Scanner Bridge service to support controlled scanner communication.
+- A local .NET 8 Scanner Bridge service.
 - Session isolation, inactivity handling, sign-out and secure session teardown.
 - Confidentiality, accessibility, connectivity, maintenance and institutional procedures.
 
-The kiosk is intended to connect a person in custody to HAKI's existing legal-assistance and case-management workflows. It is not a substitute for necessary confidential consultations, physical visits or court processes. It is a way to explore whether some steps — such as requesting assistance or submitting documents — can be made more accessible and less dependent on repeated travel.
+The kiosk connects a person in custody to HAKI's existing legal-assistance and case-management workflows. It complements confidential consultations, physical prison visits and court processes where the matter requires them.
 
-The hardware and security architecture are design targets for feasibility and controlled implementation. YOLARA's work remains at the feasibility and institutional-engagement stage. This is not a completed prison pilot, operational prison service or approved prison-wide deployment. Any testing or implementation is subject to relevant institutional approvals and agreed procedures.
+This work remains at feasibility and institutional-engagement stage. It is not an operational prison service, completed pilot or approved prison-wide deployment. Testing and implementation within a custodial facility follow the required institutional approvals and agreed procedures.
 
 ### 3. Legal intelligence for advocates
 
-Technology can also help address the resource constraints faced by grassroots legal-aid organisations. A small team may not have a dedicated legal researcher, a large support staff or the capacity to spend hours manually searching through lengthy files and authorities. Yet clients still deserve careful preparation, thorough research and considered representation.
+Grassroots legal-aid organisations often have to do more with less. A small team handles multiple matters without a dedicated researcher, extensive administrative support or the time to manually search every lengthy document and legal authority. Yet clients deserve careful preparation, thorough research and considered representation.
 
-That is why HAKI is developing an AI-supported legal-intelligence layer for **authorised legal professionals only**. The aim is not to replace advocates or outsource legal judgement to a machine. It is to help advocates make better use of limited time and resources by organising complex material and supporting research and verification.
+HAKI is developing a privacy-preserving Evidence Intelligence Engine for **authorised advocates and legal professionals**. Its purpose is to help advocates use their time more effectively and strengthen case preparation — not to replace advocates or outsource legal judgement to a machine.
 
-The proposed HAKI Evidence Intelligence Engine is designed around **automatic, event-driven document ingestion**. When a person seeking assistance submits a document through an authorised HAKI workflow, the upload should trigger secure intake and processing. The client should not need an advocate to re-upload the document or manually start routine analysis. Documents that cannot yet be safely associated with a case should enter an authorised pending-association workflow rather than being analysed against an unrelated matter.
+### Stage 1 — Preliminary Case Assessment
 
-The intended processing sequence is:
+When a person submits an authorised legal-assistance request and uploads documents, HAKI securely stores the originals and begins trusted extraction, OCR and privacy preparation.
 
-1. Securely store and register the original document, retaining its case, request and uploader context.
-2. Validate the file and extract text, using OCR for scanned material where an approved service is configured.
-3. Detect direct identifiers and prepare task-scoped pseudonymised content within HAKI's trusted processing boundary.
-4. Keep the identity-to-token mapping in a separately protected vault; do not expose it to analytical agents or external model providers.
-5. Automatically queue the relevant analytical tasks and update the case's Evidence Ledger as new material is processed.
-6. Run independent verification and quality checks, then present draft findings to the authorised advocate for review.
+The new **Case Intake and Assessment Agent** prepares an evidence-linked brief explaining what the matter is about: the parties, allegations, procedural history, important dates, urgent issues, missing information and questions requiring clarification. Every factual statement links back to the uploaded document and page or passage.
 
-The proposed Evidence Intelligence Engine explores:
-- **Document intelligence:** reading, classifying and extracting information from digital and scanned legal documents.
-- **Evidence ledger:** linking candidate factual claims to identifiable source documents, pages or passages.
-- **Chronology analysis:** organising events and dates into reviewable timelines.
-- **Contradiction analysis:** highlighting potential inconsistencies for advocate investigation.
-- **Kenyan legal research:** locating relevant legislation and judicial authorities with source references.
-- **Verification:** checking selected details such as quotations, dates, calculations, citations and source references.
-- **Adversarial review:** surfacing alternative interpretations, evidentiary gaps and weaknesses.
+Sensitive information is protected before external AI processing. The preliminary assessment uses task-scoped pseudonymised content that has passed privacy validation. HAKI reconstructs identities through a separate protected server-side service before the brief reaches the advocate. The advocate sees actual names and identities, not pseudonyms.
 
-The ambition is to help a small legal-aid team work with greater reach and consistency, so that limited organisational resources do not automatically translate into limited preparation for the people it serves. These are development objectives, not a claim that every capability is already implemented or validated.
+The advocate reviews the brief and decides whether to accept representation, request further information, decline or refer the matter. Urgent issues are surfaced immediately.
+
+### Stage 2 — Full Case Processing
+
+When an advocate accepts representation, the advocate starts detailed analysis using a dedicated **Full Case Processing** control in the advocate workspace.
+
+HAKI prepares case-scoped pseudonymisation and a privacy review. The advocate checks and approves or corrects the proposed pseudonymisation before external analytical processing begins.
+
+The five specialised agents then analyse the approved pseudonymised material:
+
+1. **Document Intelligence Agent** — classifies documents and structures extracted information.
+2. **Evidence Analyst Agent** — identifies factual propositions and connects them to supporting and contradicting passages.
+3. **Chronology and Contradiction Agent** — builds timelines and identifies inconsistencies across documents and accounts.
+4. **Kenyan Legal Research Agent** — researches relevant Kenyan legislation and judicial authorities with traceable references.
+5. **Adversarial Review Agent** — challenges unsupported assertions, identifies alternative interpretations and surfaces evidential or legal gaps.
+
+The Intelligence Orchestrator coordinates the work. Independent Verification and Quality Control check source references, quotations, dates, citations and completeness. Once those checks finish, HAKI automatically reconstructs identities before findings reach the advocate-facing Evidence Ledger and workspace.
+
+**Pseudonyms protect identities during AI processing. Advocates work with real names and identities, not pseudonym-only reports.**
+
+The ambition is practical: help a small legal-aid team work with greater reach and consistency, so that limited organisational resources do not translate into limited preparation for the people it serves.
 
 ## How the three capabilities work together
 
-A person may seek assistance through HAKI's digital platform or, subject to institutional arrangements, through a controlled custodial kiosk. Their request and permitted case information enter the shared case-management workflow. An authorised advocate reviews the matter and may use legal-intelligence capabilities as they become available and are validated.
+A person seeks assistance through HAKI's digital platform or, subject to institutional arrangements, through a controlled custodial kiosk. Their request and permitted case information enter the shared case-management workflow. Stage 1 prepares a source-linked preliminary brief so an advocate can understand the matter and make a representation decision. After accepting representation, the advocate initiates Stage 2 through **Full Case Processing** and reviews the privacy preparation before detailed analysis starts.
 
-The point is not to eliminate every physical interaction or to automate legal work. It is to reserve in-person visits for when they are genuinely needed, reduce avoidable travel for clients and advocates, and make more of the time and resources available for the work that matters.
+The point is not to eliminate every physical interaction or to automate legal work. It is to reserve in-person visits for when they are genuinely needed, reduce avoidable travel for clients and advocates, and make more time and resources available for the work that matters.
 
 ## Trust, privacy and human agency
 
-The people using HAKI may be sharing sensitive and deeply personal information. Convenience must never come at the cost of confidentiality, dignity or control.
+The people using HAKI share sensitive and deeply personal information. Convenience never comes at the cost of confidentiality, dignity or control.
 
 Privacy, confidentiality and accountability apply across all three capabilities:
 - Role- and case-appropriate access controls.
 - Data minimisation and purpose-limited processing.
 - Secure handling of original case documents and identity mappings.
-- Task-scoped pseudonymisation where appropriate.
+- Task-scoped pseudonymisation and privacy validation before external AI processing.
+- Advocate approval of Stage 2 pseudonymisation before full analysis.
+- Automatic identity reconstruction before advocate presentation.
 - Session isolation and secure teardown on shared kiosk devices.
 - Source traceability and reviewable processing records.
 - Retention, deletion and incident-response governance.
 - Human review and correction of AI-supported information.
 
-Pseudonymisation reduces exposure of direct identifiers; it does not guarantee anonymity. Contextual details can still reveal identity and require layered safeguards.
+Pseudonymisation reduces exposure of direct identifiers; it does not guarantee anonymity. Contextual details also create re-identification risk and are assessed as part of privacy preparation.
 
-Advocates remain responsible for legal interpretation, advice, strategy and decisions. AI must not autonomously determine guilt, innocence, bail, sentencing, detention or other matters affecting liberty or legal rights.
+Advocates remain responsible for legal interpretation, advice, strategy and decisions. AI does not decide guilt, innocence, bail, sentencing, detention or other matters affecting liberty or legal rights.
 
 ## Development status and evidence
 
-HAKI combines an operational digital legal-assistance and case-management platform with custodial kiosk feasibility work and AI capabilities under development. These stages must not be conflated.
+HAKI combines an operational digital legal-assistance and case-management platform with custodial kiosk feasibility work and AI capabilities in development. These stages are distinct.
 
 - [Platform and development status](docs/PLATFORM-STATUS.md)
 - [HAKI public profile](docs/HAKI-PUBLIC-PROFILE.md)
 - [Reference architecture](docs/HAKI-REFERENCE-ARCHITECTURE.md)
-- [Automatic document ingestion](docs/architecture/AUTOMATIC-DOCUMENT-INGESTION.md)
+- [Automatic document intake and two-stage processing](docs/architecture/AUTOMATIC-DOCUMENT-INGESTION.md)
 - [Intelligence orchestration](docs/architecture/INTELLIGENCE-ORCHESTRATION.md)
-- [Five agent specifications](docs/agents/AGENT-SPECIFICATIONS.md)
+- [Six agent specifications](docs/agents/AGENT-SPECIFICATIONS.md)
 - [Evidence Ledger design](docs/evidence-ledger/EVIDENCE-LEDGER.md)
 - [Pseudonymisation architecture](docs/privacy/PSEUDONYMISATION-ARCHITECTURE.md)
 - [Token mapping vault](docs/privacy/TOKEN-MAPPING-VAULT.md)
@@ -143,18 +153,18 @@ HAKI combines an operational digital legal-assistance and case-management platfo
 
 ## Public-interest ambition
 
-HAKI begins with a practical belief: access to justice should not be determined by a person's ability to pay for transport, take unpaid time away from work, travel to a city or wait for a well-resourced organisation to assist them.
+HAKI begins with a practical belief: access to justice is not determined by a person's ability to pay for transport, take unpaid time away from work, travel to Nairobi or access a well-resourced organisation.
 
-Its wider ambition is to explore how digital access, secure custodial access and responsible legal intelligence can help grassroots legal-aid organisations extend their reach while protecting the people who rely on them.
+Its wider ambition is to connect digital access, secure custodial access and responsible legal intelligence so grassroots legal-aid organisations extend their reach while protecting the people who rely on them.
 
-This repository is a public project showcase, not the production application codebase. It does not contain confidential client records, private case documents or production credentials. Not every proposed component is currently implemented or released as reusable software.
+This repository is a public project showcase, not the production application codebase. It contains no confidential client records, private case documents or production credentials. The status of each capability remains documented separately.
 
 ## Developed by YOLARA
 
 **Young Offenders Legal Aid and Reform Advocacy (YOLARA)** is a Kenyan non-profit organisation working to prevent the criminalisation of disadvantaged children and young people through access to justice, safe spaces and economic opportunities.
 
-HAKI is YOLARA's digital justice innovation: helping people reach legal assistance without unnecessary barriers, exploring secure access for people in custody, and equipping advocates to make the most of limited time and resources.
+HAKI is YOLARA's digital justice innovation: making legal assistance more reachable, exploring secure access for people in custody, and equipping advocates to make the most of limited time and resources.
 
 ---
 
-*Access to justice should not depend on how deep your pockets are.*
+*Access to justice is not determined by how deep your pockets are.*
