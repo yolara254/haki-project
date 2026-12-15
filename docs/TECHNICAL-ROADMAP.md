@@ -8,8 +8,8 @@ HAKI's roadmap centres on making legal assistance more reachable for people navi
 The roadmap has three connected delivery areas:
 
 1. **Digital access to legal assistance** — the online service and shared case-management platform through which people seek assistance and advocates manage matters.
-2. **Custodial access through kiosks** — a secure, controlled physical access channel being assessed to connect people in prison to the same HAKI service.
-3. **Advocate legal intelligence** — evidence-grounded AI capabilities in development to help authorised advocates understand potential matters and analyse accepted cases.
+2. **Custodial access through kiosks** — YOLARA's feasibility work to extend the same HAKI legal-assistance service into prisons and correctional facilities, beginning at Nairobi Industrial Area Remand Prison.
+3. **Advocate legal intelligence** — a two-stage, evidence-grounded AI workflow that helps advocates understand potential matters and analyse accepted cases.
 
 Privacy, security, accessibility, institutional engagement and human accountability apply across all three areas. Current implementation maturity is recorded in [Platform Status](PLATFORM-STATUS.md).
 
