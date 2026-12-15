@@ -3,9 +3,9 @@
 
 ## 1. Purpose
 
-The HAKI Evidence Intelligence Engine is the legal-intelligence layer within HAKI's integrated digital justice platform. It helps advocates understand potential matters before representation and conduct deeper evidence-grounded analysis after accepting a matter.
+HAKI's Evidence Intelligence Engine is the legal-intelligence layer within the integrated digital justice platform. It helps advocates understand potential matters before representation and conduct deeper evidence-grounded analysis after accepting a matter.
 
-The Engine follows two distinct stages:
+The Engine follows two stages:
 
 - **Stage 1 — Preliminary Case Assessment:** an authorised intake upload starts a privacy-preserving assessment that prepares an evidence-linked brief for the advocate's representation decision.
 - **Stage 2 — Full Case Processing:** after accepting representation, the advocate initiates the dedicated **Full Case Processing** control and approves the proposed pseudonymisation before the five specialised analytical agents begin.
@@ -14,7 +14,7 @@ Its central principle is:
 
 > Every material analytical claim remains connected to the source material that supports, qualifies or contradicts it.
 
-The Engine is part of HAKI's governed case environment. It is not a public chatbot or an autonomous legal decision-maker.
+The Engine operates within HAKI's governed case environment. It is not a public chatbot or an autonomous legal decision-maker.
 
 ## 2. Stage 1 — Preliminary Case Assessment
 
@@ -23,7 +23,6 @@ The Engine is part of HAKI's governed case environment. It is not a public chatb
 An authorised upload enters secure storage, extraction, OCR, identifier detection, contextual re-identification assessment, task-scoped pseudonymisation and privacy validation.
 
 The Case Intake and Assessment Agent receives only minimum-necessary, privacy-validated pseudonymised content. It prepares a structured brief covering:
-
 - Nature of the matter and apparent legal-assistance need.
 - Parties, allegations, charges, claims and issues recorded in the documents.
 - Procedural history and important dates.
@@ -105,11 +104,11 @@ The reconstruction service confirms case assignment, role permissions and purpos
 
 The Evidence Ledger is the persistent, source-linked record for both stages.
 
-The Preliminary Evidence View records uploaded documents, extracted information, allegations, procedural events, initial propositions, urgency flags, missing information and source references.
+The Preliminary Evidence View supports the representation decision with uploaded documents, extracted information, allegations, procedural events, initial propositions, urgency flags, missing information and source references.
 
-The Full Case Evidence Ledger adds supporting and contradicting evidence, chronology, legal research, adversarial observations, verification results, evidential gaps and advocate annotations.
+The Full Case Evidence Ledger adds supporting and contradicting material, chronology, legal research, adversarial observations, verification results, evidential gaps and advocate annotations.
 
-Internal records retain case-scoped tokens. The advocate-facing view displays identity-resolved findings. Every entry preserves source document, version, page or passage, processing history, uncertainty, verification state and advocate review history.
+Every entry preserves source document, version, page or passage, processing history, uncertainty, verification state and advocate review history. Internal processing records retain case-scoped tokens; advocates receive identity-resolved findings.
 
 A source-reference check does not establish that an allegation is true or a proposition is judicially established.
 
