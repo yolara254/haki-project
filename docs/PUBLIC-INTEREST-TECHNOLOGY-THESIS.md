@@ -95,7 +95,7 @@ The result is an architecture in which privacy, identity separation and professi
 
 HAKI is designed to strengthen professional legal work, not to transfer legal responsibility to an AI system.
 
-Advocates direct analytical tasks, examine outputs against source material, apply professional judgement and decide how information may be used. They remain responsible for legal advice, strategy and professional decisions.
+Routine document analysis is triggered automatically when a document is submitted through an authorised HAKI upload workflow; advocates do not need to initiate the standard processing pipeline. They examine the resulting outputs against source material, apply professional judgement, correct or reject findings and decide how information may be used. Advocates may request additional targeted analysis where needed. They remain responsible for legal advice, strategy and professional decisions.
 
 The system does not autonomously determine guilt, innocence, bail, detention, sentencing or other matters affecting liberty or legal rights. It does not turn an analytical suggestion into a judicial finding or an established fact.
 
