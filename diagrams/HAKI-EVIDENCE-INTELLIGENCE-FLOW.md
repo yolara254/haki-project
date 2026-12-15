@@ -1,38 +1,56 @@
-# HAKI evidence intelligence flow
+# HAKI two-stage evidence intelligence flow
 
-This diagram represents the intended event-driven workflow. It is a conceptual reference, not a claim that every component is operational.
+This diagram represents HAKI's defined two-stage intelligence architecture. The digital legal-assistance platform is operational; the automated intelligence components remain in development and require implementation and end-to-end validation.
 
 ~~~mermaid
 flowchart TD
-    A["Client / authorised staff / approved kiosk uploads document"] --> B["Existing HAKI upload workflow"]
-    B --> C["Private original document storage"]
-    C --> D["Document-ingested event"]
-    D --> E["Idempotent ingestion job"]
-    E --> F{"Correct case association?"}
-    F -->|No| G["Restricted pending-association queue"]
-    F -->|Yes| H["Trusted text extraction and OCR where configured"]
-    H --> I["Identifier and contextual-risk detection"]
-    I --> J["Task-scoped pseudonymisation"]
-    J --> K[("Separate protected token mapping vault")]
-    J --> L["Intelligence orchestrator"]
-    L --> M["Document Intelligence"]
-    M --> N["Evidence Analyst"]
-    N --> O["Chronology and Contradiction"]
-    N --> P["Kenyan Legal Research"]
-    O --> Q["Adversarial Review"]
-    P --> Q
-    Q --> R["Deterministic Verification"]
-    R --> S["Quality Control"]
-    S --> T[("Versioned Evidence Ledger")]
-    T --> U["Authorised advocate review"]
-    U --> V["Correct / approve / reject / request targeted analysis"]
+    A["Client, authorised staff or approved kiosk uploads document"] --> B["Existing HAKI upload and private original storage"]
+    B --> C["Trusted extraction and OCR"]
+    C --> D["Identifier detection and contextual re-identification assessment"]
+    D --> E["Task-scoped pseudonymisation"]
+    E --> F["Privacy validation"]
+    F -->|Failed| G["Restricted privacy review"]
+    F -->|Passed| H["Stage 1: Case Intake and Assessment Agent"]
+    H --> I["Source and output checks"]
+    I --> J["Server-side identity reconstruction"]
+    J --> K["Identity-resolved preliminary case brief"]
+    K --> L["Advocate representation decision"]
+    L -->|Request information| M["Additional intake"]
+    L -->|Decline or refer| N["Retention, deletion or referral workflow"]
+    L -->|Accept| O["Full Case Processing control"]
+    O --> P["Case-scoped pseudonymisation and privacy review"]
+    P -->|Correction| Q["Advocate correction and revalidation"]
+    Q --> P
+    P -->|Approved| R["Five Stage 2 analytical agents"]
+    R --> S["Verification Engine"]
+    S --> T["Quality Control Engine"]
+    T --> U["Server-side identity reconstruction"]
+    U --> V["Identity-resolved Evidence Ledger and advocate workspace"]
 ~~~
 
-## Key boundaries
+## Stage 1 — Preliminary Case Assessment
 
-- The original document remains in private HAKI storage.
-- Identifier detection and pseudonymisation occur in a trusted processing boundary.
-- The token mapping vault is separate and unavailable to agents.
-- Agents receive only minimum-necessary pseudonymised content.
-- The Evidence Ledger stores draft, source-linked findings and their review history.
+An authorised intake upload starts secure intake, extraction, OCR, identifier detection, contextual risk assessment, pseudonymisation and privacy validation. The Case Intake and Assessment Agent prepares an evidence-linked brief. Source checks and identity reconstruction finish before the brief reaches the advocate. The advocate sees actual names and identities and records the representation decision.
+
+## Stage 2 — Full Case Processing
+
+After accepting representation, the advocate initiates full analysis through the dedicated **Full Case Processing** control. HAKI prepares pseudonymisation and presents the privacy review. The advocate approves or corrects the preparation before the five specialised agents receive task-scoped pseudonymised content.
+
+The agents are:
+1. Document Intelligence Agent.
+2. Evidence Analyst Agent.
+3. Chronology and Contradiction Agent.
+4. Kenyan Legal Research Agent.
+5. Adversarial Review Agent.
+
+Verification and quality control finish before automatic identity reconstruction. The advocate-facing Evidence Ledger and workspace display real names and identities, source references, uncertainty and limitations.
+
+## Trust boundaries
+
+- Original documents remain unchanged in private HAKI storage.
+- Identifier detection and pseudonymisation run inside the trusted processing boundary.
+- External AI providers receive only approved, task-scoped pseudonymised content.
+- The token mapping vault is separate and unavailable to agents and external model providers.
+- Identity reconstruction is a separate, permission-controlled server-side service.
+- Advocates receive identity-resolved findings, not pseudonym-only reports.
 - Advocates retain responsibility for legal interpretation and decisions.
