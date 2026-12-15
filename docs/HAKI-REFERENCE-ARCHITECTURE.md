@@ -42,7 +42,7 @@ The document-intelligence pipeline connects to the existing upload pathways. It 
 
 ### B. Custodial access infrastructure
 
-We have started exploring how HAKI kiosks can be used to extend the same digital legal-assistance service into prisons and correctional facilities. We have started testing feasibility at Nairobi Industrial Area Remand Prison, including a restricted Windows 11 Pro device, touchscreen access, a locked-down browser, controlled scanning, a local .NET 8 Scanner Bridge, session isolation and secure session teardown.
+We have started exploring how HAKI kiosks extend the same digital legal-assistance service into prisons and correctional facilities. We have started testing feasibility at Nairobi Industrial Area Remand Prison, including a restricted Windows 11 Pro device, touchscreen access, a locked-down browser, controlled scanning, a local .NET 8 Scanner Bridge, session isolation and secure session teardown.
 
 The kiosk connects a person in custody to HAKI's established intake and document-submission workflows. It provides a controlled route to request legal assistance and submit relevant documents without requiring unrestricted internet or personal device access.
 
@@ -85,7 +85,7 @@ Pseudonyms are an internal privacy control for processing, not the format of the
 
 Re-identification is limited to authorised advocate roles, case-level permissions and the relevant case. Every reconstruction is access-controlled and auditable. Analytical agents and external model providers never receive the mapping vault or perform identity reconstruction. The reconstruction service returns identity-resolved information only to the authorised advocate workspace. If a token cannot be reliably resolved, the affected finding is flagged for review rather than presented as if its identity were known.
 
-Pseudonymisation is not anonymisation. Contextual information can still permit re-identification and remains subject to safeguards.
+Pseudonymisation is not anonymisation. Contextual information remains capable of enabling re-identification and stays subject to safeguards.
 
 ### 4.5 Stage 1 — Preliminary Case Assessment
 
@@ -190,7 +190,7 @@ The diagram separates automatic preliminary assessment from advocate-initiated f
 
 Each candidate evidence entry retains case and source-document identifiers, immutable source version or checksum reference, page/paragraph/passage location, source quotation or extracted-text reference, candidate proposition and classification, origin (extraction, inference, legal authority or advocate annotation), processing versions, verification status, limitations, links to supporting and contradicting entries, and advocate review history. Internal processing records retain case-scoped identity tokens. The authorised advocate-facing ledger resolves those tokens to real names and identities before display. Stage 1 identity reconstruction occurs before the preliminary brief reaches the advocate; Stage 2 identity reconstruction occurs after analysis, verification and quality control.
 
-New documents can change the assessment of existing findings. The system marks affected entries for reassessment and preserves prior versions rather than silently overwriting them.
+New documents change the assessment of existing findings. The system marks affected entries for reassessment and preserves prior versions rather than silently overwriting them.
 
 ## 10. Implementation and safety boundaries
 
