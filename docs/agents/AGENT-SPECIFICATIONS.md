@@ -7,7 +7,7 @@ HAKI's two-stage intelligence architecture uses **six specialised agent roles**:
 - One Case Intake and Assessment Agent for Stage 1.
 - Five specialised analytical agents for Stage 2.
 
-The specifications define the system's agent architecture. Agent implementation and end-to-end validation remain in development. Synthetic case material is used for testing before any reliance in legal workflows.
+The specifications define the system's agent architecture. Agent implementation and end-to-end validation remain in development. Synthetic case material is used for testing before reliance in legal workflows.
 
 ## Stage 1 — Case Intake and Assessment Agent
 
