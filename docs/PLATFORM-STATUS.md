@@ -38,6 +38,7 @@ The kiosk work is a core access-to-justice workstream because it explores how pe
 
 HAKI is being developed to assist authorised legal professionals with document-intensive legal workflows. The development areas include:
 - Legal-document reading and review support.
+- Automatic, upload-triggered document ingestion and asynchronous analysis orchestration, as an architectural direction requiring implementation and end-to-end validation.
 - Optical Character Recognition (OCR) for scanned documents.
 - Identifier detection and pseudonymisation.
 - Structured information extraction.
