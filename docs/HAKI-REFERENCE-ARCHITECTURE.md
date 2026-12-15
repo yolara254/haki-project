@@ -88,7 +88,7 @@ Once extraction and privacy preparation are complete, the orchestrator automatic
 
 Agent outputs are stored as draft, source-linked records. Verification and quality-control services run on those outputs. The Evidence Ledger is updated with new, changed and unresolved findings. The advocate workspace presents processing status and reviewable results; AI output does not become an established fact or advocate conclusion automatically.
 
-See [Automatic Document Ingestion](architecture/AUTOMATIC-DOCUMENT-INGESTION.md), [Intelligence Orchestration](architecture/INTELLIGENCE-ORCHESTRATION.md) and [Evidence Ledger](../evidence-ledger/EVIDENCE-LEDGER.md).
+See [Automatic Document Ingestion](architecture/AUTOMATIC-DOCUMENT-INGESTION.md), [Intelligence Orchestration](architecture/INTELLIGENCE-ORCHESTRATION.md) and [Evidence Ledger](evidence-ledger/EVIDENCE-LEDGER.md).
 
 ## 5. Five-agent analytical layer
 
@@ -129,7 +129,7 @@ Trust and Privacy Infrastructure is a mandatory boundary across the entire platf
 
 It includes authentication and case-level authorisation; private document storage; identifier detection and task-scoped pseudonymisation; a separately protected identity mapping vault; server-side-only identity reconstruction for authorised purposes; RLS and least-privilege service access; a secure model gateway; prompt-injection protections; auditability without raw sensitive content in logs; retention, deletion, backup and incident-response controls; and kiosk lockdown and session isolation where custodial access is approved.
 
-See [Pseudonymisation Architecture](../privacy/PSEUDONYMISATION-ARCHITECTURE.md), [Token Mapping Vault](../privacy/TOKEN-MAPPING-VAULT.md) and [Secure Reconstruction](../privacy/SECURE-RECONSTRUCTION.md).
+See [Pseudonymisation Architecture](privacy/PSEUDONYMISATION-ARCHITECTURE.md), [Token Mapping Vault](privacy/TOKEN-MAPPING-VAULT.md) and [Secure Reconstruction](privacy/SECURE-RECONSTRUCTION.md).
 
 ## 8. Conceptual system flow
 
