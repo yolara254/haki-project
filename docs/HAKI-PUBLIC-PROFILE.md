@@ -5,9 +5,9 @@
 
 HAKI is an integrated digital justice platform developed by **Young Offenders Legal Aid and Reform Advocacy (YOLARA)** in Kenya. It connects people seeking legal assistance with advocates, while bringing digital access, custodial access work and legal intelligence into one connected platform.
 
-For a person living on a low income, travelling to a legal-aid office can mean spending money needed for another household expense. For someone who depends on casual work, taking a day away can mean losing the wages needed to feed their family — or risking the next day's work. People living outside Nairobi face the added cost and difficulty of distance.
+For a person living on a low income, travelling to a legal-aid office can mean spending money needed for another household expense. For someone who depends on casual work, taking a day away means losing the wages needed to feed their family — or risking the next day's work. People living outside Nairobi face the added cost and difficulty of distance.
 
-Coming to seek legal assistance should not itself become a source of vulnerability. **Access to justice is not determined by how deep a person's pockets are.**
+Coming to seek legal assistance is not itself another source of vulnerability. **Access to justice is not determined by how deep a person's pockets are.**
 
 HAKI uses technology to reduce avoidable barriers for people seeking help and to support the advocates working with them. It brings together digital access to legal assistance, custodial kiosk feasibility work and an Evidence Intelligence Engine for authorised advocates.
 
@@ -44,7 +44,7 @@ The kiosk connects a person in custody to the same HAKI legal-assistance platfor
 
 ### 3. Better tools for advocates
 
-Grassroots legal-aid organisations often work with small teams and limited resources. Advocates handle lengthy documents, evidence organisation and legal research alongside client-facing work. Clients still deserve careful preparation, thorough research and considered representation.
+Grassroots legal-aid organisations often work with small teams and limited resources. Advocates handle lengthy documents, evidence organisation and legal research alongside client-facing work. Clients deserve careful preparation, thorough research and considered representation.
 
 HAKI's Evidence Intelligence Engine is being developed to extend the capacity of authorised advocates through document intelligence, evidence organisation, chronology and contradiction analysis, Kenyan legal research and adversarial review. It strengthens professional preparation; it does not replace advocates or their judgement.
 
