@@ -321,24 +321,13 @@ The architecture is implemented against the actual application, database schema,
 
 The digital legal-assistance and case-management platform is operational. HAKI's legal-intelligence capabilities are in development, with document intelligence, OCR, identifier detection, pseudonymisation, structured information extraction and advocate review forming key areas of work. The custodial kiosk model is at the feasibility and institutional-engagement stage.
 
-The architecture defines how these capabilities connect and the controls that govern them. It is not a statement that every analytical component described here is deployed or production-ready. Current implementation status is maintained in [Platform Status](PLATFORM-STATUS.md).
-
-Implementation and changes to the live platform must preserve the existing application and its security boundaries. Work proceeds through:
-
-1. Review of the actual application, database schema, storage, authentication, roles and row-level security.
-2. Verification of existing document-processing and pseudonymisation workflows.
-3. Mapping of intelligence records to existing case and document identifiers.
-4. Definition and review of the threat model, data-protection requirements and retention rules.
-5. Testing with synthetic case material and authorised advocate feedback.
-6. Controlled release with monitoring, error handling and documented rollback procedures.
-
-Changes should be additive, backward-compatible and separately reviewed. Existing production workflows, roles, policies and source records must not be weakened or replaced when introducing intelligence capabilities.
+HAKI's implementation preserves the integrity of the existing application, database, authentication model, role permissions, row-level security and private document storage. Intelligence capabilities integrate with existing case and document records through controlled, backward-compatible interfaces. Security, privacy, evidence traceability and advocate oversight govern every integration.
 
 ## 11. Custodial access
 
 YOLARA is assessing a controlled kiosk model focused on Nairobi Industrial Area Prison. The work considers device lockdown, session isolation, secure document scanning, confidentiality, accessibility, connectivity, maintenance and institutional procedures.
 
-The kiosk is an access channel within the wider HAKI architecture. Its feasibility and any implementation are subject to institutional engagement, relevant approvals and agreed procedures. It is not represented as an operational prison service or an approved prison-wide deployment.
+The kiosk is an access channel within the wider HAKI architecture, connecting people in custodial settings with HAKI's digital legal-assistance workflows.
 
 ## 12. Intended contribution
 
