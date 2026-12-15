@@ -1,306 +1,171 @@
 # HAKI Evidence Intelligence Engine
-## Advocate-centred, evidence-grounded legal intelligence
+## Two-stage, advocate-centred and evidence-grounded legal intelligence
 
 ## 1. Purpose
 
-The HAKI Evidence Intelligence Engine is the legal-intelligence layer within HAKI's integrated digital justice platform. It equips authorised advocates with structured ways to examine complex case documents, organise evidence, reconstruct events, identify inconsistencies, research Kenyan law and test preliminary analysis.
+The HAKI Evidence Intelligence Engine is the legal-intelligence layer within HAKI's integrated digital justice platform. It helps advocates understand potential matters before representation and conduct deeper evidence-grounded analysis after accepting a matter.
 
-Its central design principle is:
+The Engine follows two distinct stages:
 
-> Every material analytical claim should remain connected to the source material that supports, qualifies or contradicts it.
+- **Stage 1 — Preliminary Case Assessment:** an authorised intake upload starts a privacy-preserving assessment that prepares an evidence-linked brief for the advocate's representation decision.
+- **Stage 2 — Full Case Processing:** after accepting representation, the advocate initiates the dedicated **Full Case Processing** control and approves the proposed pseudonymisation before the five specialised analytical agents begin.
 
-The Engine brings document intelligence, evidence analysis, chronology and contradiction analysis, Kenyan legal research, adversarial review and independent verification into a coordinated advocate workflow.
+Its central principle is:
 
-It operates within HAKI's case environment. It is not a public chatbot or an autonomous legal decision-maker.
+> Every material analytical claim remains connected to the source material that supports, qualifies or contradicts it.
 
-## 2. Core analytical capabilities
+The Engine is part of HAKI's governed case environment. It is not a public chatbot or an autonomous legal decision-maker.
 
-### 2.1 Document Intelligence
+## 2. Stage 1 — Preliminary Case Assessment
 
-Document Intelligence prepares legal material for structured examination.
+### Case Intake and Assessment Agent
 
-Core responsibilities:
+An authorised upload enters secure storage, extraction, OCR, identifier detection, contextual re-identification assessment, task-scoped pseudonymisation and privacy validation.
 
-- Classify selected documents by type and relevance.
-- Extract text from digital documents and OCR output.
-- Identify candidate people, organisations, dates, locations, events, references and document structure.
-- Preserve document identifiers, versions and page or passage references.
-- Identify incomplete, ambiguous or low-confidence extraction.
-- Retain the relationship between extracted information and the original document.
+The Case Intake and Assessment Agent receives only minimum-necessary, privacy-validated pseudonymised content. It prepares a structured brief covering:
 
-Outputs include structured document metadata, extracted text, candidate entities and source-location references. Original documents remain authoritative.
+- Nature of the matter and apparent legal-assistance need.
+- Parties, allegations, charges, claims and issues recorded in the documents.
+- Procedural history and important dates.
+- Urgent issues, including custody and upcoming court events.
+- Missing documents and information.
+- Inconsistencies and questions requiring clarification.
+- Source references for every factual statement.
+- Extraction limitations, uncertainty and unresolved matters.
 
-### 2.2 Evidence Analysis and Evidence Ledger
+The agent distinguishes source-recorded facts, allegations, client-reported information, inference and unresolved questions. It does not decide whether representation is accepted or determine guilt, innocence, bail, liberty or legal rights.
 
-Evidence Analysis organises candidate factual claims and maintains their relationship to source material.
+Source checks run before a separate server-side reconstruction service resolves identities. The authorised advocate receives the preliminary brief with real names and identities, not pseudonyms, and records whether to accept representation, request information, decline or refer the matter.
 
-The Evidence Ledger is the shared provenance record for analytical work. It distinguishes:
+Urgent issues are surfaced immediately and do not wait for the representation decision.
 
-- **Source content:** information appearing directly in an original document.
-- **Extracted information:** text or structured data obtained through document processing.
-- **Candidate claim:** a factual proposition identified for examination.
-- **Inference:** an interpretation derived from one or more source items.
-- **Advocate annotation:** a correction, observation or assessment entered by an authorised professional.
-- **External legal authority:** legislation, judicial decisions or other identified legal sources.
+## 3. Stage 2 — Full Case Processing
 
-Each evidence record should preserve, where applicable:
+After accepting representation, the advocate initiates full analysis through the dedicated **Full Case Processing** control in the advocate workspace.
 
-- Case reference and source-document identifier.
-- Document version or immutable source reference.
-- Page, paragraph, passage or other location reference.
-- Exact quotation or extracted text, subject to secure handling.
-- Candidate claim and its relationship to the source.
-- Whether the item is direct extraction, inference or advocate annotation.
-- Processing method and relevant version information.
-- Verification state and unresolved limitations.
-- Advocate review and correction history.
+HAKI prepares case-scoped pseudonymisation and contextual risk checks, then presents a privacy review. The advocate checks and approves or corrects the proposed pseudonymisation. External analytical processing remains blocked until the required approval is recorded.
 
-A claim may link to multiple supporting, conflicting or qualifying sources. Missing or insufficient support is represented explicitly rather than filled with invented facts.
+The five specialised agents then analyse approved, task-scoped pseudonymised material.
 
-### 2.3 Chronology Analysis
+### 3.1 Document Intelligence Agent
 
-Chronology Analysis organises source-linked events into a reviewable sequence.
+Classifies documents, structures extracted information, assesses extraction quality, preserves page and passage references, and flags unreadable or missing content.
 
-It:
+### 3.2 Evidence Analyst Agent
 
-- Extracts candidate dates, times and events from selected material.
-- Normalises date formats while retaining the source representation.
-- Groups events by case and relevant participants.
-- Identifies gaps, overlaps and sequence anomalies.
-- Links each event to the source document and passage.
-- Distinguishes explicit dates from inferred or approximate dates.
+Identifies candidate factual propositions, distinguishes allegations and observations from inference, and links each proposition to supporting and contradicting source passages.
 
-A chronology entry is a reviewable representation of source information, not an independent finding that an event occurred.
+### 3.3 Chronology and Contradiction Agent
 
-### 2.4 Contradiction Analysis
+Builds source-linked timelines, compares accounts and records potential inconsistencies without silently resolving them.
 
-Contradiction Analysis identifies potential inconsistencies across statements, documents and event records.
+### 3.4 Kenyan Legal Research Agent
 
-It examines:
+Identifies legal issues and retrieves traceable Kenyan legislation and judicial authorities. It distinguishes verified source material from research leads requiring professional confirmation.
 
-- Differences in dates, times and sequences.
-- Variations in descriptions of the same event.
-- Conflicting attributions, locations or actions.
-- Differences between statements and documentary records.
-- Missing information that may affect interpretation.
+### 3.5 Adversarial Review Agent
 
-Each identified issue should present the relevant source passages together, explain the nature of the inconsistency and preserve the context needed for advocate examination.
+Challenges unsupported assertions, identifies alternative interpretations, examines gaps in reasoning and surfaces evidential or legal weaknesses.
 
-An inconsistency is an investigative issue, not automatic proof of dishonesty, fabrication or wrongdoing.
-
-### 2.5 Kenyan Legal Research
-
-The Kenyan Legal Research capability supports advocates in locating and examining relevant legal authorities.
-
-It:
-
-- Retrieves legislation and judicial decisions from identified legal sources.
-- Records court, date, citation and source references where available.
-- Identifies relevant provisions and passages.
-- Connects a research proposition to the authority supporting it.
-- Distinguishes retrieved legal material from generated explanation.
-- Supports checks that cited authorities and quotations correspond to the underlying source.
-
-Legal research outputs are materials for professional examination. Advocates determine the relevance, current validity and application of an authority to the matter.
-
-### 2.6 Adversarial Review
-
-Adversarial Review tests preliminary analysis rather than merely reinforcing it.
-
-It:
-
-- Identifies assumptions and unsupported steps in reasoning.
-- Surfaces evidence that may weaken or qualify a proposed argument.
-- Presents alternative interpretations of disputed material.
-- Identifies missing evidence and questions requiring further investigation.
-- Tests whether a conclusion goes beyond what its sources establish.
-
-The purpose is to improve the quality of professional examination, not to generate a predetermined position.
-
-## 3. Supporting services
-
-The analytical capabilities operate through shared services with defined responsibilities.
+## 4. Shared orchestration and verification services
 
 ### Intelligence Orchestrator
 
-The orchestrator coordinates routine analysis through trusted, event-driven processing. A successful document upload through an authorised HAKI workflow creates the ingestion event and starts the standard processing pipeline automatically; an advocate does not need to initiate routine analysis.
+The orchestrator manages stage-specific triggers, task dependencies, case association, permissions, minimum-necessary context, asynchronous execution, retries, recovery and processing history.
 
-Responsibilities:
-
-- Receive trusted document-ingested events from authorised HAKI upload workflows.
-- Create the routine ingestion and analysis job automatically; do not wait for an advocate to press an analysis button.
-- Confirm document-to-client, request or case association and enforce service-level permissions.
-- Select the minimum relevant information for each automatically scheduled task.
-- Coordinate processing steps and dependencies.
-- Apply model and processing policies.
-- Maintain explicit job states and error handling.
-- Keep case context isolated.
-- Record relevant processing and audit events.
+It starts Stage 1 after an authorised intake upload passes privacy preparation. It starts Stage 2 only after representation acceptance, advocate initiation through **Full Case Processing**, and approval of the privacy review.
 
 ### Verification Engine
 
-The Verification Engine performs independent checks, prioritising deterministic methods where available.
+The Verification Engine performs deterministic checks where available:
+- Compares quotations with source text.
+- Confirms document, page and passage references.
+- Validates dates, ordering and arithmetic.
+- Checks legal citation structure and source retrieval.
+- Identifies unsupported claims and missing references.
 
-Checks include:
-
-- Comparing quotations with source text.
-- Confirming document, page and passage references.
-- Validating dates, ordering and arithmetic.
-- Checking citation structure and source retrieval.
-- Identifying unsupported claims and missing references.
-
-A check is recorded as passed, failed or not completed. Agreement from another language model is not, by itself, independent verification.
+A check is recorded as passed, failed or not completed. Agreement from another language model is not independent verification.
 
 ### Quality Control Engine
 
-The Quality Control Engine checks whether an analytical task is complete and suitable for advocate review.
+The Quality Control Engine checks task completeness, required dependencies, source references, missing citations, unresolved verification failures, partial extraction and incomplete processing. Incomplete or failed work remains clearly identified.
 
-It examines:
+## 5. Identity reconstruction and advocate presentation
 
-- Required processing steps and dependencies.
-- Presence and integrity of source references.
-- Missing citations and unsupported claims.
-- Unresolved verification failures.
-- Partial extraction and incomplete processing.
-- Consistency of the report with the task's defined scope.
+Both stages use pseudonymised content for external AI processing. The identity mapping remains in a separately protected vault unavailable to agents and external model providers.
 
-Incomplete or failed work is clearly identified and is not presented as a completed result.
+- **Stage 1:** source checks finish, then the server-side reconstruction service resolves identities before the preliminary brief reaches the advocate.
+- **Stage 2:** agent analysis, verification and quality control finish, then the reconstruction service resolves identities before findings reach the advocate-facing Evidence Ledger and workspace.
 
-### Advocate Review Interface
+**Pseudonyms are an internal privacy control. Advocates work with real names and identities, not pseudonym-only reports.**
 
-The Advocate Review Interface brings the analytical work into the professional case workflow.
+The reconstruction service confirms case assignment, role permissions and purpose; resolves only required tokens; records each reconstruction event; and returns identity-resolved information only to the authorised HAKI workflow. Unresolved tokens are flagged for review.
 
-It presents:
+## 6. Evidence Ledger
 
-- Source-linked claims and extracted information.
-- Document references and relevant passages.
-- Draft chronologies and potential contradictions.
-- Legal research results and authority references.
-- Adversarial review findings.
-- Verification outcomes, uncertainty and unresolved issues.
+The Evidence Ledger is the persistent, source-linked record for both stages.
 
-Advocates can correct, annotate, challenge, reject and decide whether to use the material. Review decisions remain attributable to the responsible professional.
+The Preliminary Evidence View records uploaded documents, extracted information, allegations, procedural events, initial propositions, urgency flags, missing information and source references.
 
-## 4. End-to-end processing pipeline
+The Full Case Evidence Ledger adds supporting and contradicting evidence, chronology, legal research, adversarial observations, verification results, evidential gaps and advocate annotations.
 
-The Engine coordinates its capabilities through a controlled sequence:
+Internal records retain case-scoped tokens. The advocate-facing view displays identity-resolved findings. Every entry preserves source document, version, page or passage, processing history, uncertainty, verification state and advocate review history.
 
-1. **Upload event:** a client or authorised user submits a document through an existing HAKI upload workflow. A trusted server-side document-ingested event starts routine processing automatically.
-2. **Registration and association:** the system registers the upload and checks its relationship to the client, intake request or case. Unresolved associations are held in a restricted queue; the system must not guess.
-3. **File validation:** the service checks file integrity, permitted type, size and processing eligibility.
-4. **Trusted extraction:** digital text is extracted and OCR is used for scanned material where an approved service is configured. Source page and passage references are preserved.
-5. **Privacy preparation:** direct identifiers and contextual risks are assessed; task-scoped pseudonymised material is prepared and identity mappings remain separately protected.
-6. **Automatic orchestration:** the orchestrator schedules relevant analytical jobs without an advocate initiating routine analysis.
-7. **Document intelligence:** documents are classified and candidate information is extracted with source references.
-8. **Evidence organisation:** candidate claims are added to the Evidence Ledger and linked to supporting, conflicting or qualifying sources.
-9. **Specialist analysis:** chronology, contradiction analysis, Kenyan legal research and adversarial review are scheduled according to available material and dependencies.
-10. **Verification and quality control:** independent checks examine source references, quotations, dates, completeness and unresolved issues.
-11. **Advocate review:** results and processing status appear in the authorised case workspace. The advocate examines source material, corrects or rejects findings and decides how any material may be used.
-12. **Audit and lifecycle management:** processing, corrections and review events are recorded, and information is handled under applicable retention and deletion controls.
+A source-reference check does not establish that an allegation is true or a proposition is judicially established.
 
-An advocate may request additional targeted analysis after reviewing the automatically generated material. That optional follow-up does not replace or delay the upload-triggered routine pipeline.
-
-A failed permission check stops the operation. Missing sources, incomplete extraction and failed verification are represented in the task result. Re-identification is a separately authorised server-side operation and is not an automatic step in analytical processing.
-
-## 5. Information and trust boundaries
-
-The Engine works with distinct information classes:
+## 7. Information and trust boundaries
 
 | Information class | Role in the workflow |
 |---|---|
-| Original case documents | Authoritative source material |
+| Original case documents | Authoritative source material, retained in private HAKI storage |
 | Extracted text and OCR output | Searchable representation of source documents |
-| Pseudonymised processing material | Task-specific information used for analytical processing |
+| Pseudonymised processing material | Task-specific content used by AI agents |
 | Identity mapping | Separately protected relationship between tokens and actual identities |
-| Evidence records | Source-linked candidate claims and provenance information |
-| Analytical outputs | Draft analysis, timelines, research and review material |
+| Preliminary case brief | Identity-resolved, source-linked assessment for representation review |
+| Evidence records | Source-linked propositions and provenance |
+| Analytical outputs | Draft findings, timelines, legal research and adversarial review |
 | Verification and audit records | Checks performed, task state and significant actions |
+| Advocate-facing ledger | Identity-resolved information for authorised professional review |
 
-The following controls apply throughout the pipeline:
+Controls include server- and data-layer authorisation, case isolation, privacy validation before external model processing, no identity mapping in model inputs, server-side credentials, private document storage, restricted logging, prompt-injection protection, retention/deletion controls and auditable identity reconstruction.
 
-- Role- and case-based authorisation at server and data layers.
-- Case-isolated processing and retrieval.
-- Pseudonymisation before authorised model processing where applicable.
-- No identity mapping in ordinary model inputs.
-- Server-side management of model credentials and privileged keys.
-- Private document storage and controlled document access.
-- Restricted logging that avoids unnecessary sensitive case content.
-- Defined retention and deletion for source copies, extracted text, intermediate artefacts and outputs.
-- Protection against prompt injection and malicious instructions embedded in uploaded documents.
+## 8. Failure handling
 
-## 6. Failure handling and quality states
+The Engine exposes clear states for intake, association, extraction, privacy preparation, privacy review, preliminary assessment, representation decision, full processing, verification, quality control, identity reconstruction, completion with warnings and failure.
 
-The Engine must make the state of analytical work clear to the advocate.
+A failed privacy check blocks external AI processing. A failed upstream task prevents dependent tasks from being presented as complete. No silent fallback to unpseudonymised external model inputs is permitted.
 
-| State | Meaning |
-|---|---|
-| Pending | The task has been accepted and is awaiting processing. |
-| Processing | Required analytical steps are underway. |
-| Completed | Required steps and applicable quality checks have completed. |
-| Completed with issues | An output is available, with limitations or unresolved issues clearly identified. |
-| Failed | The task could not be completed. |
-| Verification failed | One or more required checks did not pass. |
-| Permission denied | The user is not authorised to perform the requested operation. |
+## 9. Evaluation
 
-A completed state does not mean that an advocate has approved the analysis or that its legal conclusions are correct. It means the defined processing workflow has reached its completion criteria. Professional review remains essential.
-
-## 7. Evaluation framework
-
-Each capability is evaluated against its specific task and source material.
+Both stages are evaluated with synthetic case material before reliance in legal workflows.
 
 | Capability | Evaluation focus |
 |---|---|
-| Document Intelligence | Extraction fidelity, classification quality, OCR performance and source-location accuracy |
-| Pseudonymisation | Identifier detection, replacement accuracy, token consistency and contextual identification risk |
-| Evidence Analysis | Claim accuracy, source attribution, unsupported assertions and treatment of conflicting evidence |
-| Chronology Analysis | Date extraction, event ordering, inferred-date handling and source traceability |
-| Contradiction Analysis | Relevant inconsistency detection, false positives and quality of supporting passages |
-| Kenyan Legal Research | Authority relevance, citation accuracy, source retrieval and quotation fidelity |
-| Adversarial Review | Identification of assumptions, alternative interpretations and unsupported conclusions |
-| Verification Engine | Detection of incorrect quotations, missing sources, citation errors and failed checks |
-| Quality Control | Completeness, traceability and correct handling of partial or failed tasks |
-| Advocate Review Interface | Usability, correction patterns, review quality and professional usefulness |
+| Intake and assessment | Source fidelity, coverage, urgency flags, missing information and unsupported assertions |
+| OCR and extraction | Extraction fidelity, OCR performance and page/passage accuracy |
+| Pseudonymisation | Identifier detection, token consistency and contextual re-identification risk |
+| Evidence analysis | Claim accuracy, source attribution and treatment of conflicting evidence |
+| Chronology | Date extraction, event ordering and source traceability |
+| Contradiction analysis | Relevant inconsistency detection and false positives |
+| Kenyan legal research | Authority relevance, citation accuracy and source retrieval |
+| Adversarial review | Assumptions, alternative interpretations and unsupported conclusions |
+| Verification and quality control | Detection of source errors, missing references and incomplete tasks |
+| Identity reconstruction | Correct mapping, access control and auditability |
+| Advocate interface | Usability, correction patterns and professional usefulness |
 
-Early development and controlled evaluation use synthetic case material. Evaluation should involve practising advocates and document performance, errors, limitations and resulting improvements.
+## 10. Professional boundaries
 
-## 8. Development and implementation
-
-The Evidence Intelligence Engine is being developed as part of HAKI's wider legal-intelligence workstream. Its capabilities are organised around the architecture described here and in the [HAKI Reference Architecture](../HAKI-REFERENCE-ARCHITECTURE.md).
-
-Implementation follows the technical integration principles of the HAKI platform:
-
-- Preserve the existing application, database, authentication model, role permissions, row-level security and private document storage.
-- Reuse existing case and document identifiers wherever appropriate.
-- Integrate through controlled, backward-compatible interfaces.
-- Keep original case records authoritative.
-- Enforce case isolation and server-side authorisation.
-- Keep identity mappings separate from processing material.
-- Preserve source references throughout extraction and analysis.
-- Make failures and incomplete results visible.
-- Maintain appropriate audit, retention and deletion controls.
-
-The current implementation status of the legal-intelligence capabilities is maintained in [Platform Status](../PLATFORM-STATUS.md).
-
-## 9. Professional and ethical boundaries
-
-The Evidence Intelligence Engine supports authorised legal professionals. Its outputs are materials for review, not autonomous legal decisions.
-
-The Engine does not independently determine:
-
-- Guilt, innocence or criminal responsibility.
-- Whether a person should be arrested, detained or released.
-- Bail, sentencing or other judicial outcomes.
-- Legal eligibility or entitlement to representation.
-- Final legal advice, strategy or professional conclusions.
+The Engine supports authorised legal professionals. It does not independently determine guilt, innocence, criminal responsibility, arrest, detention, release, bail, sentencing, entitlement to representation or other matters affecting liberty and legal rights.
 
 Advocates remain responsible for examining sources, applying legal judgement and deciding whether and how analytical material is used. Original documents and authoritative legal sources remain the basis for professional assessment.
 
-## 10. Relationship to the HAKI documentation
+## 11. Related documentation
 
-- [HAKI Reference Architecture](../HAKI-REFERENCE-ARCHITECTURE.md) — system layers, components and trust boundaries.
-- [Privacy-Preserving AI](../PRIVACY-PRESERVING-AI.md) — pseudonymisation, identity separation and secure processing.
-- [Responsible AI Principles](../RESPONSIBLE-AI-PRINCIPLES.md) — human agency, evidence integrity and governance.
-- [Technical Roadmap](../TECHNICAL-ROADMAP.md) — development workstreams and sequencing.
-- [Platform Status](../PLATFORM-STATUS.md) — current implementation status.
-
-The Evidence Intelligence Engine is the point at which HAKI's digital case environment, privacy architecture and advocate-centred legal intelligence come together.
+- [HAKI Reference Architecture](../HAKI-REFERENCE-ARCHITECTURE.md)
+- [Automatic Document Ingestion](../architecture/AUTOMATIC-DOCUMENT-INGESTION.md)
+- [Intelligence Orchestration](../architecture/INTELLIGENCE-ORCHESTRATION.md)
+- [Agent Specifications](../agents/AGENT-SPECIFICATIONS.md)
+- [Privacy-Preserving AI](../PRIVACY-PRESERVING-AI.md)
+- [Evidence Ledger](../evidence-ledger/EVIDENCE-LEDGER.md)
+- [Technical Roadmap](../TECHNICAL-ROADMAP.md)
+- [Platform Status](../PLATFORM-STATUS.md)
