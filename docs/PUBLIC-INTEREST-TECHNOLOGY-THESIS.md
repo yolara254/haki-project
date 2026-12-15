@@ -17,17 +17,17 @@ The central proposition is that **access to justice requires both access to lega
 
 Access to justice is often framed as the ability to find a lawyer or obtain legal representation. That is essential, but the pathway is wider.
 
-People may face barriers in communicating their circumstances, submitting documents, travelling to legal-aid services, remaining connected to an advocate or understanding the progress of a matter. These practical barriers shape whether a person can meaningfully participate in the process.
+People face barriers in communicating their circumstances, submitting documents, travelling to legal-aid services, remaining connected to an advocate or understanding the progress of a matter. These practical barriers shape whether a person can meaningfully participate in the process.
 
-The advocate then faces a different but connected challenge. Criminal matters can involve charge documents, witness statements, police records, medical reports, hearing records, correspondence and other material spread across different formats. Establishing what happened, when it happened, who said what and which sources support a factual proposition requires careful review and comparison.
+The advocate then faces a different but connected challenge. Criminal matters involve charge documents, witness statements, police records, medical reports, hearing records, correspondence and other material spread across different formats. Establishing what happened, when it happened, who said what and which sources support a factual proposition requires careful review and comparison.
 
-For advocates serving underserved communities, specialist research and evidence-management infrastructure may be limited. The result is a gap between having access to legal assistance and having the tools to work efficiently and rigorously with the information a case contains.
+For advocates serving underserved communities, specialist research and evidence-management infrastructure is often limited. The result is a gap between having access to legal assistance and having the tools to work efficiently and rigorously with the information a case contains.
 
 HAKI treats these as connected dimensions of the same justice problem. It connects the person seeking assistance to the advocate and connects the advocate to structured, evidence-grounded information.
 
 ## 3. Why general-purpose AI is insufficient for legal work
 
-General-purpose AI can summarise documents and generate plausible explanations. Legal work requires more than plausible language.
+General-purpose AI summarises documents and generate plausible explanations. Legal work requires more than plausible language.
 
 An advocate needs to establish:
 
@@ -42,70 +42,81 @@ An advocate needs to establish:
 
 A polished answer without these connections can create misplaced confidence. In criminal justice, that risk matters because information may influence decisions affecting liberty, legal rights and a person's future.
 
-HAKI's approach places evidence traceability, verification and advocate review at the centre of legal intelligence. An analytical output is valuable not simply because it is fluent, but because a professional can examine where it came from, what supports it and what remains uncertain.
+HAKI's approach places evidence traceability, verification and advocate review at the centre of legal intelligence. An analytical output is valuable not simply because it is fluent, but because a professional examines where it came from, what supports it and what remains uncertain.
 
-## 4. The technical contribution: an Evidence Intelligence Engine
+## 4. The technical contribution: a two-stage Evidence Intelligence Engine
 
-HAKI's Evidence Intelligence Engine brings specialist analytical capabilities together around a shared evidence record and controlled advocate workflow.
+HAKI's Evidence Intelligence Engine separates preliminary understanding of a potential matter from full case intelligence after an advocate accepts representation.
 
-Its capabilities include:
+### Stage 1 — Preliminary Case Assessment
 
-### Document Intelligence
-Classifies legal documents, extracts text from digital and scanned material, identifies candidate entities, dates and events, and preserves references to original documents and relevant passages.
+An authorised document upload starts secure intake, extraction, OCR, identifier detection, contextual re-identification assessment, task-scoped pseudonymisation and privacy validation.
 
-### Evidence Analysis and Evidence Ledger
-Organises candidate factual claims and links them to supporting, conflicting or qualifying source material. It distinguishes source content from extraction, inference and advocate annotation.
+The **Case Intake and Assessment Agent** prepares an evidence-linked brief covering the nature of the matter, parties, allegations, procedural history, important dates, urgent issues, missing information and questions requiring clarification. Every factual statement links to the uploaded source document and page or passage.
 
-### Chronology and Contradiction Analysis
-Builds source-linked event timelines and identifies potential inconsistencies across dates, sequences, attributions and accounts. It presents the underlying passages for professional examination.
+The brief undergoes source checks and controlled server-side identity reconstruction before it reaches the authorised advocate. The advocate sees real names and identities and decides whether to accept representation, request more information, decline or refer the matter. Urgent issues are surfaced immediately.
 
-### Kenyan Legal Research
-Retrieves legislation and judicial authorities from identified legal sources, preserves citations and relevant passages, and distinguishes retrieved authority from generated explanation.
+### Stage 2 — Full Case Processing
 
-### Adversarial Review
-Challenges preliminary analysis, surfaces assumptions, identifies evidentiary gaps and presents alternative interpretations.
+After accepting representation, the advocate initiates full analysis through a dedicated **Full Case Processing** control in the advocate workspace.
 
-### Verification and Quality Control
-Checks quotations, source references, dates, calculations and citations where deterministic methods are available. It identifies missing support, failed checks and incomplete processing.
+HAKI prepares case-scoped pseudonymisation and contextual risk checks, then presents a privacy review. The advocate checks and approves or corrects the proposed pseudonymisation before external analytical processing begins.
 
-These capabilities work together through an intelligence orchestrator and an advocate review interface. Advocates can examine, correct, challenge, reject and decide whether to use the resulting material.
+Five specialised agents then analyse approved task-scoped pseudonymised material:
 
-The Evidence Ledger is central to this contribution: it preserves the relationship between a claim and the evidence that supports, qualifies or contradicts it.
+1. **Document Intelligence Agent** — classifies documents and structures extracted information with source references.
+2. **Evidence Analyst Agent** — creates candidate factual propositions linked to supporting and contradicting source passages.
+3. **Chronology and Contradiction Agent** — builds source-linked timelines and identifies potential inconsistencies.
+4. **Kenyan Legal Research Agent** — retrieves traceable Kenyan legal authorities and connects research propositions to source material.
+5. **Adversarial Review Agent** — challenges unsupported assertions, identifies alternative interpretations and surfaces evidential or legal gaps.
+
+The Intelligence Orchestrator coordinates dependencies and processing. The Verification Engine checks quotations, source references, dates, arithmetic and legal citation metadata. The Quality Control Engine checks completeness and unresolved failures.
+
+After analysis, verification and quality control, HAKI automatically reconstructs identities through a separate protected server-side service. The advocate-facing Evidence Ledger and workspace display real names and identities, source references, uncertainty and limitations.
+
+### The Evidence Ledger
+
+The Evidence Ledger is the shared provenance record across both stages. The preliminary view supports the representation decision. The full case ledger connects evidence propositions, supporting and contradicting material, chronology, legal research, adversarial observations, verification results and advocate annotations.
+
+Every material analytical claim remains connected to the source material that supports, qualifies or contradicts it. Internal processing records retain case-scoped pseudonyms; advocates receive identity-resolved findings.
 
 ## 5. Privacy-preserving intelligence by design
 
-Legal case material contains information that can expose a person's identity, circumstances and most sensitive experiences. Privacy must therefore be built into the processing architecture, not added as a final compliance step.
+Legal case material contains information that exposes a person's identity, circumstances and most sensitive experiences. Privacy is built into the processing architecture before information reaches an external AI provider.
 
-HAKI's privacy architecture combines:
+Both stages use the same trusted privacy boundary:
+- **Secure original storage:** original documents remain unchanged in private HAKI storage.
+- **Trusted extraction:** text extraction and OCR preserve source-document, page and passage references.
+- **Identifier detection:** direct identifiers and contextual re-identification risks are assessed.
+- **Task-scoped pseudonymisation:** approved processing content uses consistent case-scoped tokens.
+- **Privacy validation:** detection coverage, token consistency, contextual risk and preservation of evidential meaning are checked before external processing.
+- **Identity separation:** the token-to-identity mapping remains in a separately protected vault unavailable to agents and external model providers.
+- **Controlled reconstruction:** a separate server-side service resolves identities for the authorised advocate view.
+- **Case isolation and access governance:** role, case and task permissions govern access throughout the platform.
+- **Lifecycle controls:** source documents, extracted text, intermediate material and outputs follow retention and deletion rules.
 
-- **Purpose-bound processing:** each analytical task has a defined legal purpose.
-- **Data minimisation:** only information needed for the task is selected.
-- **Pseudonymisation:** direct identifiers are replaced with task-appropriate references in material prepared for analytical processing.
-- **Identity separation:** the relationship between pseudonymous references and actual identities is held in a separately protected mapping.
-- **Controlled re-identification:** identity restoration occurs through a separately authorised server-side process.
-- **Case isolation:** processing and retrieval remain within the authorised case context.
-- **Access governance:** role, case and task permissions are enforced across the platform.
-- **Lifecycle controls:** source documents, extracted text, intermediate material and outputs are governed through retention and deletion rules.
+Stage 1 uses privacy-validated pseudonymised content for preliminary assessment. Source checks and identity reconstruction finish before the preliminary brief reaches the advocate.
 
-Original case records remain authoritative. Pseudonymisation creates a protected processing representation; it does not replace the source record. Contextual details are also considered because removing names alone does not necessarily prevent identification.
+Stage 2 adds an explicit advocate privacy-review gate. The five analytical agents receive approved pseudonymised content only after the advocate checks and approves or corrects the proposed pseudonymisation.
 
-The result is an architecture in which privacy, identity separation and professional authorisation shape how legal intelligence works.
+Pseudonymisation reduces exposure; it does not equal anonymisation. Contextual details and combinations of facts remain part of the re-identification risk assessment.
 
 ## 6. Human agency, evidence integrity and accountability
 
-HAKI is designed to strengthen professional legal work, not to transfer legal responsibility to an AI system.
+HAKI strengthens professional legal work without transferring legal responsibility to an AI system.
 
-Routine document analysis is triggered automatically when a document is submitted through an authorised HAKI upload workflow; advocates do not need to initiate the standard processing pipeline. They examine the resulting outputs against source material, apply professional judgement, correct or reject findings and decide how information may be used. Advocates may request additional targeted analysis where needed. They remain responsible for legal advice, strategy and professional decisions.
+The two stages have distinct triggers and purposes. Stage 1 begins after an authorised intake upload and prepares a source-linked, identity-resolved brief for the representation decision. Stage 2 begins only after an advocate accepts representation, initiates **Full Case Processing** and approves the privacy review.
 
-The system does not autonomously determine guilt, innocence, bail, detention, sentencing or other matters affecting liberty or legal rights. It does not turn an analytical suggestion into a judicial finding or an established fact.
+Advocates examine the resulting outputs against source material, apply professional judgement, correct or reject findings and decide how information is used. Identity reconstruction takes place automatically before results reach the advocate; advocates do not work from pseudonym-only reports.
+
+The system does not autonomously determine guilt, innocence, bail, detention, sentencing or other matters affecting liberty or legal rights. An analytical suggestion does not become a judicial finding or established fact.
 
 The architecture reinforces human accountability through:
-
 - Source-linked claims and visible evidence references.
-- Clear distinctions between source material, inference and generated explanation.
+- Clear distinctions between source material, allegation, inference and generated explanation.
 - Visible uncertainty, missing information and failed checks.
 - Advocate correction, annotation and review workflows.
-- Records of significant processing and review actions.
+- Records of representation decisions, processing approvals and review actions.
 - Preservation of original documents and appropriate correction history.
 
 People whose information is processed are rights-holders. Their privacy, dignity and ability to seek appropriate correction are central to the system's purpose.
@@ -118,7 +129,7 @@ The underlying technical challenges extend beyond one jurisdiction. Legal-aid en
 
 The approach is not to export one jurisdiction's legal rules or procedures into another. Legal research, court processes, institutional arrangements and data-protection obligations must remain jurisdiction-specific.
 
-The transferable contribution is the infrastructure pattern: evidence-linked analysis, privacy-preserving processing, controlled professional workflows, independent verification and human accountability. That pattern can inform other public-interest legal technology efforts while allowing local institutions and legal professionals to shape their own implementations.
+The transferable contribution is the infrastructure pattern: evidence-linked analysis, privacy-preserving processing, controlled professional workflows, independent verification and human accountability. That pattern informs other public-interest legal technology efforts while allowing local institutions and legal professionals to shape their own implementations.
 
 ## 8. Public-interest infrastructure, not merely a product feature
 
@@ -144,15 +155,15 @@ Success is not measured only by the number of AI features released or documents 
 
 Relevant measures include:
 
-- Whether advocates can trace analytical claims to the sources that support them.
+- Whether advocates trace analytical claims to the sources that support them.
 - Whether missing, conflicting and unverified information is made visible.
 - Whether document processing reduces avoidable information-handling friction.
 - Whether pseudonymisation and case-isolation controls withstand security testing.
-- Whether advocates can understand, correct and reject AI-supported outputs.
+- Whether advocates understand, correct and reject AI-supported outputs.
 - Whether people seeking assistance experience a more accessible and coherent legal-assistance pathway.
-- Whether the documented methods can be examined and adapted by other public-interest teams.
+- Whether the documented methods are available for examination and adaptation by other public-interest teams.
 
-These questions require structured evaluation, advocate participation and documented findings. Claims about accuracy, time savings and legal outcomes should be grounded in measured evidence.
+These questions require structured evaluation, advocate participation and documented findings. Claims about accuracy, time savings and legal outcomes are grounded in measured evidence.
 
 ## 10. The thesis
 
