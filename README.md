@@ -2,9 +2,9 @@
 
 **Connecting people to justice. Equipping advocates with intelligence.**
 
-HAKI is an integrated digital justice platform developed by **Young Offenders Legal Aid and Reform Advocacy (YOLARA)** in Kenya. It begins with a simple conviction: access to justice should not depend on how much money a person has, where they live or how much time away from work they can afford.
+HAKI is an integrated digital justice platform developed by **Young Offenders Legal Aid and Reform Advocacy (YOLARA)** in Kenya. It begins with a simple conviction: access to justice is not determined by how much money a person has, where they live or how much time away from work their circumstances allow.
 
-For a low-income family, travelling to a legal-aid office can mean choosing between paying for transport and meeting another household need. For someone who earns a living through casual work, taking a day to visit an office may mean losing that day's income — and sometimes risking the next day's work as well. For people living outside Nairobi, the distance can make seeking help even harder. A visit to ask for legal assistance should never become another source of financial vulnerability.
+For a low-income family, travelling to a legal-aid office often forces a choice between paying for transport and meeting another household need. For someone who earns a living through casual work, taking a day to visit an office means losing that day's income — and sometimes risking the next day's work as well. For people living outside Nairobi, the distance adds another barrier to seeking help. Seeking legal assistance must never become another source of financial vulnerability.
 
 These realities shape HAKI. We use technology to make legal assistance easier to reach, to explore secure access for people in custody, and to give advocates better tools to serve clients well — even when a grassroots organisation has limited staff, time and research resources.
 
@@ -24,9 +24,9 @@ These are not three separate products. They are connected parts of one justice i
 
 ## The human problem behind HAKI
 
-Access to justice is often discussed in terms of laws, courts and legal rights. But for many families, the first barrier comes much earlier: getting to the person who can help.
+Access to justice is often discussed in terms of laws, courts and legal rights. But for many families, the first barrier comes much earlier: getting to the person able to help.
 
-A client may need transport fare they do not have. They may live several hours from Nairobi, where our offices are based. They may be a casual labourer whose family depends on the wages earned that day. Taking time off to visit an office can mean losing income needed for food, rent or school costs. In insecure work, being absent can also mean being replaced. The decision to seek legal help should not force a family to take on another financial risk.
+A client often lacks the transport fare to reach an office. Some live several hours from Nairobi, where our offices are based. Some depend on casual wages that their families need for daily essentials. Taking time off to visit an office means losing income needed for food, rent or school costs. In insecure work, absence also carries the risk of being replaced. Seeking legal help must not force a family to take on another financial risk.
 
 The same practical pressures affect the organisations trying to provide that help. Physical prison visits take advocates' time and money, especially when travel is frequent or distances are long. Grassroots organisations work with limited budgets and small teams. They cannot always afford extensive travel or dedicated research capacity, even when a case deserves careful attention. That does not mean their clients deserve less thoughtful support.
 
@@ -107,7 +107,7 @@ The ambition is practical: help a small legal-aid team work with greater reach a
 
 ## How the three capabilities work together
 
-A person seeks assistance through HAKI's digital platform or, subject to institutional arrangements, through a controlled custodial kiosk. Their request and permitted case information enter the shared case-management workflow. Stage 1 prepares a source-linked preliminary brief so an advocate can understand the matter and make a representation decision. After accepting representation, the advocate initiates Stage 2 through **Full Case Processing** and reviews the privacy preparation before detailed analysis starts.
+A person seeks assistance through HAKI's digital platform or, subject to institutional arrangements, through a controlled custodial kiosk. Their request and permitted case information enter the shared case-management workflow. Stage 1 prepares a source-linked preliminary brief so an advocate understands the matter and make a representation decision. After accepting representation, the advocate initiates Stage 2 through **Full Case Processing** and reviews the privacy preparation before detailed analysis starts.
 
 The point is not to eliminate every physical interaction or to automate legal work. It is to reserve in-person visits for when they are genuinely needed, reduce avoidable travel for clients and advocates, and make more time and resources available for the work that matters.
 
