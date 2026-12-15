@@ -36,7 +36,7 @@ The kiosk work is a core access-to-justice workstream. It extends the same HAKI 
 
 **Development status: Architecture defined; implementation and validation in development**
 
-HAKI's intelligence architecture separates preliminary understanding of a potential matter from full case intelligence after an advocate accepts representation.
+HAKI separates preliminary understanding of a potential matter from full case intelligence after an advocate accepts representation.
 
 ### Stage 1 — Preliminary Case Assessment
 
@@ -85,4 +85,3 @@ Advocates retain responsibility for legal judgement and decisions. AI does not a
 | Stage 2 full case processing | Architecture defined; implementation in development | Advocate initiation, pseudonymisation review, five-agent analysis, verification, quality control and identity reconstruction are specified. |
 | Six specialised agent roles | Specified; implementation and validation in development | One Case Intake and Assessment Agent and five full-analysis agents are defined. |
 | Trust, privacy and security | Cross-cutting architecture and ongoing validation | Safeguards cover both intelligence stages and all platform access channels. |
-
