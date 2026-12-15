@@ -5,9 +5,9 @@
 
 HAKI is an integrated digital justice platform built by **Young Offenders Legal Aid and Reform Advocacy (YOLARA)** in Kenya. It connects people seeking legal assistance with advocates and brings digital access, custodial access work and advocate-facing legal intelligence into one governed platform.
 
-For a person living on a low income, travelling to a legal-aid office can mean spending money needed for another household expense. For someone who depends on casual work, taking a day away can mean losing the wages needed to feed their family — or risking the next day's work. People living outside Nairobi face the added cost and difficulty of distance.
+For a person living on a low income, travelling to a legal-aid office often means spending money needed for another household expense. For someone who depends on casual work, taking a day away often means losing the wages needed to feed their family — or risking the next day's work. People living outside Nairobi face the added cost and difficulty of distance.
 
-Coming to seek legal assistance should not itself become a source of vulnerability. **Access to justice should not depend on how deep a person's pockets are.**
+Seeking legal assistance is not itself another source of vulnerability. **Access to justice is not determined by how deep a person's pockets are.**
 
 **Platform:** https://haki.yolara.org  
 **Organisation:** https://www.yolara.org  
@@ -100,4 +100,4 @@ HAKI is YOLARA's digital justice platform: helping people reach legal assistance
 
 ---
 
-*Access to justice should not depend on how deep your pockets are.*
+*Access to justice is not determined by how deep your pockets are.*
