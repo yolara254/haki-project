@@ -123,13 +123,14 @@ The analytical capabilities operate through shared services with defined respons
 
 ### Intelligence Orchestrator
 
-The orchestrator coordinates advocate-authorised analytical tasks.
+The orchestrator coordinates routine analysis through trusted, event-driven processing. A successful document upload through an authorised HAKI workflow creates the ingestion event and starts the standard processing pipeline automatically; an advocate does not need to initiate routine analysis.
 
 Responsibilities:
 
-- Receive a task initiated within an authorised advocate workflow.
-- Confirm user, case, document and task permissions.
-- Select the minimum relevant information for the task.
+- Receive trusted document-ingested events from authorised HAKI upload workflows.
+- Create the routine ingestion and analysis job automatically; do not wait for an advocate to press an analysis button.
+- Confirm document-to-client, request or case association and enforce service-level permissions.
+- Select the minimum relevant information for each automatically scheduled task.
 - Coordinate processing steps and dependencies.
 - Apply model and processing policies.
 - Maintain explicit job states and error handling.
@@ -184,18 +185,20 @@ Advocates can correct, annotate, challenge, reject and decide whether to use the
 
 The Engine coordinates its capabilities through a controlled sequence:
 
-1. **Task initiation:** an authorised advocate selects a case, defines the analytical purpose and initiates a task.
-2. **Authorisation:** server-side controls verify the advocate's access to the case, documents and requested operation.
-3. **Source selection:** the workflow selects the minimum relevant documents and records their source references.
-4. **Document preparation:** digital text and OCR output are prepared while preserving links to original documents and locations.
-5. **Privacy preparation:** direct identifiers are detected and replaced with task-appropriate pseudonymous references. Identity mappings remain separately protected.
-6. **Document intelligence:** the system classifies documents and extracts candidate information with source references.
-7. **Evidence organisation:** candidate claims are recorded in the Evidence Ledger and linked to supporting, conflicting or qualifying sources.
-8. **Specialist analysis:** chronology, contradiction analysis, legal research and adversarial review are applied according to the task.
-9. **Verification:** the Verification Engine performs relevant source and consistency checks.
-10. **Quality control:** the Quality Control Engine checks completeness, traceability and unresolved issues.
-11. **Advocate review:** the advocate examines the output against original source material, corrects or rejects content and decides how it may be used.
-12. **Audit and lifecycle management:** relevant processing and review events are recorded, and information is handled under the applicable retention and deletion controls.
+1. **Upload event:** a client or authorised user submits a document through an existing HAKI upload workflow. A trusted server-side document-ingested event starts routine processing automatically.
+2. **Registration and association:** the system registers the upload and checks its relationship to the client, intake request or case. Unresolved associations are held in a restricted queue; the system must not guess.
+3. **File validation:** the service checks file integrity, permitted type, size and processing eligibility.
+4. **Trusted extraction:** digital text is extracted and OCR is used for scanned material where an approved service is configured. Source page and passage references are preserved.
+5. **Privacy preparation:** direct identifiers and contextual risks are assessed; task-scoped pseudonymised material is prepared and identity mappings remain separately protected.
+6. **Automatic orchestration:** the orchestrator schedules relevant analytical jobs without an advocate initiating routine analysis.
+7. **Document intelligence:** documents are classified and candidate information is extracted with source references.
+8. **Evidence organisation:** candidate claims are added to the Evidence Ledger and linked to supporting, conflicting or qualifying sources.
+9. **Specialist analysis:** chronology, contradiction analysis, Kenyan legal research and adversarial review are scheduled according to available material and dependencies.
+10. **Verification and quality control:** independent checks examine source references, quotations, dates, completeness and unresolved issues.
+11. **Advocate review:** results and processing status appear in the authorised case workspace. The advocate examines source material, corrects or rejects findings and decides how any material may be used.
+12. **Audit and lifecycle management:** processing, corrections and review events are recorded, and information is handled under applicable retention and deletion controls.
+
+An advocate may request additional targeted analysis after reviewing the automatically generated material. That optional follow-up does not replace or delay the upload-triggered routine pipeline.
 
 A failed permission check stops the operation. Missing sources, incomplete extraction and failed verification are represented in the task result. Re-identification is a separately authorised server-side operation and is not an automatic step in analytical processing.
 
