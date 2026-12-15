@@ -35,7 +35,7 @@ Both stages use the same trusted intake and privacy boundary. Their triggers and
 
 Original documents, raw identifiable text and identity mappings remain within the trusted HAKI environment. External AI providers receive only task-specific, privacy-validated pseudonymised content under approved provider, security and data-protection safeguards.
 
-Pseudonymisation does not guarantee anonymity. Contextual details and combinations of facts can still identify a person. Privacy validation assesses residual risk and limits the content released to each task. If required controls fail or uncertainty exceeds the approved threshold, external processing stops and the material enters an authorised review state.
+Pseudonymisation does not guarantee anonymity. Contextual details and combinations of facts remain capable of identifying a person. Privacy validation assesses residual risk and limits the content released to each task. If required controls fail or uncertainty exceeds the approved threshold, external processing stops and the material enters an authorised review state.
 
 Local or private model processing remains an option for tasks whose risk profile does not support external processing. The same access controls, auditability and human oversight apply.
 
@@ -55,7 +55,7 @@ Local or private model processing remains an option for tasks whose risk profile
 
 Detection covers names and aliases, national identity and passport numbers, phone numbers, email addresses, physical and postal addresses, dates of birth, case/file/occurrence-book references, vehicle registrations, institutional references, relatives or associates, and combinations of contextual facts.
 
-The system distinguishes direct identifiers from contextual identifiers. A date or location can be central to a legal chronology; indiscriminate masking destroys evidential meaning. Task-specific treatment includes preservation, generalisation, masking or tokenisation, with the choice recorded.
+The system distinguishes direct identifiers from contextual identifiers. A date or location is often central to a legal chronology; indiscriminate masking destroys evidential meaning. Task-specific treatment includes preservation, generalisation, masking or tokenisation, with the choice recorded.
 
 ## 5. Token design and mapping vault
 
