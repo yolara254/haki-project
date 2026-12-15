@@ -1,174 +1,216 @@
 # HAKI reference architecture
-## Integrated digital justice and legal intelligence infrastructure
+## Privacy-preserving digital justice and legal intelligence infrastructure
 
 ## 1. Architectural purpose
 
-HAKI is designed as one integrated digital justice and legal intelligence platform. It connects people seeking legal assistance with advocates and provides a shared case-management environment in which authorised professionals can manage matters and, as the relevant capabilities are developed and validated, use privacy-preserving AI tools to examine complex case information.
+HAKI connects digital access to legal assistance with the information infrastructure advocates need to work through complex criminal case material. Its architecture brings together three connected layers:
 
-The architecture addresses two connected needs:
+1. **Digital Justice Infrastructure** — connects people seeking legal assistance with advocates and supports case intake, document handling and case management.
+2. **Legal Intelligence Infrastructure** — equips authorised advocates with tools to examine, organise, research, compare and verify case information.
+3. **Trust and Privacy Infrastructure** — governs identity, access, pseudonymisation, information processing, evidence traceability and accountability across the platform.
 
-- People need accessible, structured pathways to legal assistance and case communication.
-- Advocates need secure, reliable ways to organise, examine, research and verify complex case information.
+These are not separate products. They operate as connected parts of one platform, sharing a governed case environment while maintaining clear boundaries around sensitive information and professional responsibilities.
 
-The legal-intelligence layer is intended for authorised legal professionals only. It is not a separate client-facing AI adviser. It should operate within the advocate's permitted workflow and only process information that the advocate is authorised to access.
+The legal-intelligence environment is for authorised legal professionals. It operates within the advocate's permitted case workflow and processes only information the advocate is authorised to access. It is not a public chatbot or an autonomous legal-advice service for clients.
 
-This document describes the intended reference architecture. It does not assert that every component is implemented or production-ready. See [Platform Status](PLATFORM-STATUS.md) for the distinction between operational capabilities, work in development and proposed components.
+This document describes the system architecture and its component responsibilities. The implementation status of individual capabilities is recorded separately in [Platform Status](PLATFORM-STATUS.md).
 
 ## 2. Architecture principles
 
-1. **One connected platform:** client access, case management and advocate intelligence share a governed case environment.
+1. **One connected platform:** digital access, case management and advocate intelligence work within a shared, governed environment.
 2. **Least privilege:** users and services receive only the access required for an authorised role, case and task.
-3. **Evidence before inference:** analytical claims should remain traceable to source material.
-4. **Originals remain authoritative:** AI-derived text and analysis do not replace original documents.
-5. **Privacy throughout the lifecycle:** minimise, protect and govern information from intake through processing, review, retention and deletion.
-6. **Human agency:** AI supports professional work; advocates retain responsibility for legal judgement and decisions.
-7. **Fail safely:** incomplete, failed or unverified processing must be visible and must not silently appear as a complete result.
-8. **Modular and adaptable:** components should be separable, documented and replaceable without weakening the platform's security boundaries.
+3. **Pseudonymisation by design:** direct identifiers are separated from case information used in authorised analytical processing.
+4. **Evidence before inference:** analytical claims remain connected to the source material that supports them.
+5. **Originals remain authoritative:** extracted text and AI-supported analysis do not replace original documents.
+6. **Privacy throughout the lifecycle:** information is protected from intake through preparation, processing, review, retention and deletion.
+7. **Human agency:** AI supports professional work; advocates retain responsibility for legal judgement and decisions.
+8. **Fail safely:** incomplete, failed or unverified processing is visible and cannot silently appear as a complete result.
+9. **Modular architecture:** components have defined responsibilities and can be maintained or replaced without weakening security boundaries.
 
-## 3. Three connected architecture layers
+## 3. Layer A — Digital Justice Infrastructure
 
-### Layer A — Digital Justice Infrastructure
+This layer provides the digital pathway between a person seeking legal assistance, the advocate handling the matter and authorised administrators.
 
-This layer supports the person seeking assistance, the assigned advocate and authorised administrators.
+### Person seeking legal assistance
 
-**Person seeking legal assistance**
 - Registration and authentication.
-- Legal-assistance request and intake.
-- Submission of relevant case information and documents.
+- Legal-assistance request and structured intake.
+- Submission of relevant case information and supporting documents.
 - Access to permitted case updates and communication workflows.
 
-**Advocate**
+### Advocate
+
 - Access to assigned matters.
 - Review of case records and original documents.
 - Case notes and case activity workflows.
-- Access to authorised legal-intelligence tools as those capabilities become available.
+- Use of authorised legal-intelligence tools within the advocate's permitted case workflow.
 
-**Authorised administrator**
+### Authorised administrator
+
 - Case allocation and operational oversight.
 - Management of permitted workflows.
 - Access limited by administrative responsibilities and policy.
 
-The existing HAKI case platform is the shared system connecting these workflows. The intelligence layer should reuse existing case and document references where possible rather than creating a parallel case-management product.
+The HAKI case platform is the shared environment connecting these workflows. Legal-intelligence services use authorised case and document references from this environment rather than creating a parallel case-management authority.
 
-### Layer B — Legal Intelligence Infrastructure
+## 4. Layer B — Legal Intelligence Infrastructure
 
-This layer is being designed to help authorised advocates inspect and organise case material. It is not intended to make legal determinations.
+The legal-intelligence layer equips authorised advocates to examine case material systematically. It combines document intelligence, evidence analysis, chronology and contradiction analysis, legal research, adversarial review and verification.
 
-#### Proposed HAKI Evidence Intelligence Engine
+### HAKI Evidence Intelligence Engine
 
-**1. Document Intelligence Agent**
+The Evidence Intelligence Engine organises specialist analytical responsibilities around a shared evidence record and a controlled processing workflow.
+
+#### 4.1 Document Intelligence
+
 - Classifies selected documents.
 - Extracts text from digital documents and OCR output.
 - Identifies candidate entities, dates, events, references and document structure.
-- Retains links to source document and page or passage where available.
-- Flags low-confidence or incomplete extraction for review.
+- Retains links to source documents and page or passage locations where available.
+- Flags low-confidence, ambiguous or incomplete extraction for review.
 
-**2. Evidence Analyst Agent**
+#### 4.2 Evidence Analysis and Evidence Ledger
+
 - Converts extracted information into candidate factual claims.
-- Links each claim to one or more source references.
-- Distinguishes direct source content from inference or interpretation.
-- Records missing, conflicting or insufficient support rather than inventing evidence.
+- Links each claim to one or more identifiable source references.
+- Distinguishes direct source content from inference, interpretation and advocate annotation.
+- Records missing, conflicting or insufficient support rather than filling gaps with invented information.
+- Preserves the relationship between the claim, its source and its verification history.
 
-**3. Chronology and Contradiction Agent**
-- Organises source-linked events into a draft chronology.
+#### 4.3 Chronology and Contradiction Analysis
+
+- Organises source-linked events into reviewable timelines.
 - Identifies potential date, sequence, attribution or account inconsistencies.
-- Presents the relevant source passages together for advocate comparison.
-- Treats inconsistencies as questions for investigation, not proof of dishonesty or wrongdoing.
+- Presents relevant source passages together for advocate comparison.
+- Treats inconsistencies as matters for investigation, not proof of dishonesty or wrongdoing.
 
-**4. Kenyan Legal Research Agent**
+#### 4.4 Kenyan Legal Research
+
 - Searches approved or appropriately identified legal sources.
 - Retrieves legislation and judicial authorities relevant to a defined research question.
 - Records source, court, date, citation and relevant passage where available.
 - Distinguishes retrieved authority from model-generated explanation.
 - Flags authority or citation details that cannot be independently verified.
 
-**5. Adversarial Review Agent**
+#### 4.5 Adversarial Review
+
 - Challenges preliminary analysis.
 - Identifies alternative interpretations, evidentiary gaps and assumptions.
 - Tests whether conclusions overstate what the sources establish.
 - Highlights issues requiring professional judgement.
 
-The five agents are proposed analytical roles, not a claim that five independent deployed agents currently exist. The design should avoid unnecessary agent proliferation and should use deterministic code for checks that do not require language-model reasoning.
+These analytical responsibilities are coordinated functions within the Evidence Intelligence Engine. They do not require a separate autonomous agent for every task. Deterministic code is used for checks that do not require language-model reasoning.
 
-#### Supporting non-LLM services
+### Supporting services
 
-**Intelligence Orchestrator**
-- Receives an authorised advocate request.
-- Confirms case and task permissions before processing.
+#### Intelligence Orchestrator
+
+The orchestrator coordinates authorised analytical work.
+
+- Receives an advocate-initiated request.
+- Confirms user, case and task permissions before processing.
 - Selects the minimum relevant documents and information.
-- Coordinates tasks and dependencies.
+- Coordinates analytical tasks and their dependencies.
 - Applies model and processing policies.
 - Records job state and relevant audit events.
-- Prevents one case's context from entering another case's workflow.
+- Keeps each case's context isolated from other matters.
 
-**Verification Engine**
-- Checks dates, arithmetic, quotations, citation formats and source references where deterministic checks are possible.
+#### Verification Engine
+
+The verification engine performs independent checks where deterministic methods are available.
+
+- Checks dates, arithmetic, quotations, citation formats and source references.
 - Confirms that cited documents and page or passage references exist.
 - Compares extracted quotations with source text.
 - Reports checks that fail or cannot be completed.
-- Does not treat another model's agreement as independent verification.
+- Does not treat agreement from another AI model as independent verification.
 
-**Quality Control Engine**
-- Checks whether required analysis steps completed.
+#### Quality Control Engine
+
+- Checks whether required analysis steps have completed.
 - Identifies missing citations, unsupported claims and unresolved verification results.
-- Ensures incomplete or failed tasks are clearly labelled.
+- Makes incomplete or failed tasks visible.
 - Prevents outputs from being presented as complete when required checks have failed.
 
-**Advocate-facing report and review interface**
+#### Advocate Review Interface
+
 - Presents evidence-linked claims, draft chronologies, potential contradictions, legal research and verification results.
-- Makes uncertainty and missing information visible.
+- Makes uncertainty, missing information and unresolved checks visible.
 - Allows advocates to correct, reject, annotate and approve material for their own use.
 - Records review decisions without silently overwriting source information.
 
-### Layer C — Trust and Privacy Infrastructure
+## 5. Layer C — Trust and Privacy Infrastructure
 
-This layer governs both the digital justice and legal-intelligence layers.
+Trust and privacy controls govern the digital justice and legal-intelligence layers. They determine who can access information, how identity is separated from case material, what information may be processed and how actions remain accountable.
 
-**Identity and access**
+### 5.1 Identity, pseudonymisation and separation
+
+**Pseudonymisation is a central processing control in HAKI's architecture.** It separates direct identifiers from the case information used in an authorised analytical task.
+
+The process follows a controlled sequence:
+
+1. An authorised advocate selects a case and a defined analytical task.
+2. The system confirms that the advocate is permitted to access the case and the selected material.
+3. Relevant documents and information are prepared for the task.
+4. Direct identifiers are detected and replaced with task-appropriate pseudonymous references, such as `CLIENT_001`.
+5. The pseudonymised material is passed into the authorised processing workflow.
+6. The relationship between the pseudonymous reference and the person's actual identity remains in a separately protected identity mapping.
+7. Re-identification is performed only through an authorised server-side process when required for legitimate legal work.
+
+The identity mapping is not included in ordinary model inputs. Access to it is separately controlled and limited to authorised processes. Original case records remain intact as the authoritative source; pseudonymisation creates a protected processing representation rather than rewriting the original record.
+
+Pseudonymisation is supported by complementary safeguards:
+
+- **Identifier detection:** identify direct identifiers in text and documents before processing.
+- **Task-scoped replacement:** use pseudonymous references appropriate to the authorised processing task.
+- **Separate identity mapping:** protect the mapping between tokens and actual identities independently from the analytical material.
+- **Controlled re-identification:** restrict restoration of identity to authorised server-side workflows.
+- **Context minimisation:** limit unnecessary names, locations, relationships and other contextual details in material sent for analysis.
+- **Original record preservation:** retain original documents and records for authorised professional review.
+
+### 5.2 Identity and access management
+
 - Role-based and case-level authorisation.
 - Server-side permission checks for every sensitive operation.
-- Separation of administrative, advocate and client capabilities.
+- Separation of client, advocate, administrative and technical capabilities.
+- Database-level access controls, including row-level security where applicable.
 - No reliance on user-editable profile metadata as the sole basis for authorisation.
+- Explicit authorisation checks before documents, identity mappings or analytical outputs are accessed.
 
-**Privacy-preserving preparation**
-- Purpose-specific document selection.
-- Data minimisation.
-- Identifier detection and task-scoped pseudonymisation where appropriate.
-- Separate protection of identity-to-token mappings.
-- Assessment of contextual re-identification risk.
-- Original source documents retained as the authoritative reference.
+### 5.3 Secure processing
 
-**Secure processing**
 - Server-side model access and secret management.
 - No model credentials or privileged service keys in client-side code.
 - Case-isolated processing and retrieval.
 - Restricted logging that avoids unnecessary sensitive content.
-- Controlled storage and retention of intermediate artefacts.
+- Controlled storage and retention of extracted text, intermediate artefacts and reports.
+- Document contents treated as untrusted input, including protection against embedded prompt instructions.
 
-**Accountability**
+### 5.4 Accountability and information lifecycle
+
 - Records of authorised access, processing jobs and significant system actions.
-- Traceability from analytical output to source and processing task.
+- Traceability from analytical output to source material and processing task.
 - Review and correction workflows.
 - Defined retention, deletion, backup and incident-response controls.
+- Governance for source documents, extracted text, pseudonymised material, identity mappings, embeddings and generated reports.
 
-Pseudonymisation is not anonymisation. It reduces exposure of direct identifiers but cannot eliminate re-identification risk from contextual details or separately held mappings.
-
-## 4. End-to-end conceptual workflow
+## 6. End-to-end case and intelligence workflow
 
 1. A person submits a legal-assistance request through HAKI.
 2. The matter is reviewed and, where appropriate, assigned to an advocate.
-3. The advocate accesses the case and its documents under existing permissions.
+3. The advocate accesses the case and its documents under the permissions applicable to that matter.
 4. The advocate selects a defined analytical task and the minimum relevant source material.
-5. The server-side orchestrator checks authorisation and applies the relevant privacy preparation.
-6. Document intelligence extracts candidate information while preserving source references.
-7. Analytical components create draft claims, timelines, potential contradictions or research results.
-8. The verification and quality-control services check the outputs and identify unresolved issues.
-9. The advocate reviews results against original documents, corrects or rejects them and decides whether and how to use them.
-10. Relevant processing and review events are recorded under the platform's governance rules.
+5. The server-side orchestrator confirms authorisation and initiates the task.
+6. The privacy preparation process detects direct identifiers and creates the pseudonymised processing representation. Identity mappings remain separately protected.
+7. Document Intelligence extracts candidate information while preserving source references.
+8. The Evidence Intelligence Engine organises candidate claims, timelines, potential contradictions or legal research results.
+9. Verification and quality-control services check outputs and identify unresolved issues.
+10. The advocate reviews the results against original documents, corrects or rejects them and decides whether and how to use them.
+11. Relevant processing and review events are recorded under the platform's governance rules.
 
-A failed permission check, missing source, incomplete extraction or failed verification must result in a clear failure or warning state, not a silently incomplete report.
+A failed permission check, missing source, incomplete extraction or failed verification results in a clear failure or warning state. It does not produce a silently incomplete report. Re-identification is a separately authorised operation; it is not an automatic step in every analytical workflow.
 
-## 5. Conceptual architecture diagram
+## 7. Conceptual architecture diagram
 
 ```mermaid
 flowchart TB
@@ -191,18 +233,19 @@ flowchart TB
         CASES --> ADMINOPS
     end
 
-    subgraph LI["Layer B — Legal Intelligence Infrastructure (in development / proposed)"]
+    subgraph LI["Layer B — Legal Intelligence Infrastructure"]
         REQUEST["Advocate-authorised analytical task"]
         ORCH["Intelligence orchestrator"]
-        PREP["Document selection, validation and privacy preparation"]
+        PREP["Document selection and task preparation"]
+        PSEUDO["Identifier detection and pseudonymisation"]
         DOCINT["Document Intelligence"]
-        EVIDENCE["Evidence Analyst and Evidence Ledger"]
+        EVIDENCE["Evidence Analysis and Evidence Ledger"]
         ANALYTICS["Chronology, Contradiction and Legal Research"]
         ADVERSARIAL["Adversarial Review"]
-        VERIFY["Independent Verification Engine"]
+        VERIFY["Verification Engine"]
         QC["Quality Control Engine"]
         REPORT["Evidence-linked draft intelligence report"]
-        REQUEST --> ORCH --> PREP --> DOCINT --> EVIDENCE
+        REQUEST --> ORCH --> PREP --> PSEUDO --> DOCINT --> EVIDENCE
         EVIDENCE --> ANALYTICS --> ADVERSARIAL
         ADVERSARIAL --> VERIFY --> QC --> REPORT
     end
@@ -215,11 +258,13 @@ flowchart TB
 
     subgraph TRUST["Layer C — Trust and Privacy Infrastructure"]
         POLICY["Purpose limitation and least privilege"]
-        PSEUDO["Task-scoped pseudonymisation and minimisation"]
+        MAP["Separately protected identity mapping"]
+        ACCESS["Controlled server-side re-identification"]
         AUDIT["Auditability, retention and deletion governance"]
         POLICY -.-> AUTH
         POLICY -.-> ORCH
-        PSEUDO -.-> PREP
+        MAP -.-> ACCESS
+        ACCESS -.-> WORKSPACE
         AUDIT -.-> CASES
         AUDIT -.-> ORCH
         AUDIT -.-> REPORT
@@ -232,19 +277,21 @@ flowchart TB
     WORKSPACE --> REQUEST
     REPORT --> REVIEW
     ACTION --> WORKSPACE
+    PSEUDO -. "token references" .-> MAP
 
     KIOSK["Custodial access — feasibility assessment"]
     KIOSK -.-> AUTH
 ```
 
-## 6. Evidence ledger and source traceability
+## 8. Evidence ledger and source traceability
 
-The evidence ledger is a central design feature. It is intended to preserve the relationship between an analytical claim and the source material from which it was extracted or inferred.
+The evidence ledger preserves the relationship between an analytical claim and the source material from which it was extracted or inferred.
 
-A candidate evidence record should be able to identify:
+A candidate evidence record identifies, where applicable:
+
 - Case and source-document reference.
 - Document version or immutable source identifier.
-- Page, paragraph, passage or other location reference where available.
+- Page, paragraph, passage or other location reference.
 - Exact source quotation or extracted text, subject to secure handling.
 - The claim or structured fact associated with that source.
 - Whether the item is direct extraction, inference, advocate annotation or external legal authority.
@@ -252,42 +299,49 @@ A candidate evidence record should be able to identify:
 - Verification status and unresolved limitations.
 - Advocate correction or review history.
 
-A claim supported by multiple sources should link to each source. A claim without adequate support should be marked unsupported or unresolved. Corrections should preserve an appropriate history rather than silently replacing the original source or previous analytical state.
+A claim supported by multiple sources links to each source. A claim without adequate support is marked unsupported or unresolved. Corrections preserve an appropriate history rather than silently replacing the original source or previous analytical state.
 
-## 7. Security and privacy boundaries
+## 9. Security and privacy boundaries
 
-The implementation must be validated against the actual application, database schema, storage configuration and authentication model before any production changes.
+The architecture is implemented against the actual application, database schema, storage configuration and authentication model. The following requirements govern implementation and ongoing review:
 
-Minimum design requirements include:
 - Enforce authorisation on the server and at the data layer.
 - Apply row-level security to exposed case and intelligence records.
 - Reuse existing case and document identifiers where appropriate; do not create a parallel case authority.
 - Keep private documents in private storage and use controlled access.
 - Keep model credentials and privileged keys server-side.
-- Do not send identity mappings or unnecessary personal information to models.
+- Exclude identity mappings and unnecessary personal information from model inputs.
 - Prevent cross-case retrieval and context leakage.
 - Treat document contents as untrusted input and defend against prompt injection.
 - Avoid logging raw case text, credentials or identity mappings.
 - Define retention and deletion rules for source copies, extracted text, embeddings, intermediate outputs and reports.
-- Test unauthorised access, cross-case isolation, failed jobs and partial results using synthetic data before any live-case use.
+- Test unauthorised access, cross-case isolation, failed jobs and partial results using synthetic data before live-case use.
 
-## 8. Implementation boundaries
+## 10. Implementation status and boundaries
 
-The reference architecture is a development direction, not a description of a completed product. Implementation should proceed incrementally and preserve the existing HAKI application.
+The digital legal-assistance and case-management platform is operational. HAKI's legal-intelligence capabilities are in development, with document intelligence, OCR, identifier detection, pseudonymisation, structured information extraction and advocate review forming key areas of work. The custodial kiosk model is at the feasibility and institutional-engagement stage.
 
-Before changes are made:
-1. Audit the actual application, database schema, storage, authentication, roles and row-level security.
-2. Confirm the existing document-processing and pseudonymisation capabilities and their real status.
-3. Map proposed intelligence records to existing case and document identifiers.
-4. Define the threat model, data-protection requirements and retention rules.
-5. Test the design with synthetic case material and authorised advocate feedback.
+The architecture defines how these capabilities connect and the controls that govern them. It is not a statement that every analytical component described here is deployed or production-ready. Current implementation status is maintained in [Platform Status](PLATFORM-STATUS.md).
 
-Any schema or application changes should be additive, backward-compatible and separately reviewed. Existing production workflows, roles, policies and source records must not be weakened or replaced as part of introducing the intelligence layer.
+Implementation and changes to the live platform must preserve the existing application and its security boundaries. Work proceeds through:
 
-## 9. Custodial access
+1. Review of the actual application, database schema, storage, authentication, roles and row-level security.
+2. Verification of existing document-processing and pseudonymisation workflows.
+3. Mapping of intelligence records to existing case and document identifiers.
+4. Definition and review of the threat model, data-protection requirements and retention rules.
+5. Testing with synthetic case material and authorised advocate feedback.
+6. Controlled release with monitoring, error handling and documented rollback procedures.
 
-YOLARA is assessing a controlled kiosk model focused on Nairobi Industrial Area Prison. This is a feasibility and institutional-engagement workstream. The assessment considers device lockdown, session isolation, secure document scanning, confidentiality, accessibility, connectivity, maintenance and institutional procedures. It is not an operational prison service or an approved prison-wide deployment.
+Changes should be additive, backward-compatible and separately reviewed. Existing production workflows, roles, policies and source records must not be weakened or replaced when introducing intelligence capabilities.
 
-## 10. Intended contribution
+## 11. Custodial access
 
-HAKI's longer-term ambition is to develop and document an approach to legal intelligence that combines access to justice, privacy-preserving processing, evidence traceability and professional accountability. Where safe and appropriately licensed, reusable specifications, evaluation methods and technical components may be made available for other public-interest technologists and legal-aid organisations to inspect and adapt.
+YOLARA is assessing a controlled kiosk model focused on Nairobi Industrial Area Prison. The work considers device lockdown, session isolation, secure document scanning, confidentiality, accessibility, connectivity, maintenance and institutional procedures.
+
+The kiosk is an access channel within the wider HAKI architecture. Its feasibility and any implementation are subject to institutional engagement, relevant approvals and agreed procedures. It is not represented as an operational prison service or an approved prison-wide deployment.
+
+## 12. Intended contribution
+
+HAKI brings together access to justice, privacy-preserving information processing, evidence traceability and professional accountability in one digital justice architecture. Its longer-term contribution is to develop and document methods for legal intelligence that can be examined by legal-aid organisations, public-interest technologists and researchers.
+
+Where safe and appropriately licensed, reusable specifications, implementation methods and evaluation approaches may be made available for others to inspect and adapt.
