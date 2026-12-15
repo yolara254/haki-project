@@ -85,7 +85,7 @@ The ledger preserves prior versions and records why a finding changed. It does n
 
 ## Advocate workspace
 
-The authorised advocate workspace displays identity-resolved findings. The advocate can:
+The authorised advocate workspace displays identity-resolved findings. The advocate workspace provides controls to:
 - Search, filter and sort entries.
 - Open the original source at the referenced page or passage.
 - Compare supporting and contradicting material.
@@ -95,7 +95,7 @@ The authorised advocate workspace displays identity-resolved findings. The advoc
 - Record reasons.
 - View processing, verification and identity-reconstruction history.
 
-Clients do not gain access to internal advocate analysis or legal strategy merely because they can view their own case information.
+Client access to their own case information does not grant access to internal advocate analysis or legal strategy.
 
 ## Verification and status
 
