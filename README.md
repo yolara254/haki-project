@@ -4,9 +4,9 @@
 
 HAKI is an integrated digital justice platform built by **Young Offenders Legal Aid and Reform Advocacy (YOLARA)** in Kenya. It connects people seeking legal assistance with advocates and brings together digital access, custodial access work and advocate-facing legal intelligence.
 
-For many people, getting legal assistance is not as simple as finding a lawyer. A journey to an office can mean transport costs a family cannot afford. For someone who depends on casual work, taking a day away can mean losing the wages needed to feed their family — or risking the next day's work. People living outside Nairobi face an additional barrier.
+For many people, getting legal assistance is not as simple as finding a lawyer. A journey to an office often means transport costs a family cannot afford. For someone who depends on casual work, taking a day away often means losing the wages needed to feed their family — or risking the next day's work. People living outside Nairobi face an additional barrier.
 
-**Access to justice should not depend on how deep your pockets are.** HAKI uses technology to reduce avoidable barriers between people and legal assistance while strengthening the work of advocates.
+**Access to justice is not determined by how deep your pockets are.** HAKI uses technology to reduce avoidable barriers between people and legal assistance while strengthening the work of advocates.
 
 ## The platform today
 
@@ -24,7 +24,7 @@ The operational platform supports:
 
 ### 1. Digital access to legal assistance
 
-HAKI gives people a digital route to request legal assistance, submit information and documents, and remain connected to case-related workflows. Coming to seek legal assistance should not itself become a source of financial vulnerability.
+HAKI gives people a digital route to request legal assistance, submit information and documents, and remain connected to case-related workflows. Seeking legal assistance is not itself another source of financial vulnerability.
 
 Digital access complements in-person consultations, prison visits and court attendance where the matter requires them.
 
@@ -103,4 +103,4 @@ HAKI is developed by **[Young Offenders Legal Aid and Reform Advocacy (YOLARA)](
 
 ---
 
-*Access to justice should not depend on how deep your pockets are.*
+*Access to justice is not determined by how deep your pockets are.*
