@@ -2,7 +2,7 @@
 
 ## Purpose
 
-The Intelligence Orchestrator coordinates document and evidence analysis after secure intake, extraction and pseudonymisation. It is an event-driven backend service, not an advocate-facing button and not an AI agent itself.
+The Intelligence Orchestrator coordinates document and evidence analysis after secure intake, extraction and pseudonymisation. A trusted document-ingested event from an authorised HAKI upload workflow starts routine processing automatically. The orchestrator is an event-driven backend service, not an advocate-facing button, and routine analysis does not wait for an advocate to initiate it. It is not an AI agent itself.
 
 ## Inputs and privacy boundary
 
@@ -45,4 +45,4 @@ A new document should create a new ingestion job and a dependency evaluation. Th
 
 ## Human review
 
-The orchestrator may prepare and update draft intelligence records automatically. It must not approve legal conclusions, resolve factual disputes or submit legal documents. The advocate reviews, corrects, rejects or approves findings through the HAKI workspace.
+The orchestrator prepares and updates draft intelligence records automatically when authorised documents are uploaded and pass the required checks. It must not approve legal conclusions, resolve factual disputes or submit legal documents. The advocate reviews, corrects, rejects or approves findings through the HAKI workspace. An advocate may request additional targeted analysis, but this is optional follow-up and not the trigger for routine document processing.
