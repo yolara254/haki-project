@@ -15,11 +15,11 @@ The central proposition is that **access to justice requires both a meaningful r
 
 ## 2. The human problem behind HAKI
 
-Access to justice is often discussed in terms of laws, courts and legal rights. But for many families, the first barrier comes much earlier: getting to the person who can help.
+Access to justice is often discussed in terms of laws, courts and legal rights. But for many families, the first barrier comes much earlier: getting to the person able to help.
 
-A client may not have transport fare to visit a legal-aid office. Someone living outside Nairobi faces the additional cost and difficulty of distance. For a casual labourer, taking a day away from work means losing that day's wages — money the family relies on for food and other basic needs. In insecure work, an absence also carries the risk of losing future work or being replaced.
+A client often lacks transport fare to visit a legal-aid office. Someone living outside Nairobi faces the additional cost and difficulty of distance. For a casual labourer, taking a day away from work means losing that day's wages — money the family relies on for food and other basic needs. In insecure work, an absence also carries the risk of losing future work or being replaced.
 
-Coming to seek legal assistance should not itself become a source of financial vulnerability.
+Seeking legal assistance is not itself another source of financial vulnerability.
 
 These pressures also affect grassroots legal-aid organisations. Physical prison visits consume advocates' time and money, especially when travel is frequent or distances are long. Small organisations work with limited budgets and teams. They do not always have dedicated researchers or the capacity to spend hours manually reviewing lengthy documents and legal authorities. Their clients still deserve careful preparation and thoughtful support.
 
