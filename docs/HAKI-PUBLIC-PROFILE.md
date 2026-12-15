@@ -47,7 +47,7 @@ For people in custody, access to legal information and communication channels ma
 
 YOLARA is assessing a controlled kiosk model to explore how HAKI's digital legal-assistance capabilities could be made available within custodial environments. The feasibility work considers device lockdown, secure document scanning, restricted sessions, confidentiality, accessibility, connectivity, maintenance and institutional procedures.
 
-The model is being explored with the realities of custodial settings in mind. It is not presented as an operational prison service or an approved prison-wide deployment. Any testing or implementation is subject to relevant institutional approvals and agreed procedures.
+The feasibility work is grounded in the realities of custodial settings, including institutional procedures, confidentiality, secure access and the practical requirements of a controlled digital service.
 
 The underlying principle is that a person's need for legal assistance does not disappear at the prison gate. The challenge is to design access that is useful, secure and compatible with the responsibilities of custodial institutions.
 
@@ -55,7 +55,7 @@ The underlying principle is that a person's need for legal assistance does not d
 
 Legal representation is information-intensive. Advocates may need to examine lengthy case records, compare accounts, identify inconsistencies, trace events across documents, research applicable law and prepare arguments under demanding timelines.
 
-HAKI is developing an AI-assisted legal intelligence environment for authorised advocates and legal professionals. Its proposed Evidence Intelligence Engine explores how AI can help professionals work through complex case material while preserving a reviewable connection between analytical claims and the underlying evidence.
+HAKI is developing an AI-assisted legal intelligence environment for authorised advocates and legal professionals. The Evidence Intelligence Engine brings together specialist capabilities for working through complex case material while preserving a reviewable connection between analytical claims and the underlying evidence.
 
 The principal areas of development include:
 
@@ -65,7 +65,7 @@ The principal areas of development include:
 - **Kenyan legal research:** Helping locate relevant legislation and judicial authorities with source references that advocates can verify.
 - **Adversarial review:** Challenging preliminary analysis, identifying evidentiary gaps and surfacing alternative interpretations.
 
-These are development capabilities, not a claim that every component is already deployed, independently evaluated or production-ready. The purpose is to build legal intelligence around the demands of professional legal work—not simply to add a chatbot to a case-management system.
+Together, these capabilities define an evidence-grounded approach to legal intelligence: one built around the demands of professional legal work, rather than simply adding a chatbot to a case-management system.
 
 ## Privacy is an architectural decision, not an afterthought
 
@@ -108,7 +108,7 @@ The Evidence Intelligence Engine explores an evidence-grounded approach in which
 - AI-generated material is distinguishable from source information and verified findings.
 - Advocates can correct, reject or disregard system outputs.
 
-The architecture also explores the use of an intelligence orchestrator, deterministic verification services and quality controls. These are part of the development direction and should not be mistaken for independently validated guarantees.
+The developing architecture brings these capabilities together through an intelligence orchestrator, deterministic verification services and quality controls.
 
 An AI system may identify a possible inconsistency between two statements. It cannot determine which statement is true. It may help locate legal authorities. It cannot remove the advocate's responsibility to verify their accuracy and applicability. It may organise complex case information. It cannot assume responsibility for the legal decisions that follow.
 
@@ -142,11 +142,11 @@ These commitments are design requirements against which the platform's implement
 
 ## Development status
 
-HAKI has progressed beyond a conceptual proposal into product development. Its digital platform has reached beta, with workflows for authentication, legal-assistance intake, case records, document handling and authorised case management.
+HAKI's digital legal-assistance and case-management platform is operational, with workflows for authentication, legal-assistance intake, case records, document handling and authorised case management.
 
-The legal-intelligence capabilities described in this profile are under development. Their inclusion describes the technical direction and intended functionality, not a representation that all capabilities are operational or independently evaluated.
+HAKI's legal-intelligence capabilities are in development, with work focused on document intelligence, evidence organisation, chronology and contradiction analysis, Kenyan legal research, verification and advocate review.
 
-The custodial kiosk model remains at the feasibility and institutional-engagement stage. It is not an operational prison service or an approved prison-wide deployment.
+The custodial kiosk model remains at the feasibility and institutional-engagement stage, with a focus on Nairobi Industrial Area Prison.
 
 The project continues to develop its privacy and security architecture alongside its product capabilities, with particular attention to access controls, pseudonymisation, document handling and the responsible processing of sensitive case information.
 

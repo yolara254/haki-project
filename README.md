@@ -89,7 +89,7 @@ HAKI strengthens human legal capacity; it does not displace it.
 
 YOLARA is assessing the feasibility of extending secure digital access to legal assistance into custodial environments, with a focus on Nairobi Industrial Area Prison. The work considers controlled kiosk access, document scanning, restricted sessions, confidentiality, device security, accessibility and institutional procedures.
 
-This is a feasibility and institutional-engagement workstream. HAKI is not represented as an operational prison service or as a prison-wide deployment that has been approved. Any testing or implementation is subject to relevant institutional approvals and agreed procedures.
+The kiosk workstream is at the feasibility and institutional-engagement stage, focused on secure, controlled access to legal assistance within custodial settings.
 
 ## Why this work matters beyond one platform
 
