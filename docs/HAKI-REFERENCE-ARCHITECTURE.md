@@ -79,9 +79,11 @@ Before case content reaches analytical agents or an external model provider, dir
 
 The original document remains unchanged. The identity-to-token mapping is stored separately in a protected vault. Agents receive only the minimum pseudonymised content required for their task.
 
-**Controlled re-identification and identity reconstruction**
+**Controlled re-identification before advocate presentation**
 
-When an authorised legal workflow requires a pseudonym to be resolved to a real identity, a separate server-side reconstruction service retrieves the corresponding identity from the protected token-mapping vault. Reconstruction is limited to authorised roles, case-level permissions and a defined purpose. Every reconstruction is access-controlled and auditable. Analytical agents and external model providers never receive the mapping vault or perform identity reconstruction. Reconstructed identity is returned only to the authorised HAKI workflow that requires it.
+Pseudonyms are an internal privacy control for processing, not the format of the information presented to an advocate. After agent analysis, verification and quality control, a separate server-side reconstruction service resolves the case-scoped tokens in the findings using the protected token-mapping vault. It then prepares the advocate-facing findings with the corresponding real names and identities, while preserving source references and the distinction between evidence, inference and uncertainty. The advocate therefore sees who each finding concerns and does not have to interpret pseudonyms or manually decode identities.
+
+Re-identification is limited to authorised advocate roles, case-level permissions and the relevant case. Every reconstruction is access-controlled and auditable. Analytical agents and external model providers never receive the mapping vault or perform identity reconstruction. The reconstruction service returns identity-resolved information only to the authorised advocate workspace. If a token cannot be reliably resolved, the affected finding is flagged for review rather than presented as if its identity were known.
 
 Pseudonymisation is not anonymisation. Contextual information can still permit re-identification and remains subject to safeguards.
 
@@ -91,13 +93,13 @@ After extraction and privacy preparation, the orchestrator automatically schedul
 
 ### 4.6 Ledger, verification and review
 
-Agent outputs are stored as draft, source-linked records. Verification and quality-control services run on those outputs. The Evidence Ledger receives new, changed and unresolved findings. The advocate workspace displays processing status and reviewable results. AI output does not become an established fact or advocate conclusion automatically.
+Agent outputs are stored as draft, source-linked records using internal case-scoped tokens. Verification and quality-control services run on those outputs. Before findings are presented to an advocate, the server-side reconstruction service resolves the tokens to the corresponding real identities for that advocate's authorised case view. The Evidence Ledger and advocate workspace present identity-resolved findings, with source links, processing status, uncertainty and limitations visible. Advocates are not expected to work with pseudonyms. AI output does not become an established fact or advocate conclusion automatically.
 
 See [Automatic Document Ingestion](architecture/AUTOMATIC-DOCUMENT-INGESTION.md), [Intelligence Orchestration](architecture/INTELLIGENCE-ORCHESTRATION.md) and [Evidence Ledger](evidence-ledger/EVIDENCE-LEDGER.md).
 
 ## 5. Five-agent analytical layer
 
-The five agents operate on task-scoped pseudonymised content and source references:
+The five agents operate internally on task-scoped pseudonymised content and source references. Their outputs retain the internal tokens until verification and quality control are complete; the reconstruction service then resolves those tokens before the findings reach the advocate-facing Evidence Ledger and workspace. Advocates see the real names and identities associated with each finding, subject to their case permissions.
 
 1. **Document Intelligence Agent** — classifies documents, extracts text and structured details, and reports extraction limitations.
 2. **Evidence Analyst Agent** — creates candidate factual propositions linked to exact source passages and distinguishes source content from inference.
@@ -105,7 +107,7 @@ The five agents operate on task-scoped pseudonymised content and source referenc
 4. **Kenyan Legal Research Agent** — identifies legal issues and retrieves traceable Kenyan legal authorities, distinguishing verified source material from research leads requiring professional confirmation.
 5. **Adversarial Review Agent** — challenges unsupported assertions, identifies alternative interpretations and surfaces evidential or legal gaps.
 
-Agents do not access the identity-mapping vault. Their outputs include source references, uncertainty and limitations. Agent roles, inputs and outputs are detailed in [Agent Specifications](agents/AGENT-SPECIFICATIONS.md).
+Agents do not access the identity-mapping vault. Their outputs include source references, internal identity tokens, uncertainty and limitations. The separate reconstruction service resolves identity tokens after analysis and verification, before advocate presentation. Agent roles, inputs and outputs are detailed in [Agent Specifications](agents/AGENT-SPECIFICATIONS.md).
 
 ## 6. Orchestration, verification and quality control
 
@@ -157,7 +159,9 @@ flowchart TD
     M --> N
     N --> O["Deterministic Verification"]
     O --> Q["Quality Control"]
-    Q --> R["Versioned Evidence Ledger"]
+    Q --> U["Server-side identity reconstruction"]
+    H --> U
+    U --> R["Versioned Evidence Ledger: identity-resolved advocate view"]
     R --> S["Authorised advocate review"]
     S --> T["Approve, correct, reject or request targeted analysis"]
 ~~~
@@ -166,7 +170,7 @@ The flow shows the end-to-end processing sequence. Implementation controls cover
 
 ## 9. Evidence traceability and versioning
 
-Each candidate evidence entry retains case and source-document identifiers, immutable source version or checksum reference, page/paragraph/passage location, source quotation or extracted-text reference, candidate proposition and classification, origin (extraction, inference, legal authority or advocate annotation), processing versions, verification status, limitations, links to supporting and contradicting entries, and advocate review history.
+Each candidate evidence entry retains case and source-document identifiers, immutable source version or checksum reference, page/paragraph/passage location, source quotation or extracted-text reference, candidate proposition and classification, origin (extraction, inference, legal authority or advocate annotation), processing versions, verification status, limitations, links to supporting and contradicting entries, and advocate review history. Internal processing records retain case-scoped identity tokens. The authorised advocate-facing ledger resolves those tokens to real names and identities before display, so the advocate can immediately identify the person or entity discussed.
 
 New documents can change the assessment of existing findings. The system marks affected entries for reassessment and preserves prior versions rather than silently overwriting them.
 
