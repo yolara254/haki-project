@@ -3,11 +3,13 @@
 
 **Connecting people to justice. Equipping advocates with intelligence.**
 
-HAKI is an integrated digital justice platform built by **Young Offenders Legal Aid and Reform Advocacy (YOLARA)** in Kenya. It connects people seeking legal assistance with advocates and brings digital access, custodial access work and advocate-facing legal intelligence into one governed platform.
+HAKI is an integrated digital justice platform developed by **Young Offenders Legal Aid and Reform Advocacy (YOLARA)** in Kenya. It connects people seeking legal assistance with advocates, while bringing digital access, custodial access work and legal intelligence into one connected platform.
 
-For a person living on a low income, travelling to a legal-aid office often means spending money needed for another household expense. For someone who depends on casual work, taking a day away often means losing the wages needed to feed their family — or risking the next day's work. People living outside Nairobi face the added cost and difficulty of distance.
+For a person living on a low income, travelling to a legal-aid office often means spending money needed for another household expense. For someone who depends on casual work, taking a day away means losing the wages needed to feed their family — or risking the next day's work. People living outside Nairobi face the added cost and difficulty of distance.
 
-Seeking legal assistance is not itself another source of vulnerability. **Access to justice is not determined by how deep a person's pockets are.**
+Coming to seek legal assistance is not itself another source of vulnerability. **Access to justice is not determined by how deep a person's pockets are.**
+
+HAKI uses technology to reduce avoidable barriers for people seeking help and to support the advocates working with them. It brings together digital access to legal assistance, custodial kiosk feasibility work and an Evidence Intelligence Engine for authorised advocates.
 
 **Platform:** https://haki.yolara.org  
 **Organisation:** https://www.yolara.org  
@@ -36,11 +38,13 @@ HAKI gives people a digital route to request legal assistance, share information
 
 YOLARA has started exploring how HAKI kiosks extend the same digital legal-assistance service into prisons and correctional facilities. Feasibility testing has started at **Nairobi Industrial Area Remand Prison**.
 
-The work examines a controlled facility-based access point, restricted device use, secure browser access, document scanning, session isolation and secure session teardown. The work remains at feasibility and institutional-engagement stage. It is not described as an operational prison service or approved prison-wide deployment.
+The work examines a controlled facility-based access point, restricted device use, secure browser access, document scanning, session isolation and secure session teardown. The work remains at feasibility and institutional-engagement stage. It is not described as an operational prison service, completed pilot or approved prison-wide deployment.
+
+The kiosk connects a person in custody to the same HAKI legal-assistance platform. It complements confidential consultations, physical prison visits and court processes where the matter requires them.
 
 ### 3. Better tools for advocates
 
-Grassroots legal-aid organisations often work with small teams and limited resources. Advocates handle lengthy documents, evidence organisation and legal research alongside client-facing work.
+Grassroots legal-aid organisations often work with small teams and limited resources. Advocates handle lengthy documents, evidence organisation and legal research alongside client-facing work. Clients deserve careful preparation, thorough research and considered representation.
 
 HAKI's Evidence Intelligence Engine is being developed to extend the capacity of authorised advocates through document intelligence, evidence organisation, chronology and contradiction analysis, Kenyan legal research and adversarial review. It strengthens professional preparation; it does not replace advocates or their judgement.
 
@@ -50,28 +54,30 @@ HAKI separates preliminary understanding of a potential matter from full case in
 
 ### Stage 1 — Preliminary Case Assessment
 
-An authorised document upload starts secure intake, extraction, OCR and privacy preparation. HAKI stores the original document unchanged, detects direct identifiers and contextual re-identification risks, and prepares task-scoped pseudonymised content.
+When a person submits an authorised legal-assistance request and uploads documents, HAKI securely stores the originals and begins trusted extraction, OCR and privacy preparation.
 
-The **Case Intake and Assessment Agent** prepares an evidence-linked case brief: what the matter concerns, parties, allegations, procedural history, important dates, urgent issues, missing information and questions requiring clarification. Each factual statement links to its source document and page or passage.
+The **Case Intake and Assessment Agent** prepares an evidence-linked brief explaining what the matter is about: the parties, allegations, procedural history, important dates, urgent issues, missing information and questions requiring clarification. Every factual statement links back to the uploaded document and page or passage.
 
-Preliminary AI assessment uses approved pseudonymised content. Unprotected sensitive documents are not sent to external AI providers. A protected server-side service reconstructs identities before the brief reaches the authorised advocate. The advocate sees real names and identities and decides whether to accept representation, request further information, decline or refer the matter.
+Sensitive information is protected before external AI processing. The preliminary assessment uses task-scoped pseudonymised content that has passed privacy validation. HAKI reconstructs identities through a separate protected server-side service before the brief reaches the advocate. The advocate sees actual names and identities, not pseudonyms.
+
+The advocate reviews the brief and decides whether to accept representation, request further information, decline or refer the matter. Urgent issues are surfaced immediately.
 
 ### Stage 2 — Full Case Processing
 
-After accepting representation, the advocate initiates full analysis through a dedicated **Full Case Processing** control in the advocate workspace.
+When an advocate accepts representation, the advocate starts detailed analysis using a dedicated **Full Case Processing** control in the advocate workspace.
 
 HAKI prepares case-scoped pseudonymisation and presents a privacy review. The advocate checks and approves or corrects the proposed pseudonymisation before external analytical processing begins.
 
-Five specialised agents then work on approved pseudonymised material:
+The five specialised agents then analyse the approved pseudonymised material:
 1. Document Intelligence Agent.
 2. Evidence Analyst Agent.
 3. Chronology and Contradiction Agent.
 4. Kenyan Legal Research Agent.
 5. Adversarial Review Agent.
 
-The Intelligence Orchestrator coordinates their work. Deterministic Verification and Quality Control examine source references, quotations, dates, legal citations and processing completeness. After verification and quality control, HAKI automatically reconstructs identities before findings appear in the advocate-facing Evidence Ledger and workspace.
+The Intelligence Orchestrator coordinates the work. Independent Verification and Quality Control check source references, quotations, dates, citations and completeness. Once those checks finish, HAKI automatically reconstructs identities before findings reach the advocate-facing Evidence Ledger and workspace.
 
-**Pseudonyms protect identities during AI processing. They are never the working identity format presented to the advocate.**
+**Pseudonyms protect identities during AI processing. Advocates work with real names and identities, not pseudonym-only reports.**
 
 ## Privacy and professional responsibility
 
