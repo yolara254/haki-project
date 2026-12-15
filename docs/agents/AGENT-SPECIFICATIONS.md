@@ -6,7 +6,7 @@ These are the five proposed analytical agent roles in HAKI's Evidence Intelligen
 
 ## Shared agent contract
 
-Every agent must receive only authorised, task-scoped, pseudonymised inputs; never access the identity mapping vault; return structured output with source document and page/passage references; distinguish source content, inference, hypothesis and recommended investigation; report uncertainty and missing inputs; avoid inventing facts, quotations, citations or legal authorities; include job, agent, prompt and model version metadata; and fail explicitly rather than returning fabricated placeholder results.
+Agents are scheduled by the backend orchestrator as part of the automatic upload-triggered pipeline; they must not wait for an advocate to manually start routine analysis. An advocate may request additional targeted analysis as a separate follow-up. Every agent must receive only authorised, task-scoped, pseudonymised inputs; never access the identity mapping vault; return structured output with source document and page/passage references; distinguish source content, inference, hypothesis and recommended investigation; report uncertainty and missing inputs; avoid inventing facts, quotations, citations or legal authorities; include job, agent, prompt and model version metadata; and fail explicitly rather than returning fabricated placeholder results.
 
 ## 1. Document Intelligence Agent
 
