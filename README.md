@@ -75,7 +75,18 @@ Technology can also help address the resource constraints faced by grassroots le
 
 That is why HAKI is developing an AI-supported legal-intelligence layer for **authorised legal professionals only**. The aim is not to replace advocates or outsource legal judgement to a machine. It is to help advocates make better use of limited time and resources by organising complex material and supporting research and verification.
 
-The proposed HAKI Evidence Intelligence Engine explores:
+The proposed HAKI Evidence Intelligence Engine is designed around **automatic, event-driven document ingestion**. When a person seeking assistance submits a document through an authorised HAKI workflow, the upload should trigger secure intake and processing. The client should not need an advocate to re-upload the document or manually start routine analysis. Documents that cannot yet be safely associated with a case should enter an authorised pending-association workflow rather than being analysed against an unrelated matter.
+
+The intended processing sequence is:
+
+1. Securely store and register the original document, retaining its case, request and uploader context.
+2. Validate the file and extract text, using OCR for scanned material where an approved service is configured.
+3. Detect direct identifiers and prepare task-scoped pseudonymised content within HAKI's trusted processing boundary.
+4. Keep the identity-to-token mapping in a separately protected vault; do not expose it to analytical agents or external model providers.
+5. Automatically queue the relevant analytical tasks and update the case's Evidence Ledger as new material is processed.
+6. Run independent verification and quality checks, then present draft findings to the authorised advocate for review.
+
+The proposed Evidence Intelligence Engine explores:
 - **Document intelligence:** reading, classifying and extracting information from digital and scanned legal documents.
 - **Evidence ledger:** linking candidate factual claims to identifiable source documents, pages or passages.
 - **Chronology analysis:** organising events and dates into reviewable timelines.
@@ -117,6 +128,14 @@ HAKI combines an operational digital legal-assistance and case-management platfo
 - [Platform and development status](docs/PLATFORM-STATUS.md)
 - [HAKI public profile](docs/HAKI-PUBLIC-PROFILE.md)
 - [Reference architecture](docs/HAKI-REFERENCE-ARCHITECTURE.md)
+- [Automatic document ingestion](docs/architecture/AUTOMATIC-DOCUMENT-INGESTION.md)
+- [Intelligence orchestration](docs/architecture/INTELLIGENCE-ORCHESTRATION.md)
+- [Five agent specifications](docs/agents/AGENT-SPECIFICATIONS.md)
+- [Evidence Ledger design](docs/evidence-ledger/EVIDENCE-LEDGER.md)
+- [Pseudonymisation architecture](docs/privacy/PSEUDONYMISATION-ARCHITECTURE.md)
+- [Token mapping vault](docs/privacy/TOKEN-MAPPING-VAULT.md)
+- [Secure identity reconstruction](docs/privacy/SECURE-RECONSTRUCTION.md)
+- [Evidence intelligence flow diagram](diagrams/HAKI-EVIDENCE-INTELLIGENCE-FLOW.md)
 - [Technical roadmap](docs/TECHNICAL-ROADMAP.md)
 - [Privacy-preserving AI](docs/PRIVACY-PRESERVING-AI.md)
 - [Responsible AI principles](docs/RESPONSIBLE-AI-PRINCIPLES.md)
