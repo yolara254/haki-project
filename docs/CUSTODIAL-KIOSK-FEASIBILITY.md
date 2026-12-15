@@ -125,7 +125,7 @@ YOLARA's custodial kiosk feasibility work focuses on **Nairobi Industrial Area R
 
 ## 9. Relationship to HAKI's wider mission
 
-The kiosk work is part of HAKI's effort to make legal assistance more reachable. Access is shaped by whether a person can communicate with an advocate, submit documents and remain connected to the legal-assistance process, as well as whether the organisations supporting them can sustain repeated travel.
+The kiosk work is part of HAKI's effort to make legal assistance more reachable. Access is shaped by a person's ability to communicate with an advocate, submit documents and remain connected to the legal-assistance process, as well as whether the organisations supporting them have the resources to sustain repeated travel.
 
 A controlled kiosk extends the same digital legal-assistance pathway into a custodial environment. Its value is measured by whether it safely improves access for the people it is intended to serve.
 
