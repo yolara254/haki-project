@@ -17,7 +17,7 @@ The central proposition is that **access to justice requires both access to lega
 
 Access to justice is often framed as the ability to find a lawyer or obtain legal representation. That is essential, but the pathway is wider.
 
-People face barriers in communicating their circumstances, submitting documents, travelling to legal-aid services, remaining connected to an advocate or understanding the progress of a matter. These practical barriers shape whether a person can meaningfully participate in the process.
+People face barriers in communicating their circumstances, submitting documents, travelling to legal-aid services, remaining connected to an advocate or understanding the progress of a matter. These practical barriers shape whether a person meaningfully participate in the process.
 
 The advocate then faces a different but connected challenge. Criminal matters involve charge documents, witness statements, police records, medical reports, hearing records, correspondence and other material spread across different formats. Establishing what happened, when it happened, who said what and which sources support a factual proposition requires careful review and comparison.
 
@@ -40,7 +40,7 @@ An advocate needs to establish:
 - What information is missing or in conflict?
 - Which statements come directly from a source, and which are interpretation?
 
-A polished answer without these connections can create misplaced confidence. In criminal justice, that risk matters because information may influence decisions affecting liberty, legal rights and a person's future.
+A polished answer without these connections creates misplaced confidence. In criminal justice, that risk matters because information influences decisions affecting liberty, legal rights and a person's future.
 
 HAKI's approach places evidence traceability, verification and advocate review at the centre of legal intelligence. An analytical output is valuable not simply because it is fluent, but because a professional examines where it came from, what supports it and what remains uncertain.
 
@@ -133,7 +133,7 @@ The transferable contribution is the infrastructure pattern: evidence-linked ana
 
 ## 8. Public-interest infrastructure, not merely a product feature
 
-HAKI's contribution extends beyond the application itself. It is also the development and documentation of methods that public-interest technologists, legal-aid organisations and researchers can inspect, challenge and adapt.
+HAKI's contribution extends beyond the application itself. It is also the development and documentation of methods that public-interest technologists, legal-aid organisations and researchers are able to inspect, challenge and adapt.
 
 Potentially reusable outputs include:
 
