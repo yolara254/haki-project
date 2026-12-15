@@ -19,7 +19,7 @@ The implementation status of each capability is recorded in [Platform Status](PL
 
 1. **Access to justice is the purpose.** HAKI reduces avoidable barriers to legal assistance and strengthens the work that follows.
 2. **One connected platform.** Online access, custodial access, case management and advocate intelligence operate within one governed HAKI environment.
-3. **Upload-triggered processing.** A document submitted through an authorised HAKI workflow automatically enters the document-ingestion pipeline. Routine processing does not depend on an advocate re-uploading the document or pressing an analysis button.
+3. **Upload-triggered processing.** A document submitted through an authorised HAKI workflow automatically enters the document-ingestion pipeline.
 4. **Pseudonymisation before model analysis.** Trusted extraction and identifier detection precede task-scoped pseudonymisation. Analytical agents and external model providers receive only the approved pseudonymised content required for their task.
 5. **Identity mapping is separate.** The token-to-identity mapping remains in a separately protected vault and is excluded from agent inputs.
 6. **Evidence before inference.** Analytical claims remain traceable to source documents, pages and passages.
@@ -42,19 +42,18 @@ The document-intelligence pipeline connects to the existing upload pathways. It 
 
 ### B. Custodial access infrastructure
 
-HAKI's custodial access work extends the same digital legal-assistance service into a controlled facility environment. Feasibility work focuses on Nairobi Industrial Area Prison and covers a restricted Windows 11 Pro device, touchscreen access, a locked-down browser, controlled scanning, a local .NET 8 Scanner Bridge, session isolation and secure session teardown.
+We have started exploring how HAKI kiosks can be used to extend the same digital legal-assistance service into prisons and correctional facilities. We have started testing feasibility at Nairobi Industrial Area Remand Prison, including a restricted Windows 11 Pro device, touchscreen access, a locked-down browser, controlled scanning, a local .NET 8 Scanner Bridge, session isolation and secure session teardown.
 
 The kiosk connects a person in custody to HAKI's established intake and document-submission workflows. It provides a controlled route to request legal assistance and submit relevant documents without requiring unrestricted internet or personal device access.
 
 The kiosk complements the wider legal-assistance process. Confidential consultations, physical prison visits and court processes remain part of legal representation where the matter requires them.
 
-**Current status: feasibility and institutional engagement.** The technical design, device controls, scanning workflow and operating procedures are being assessed with the relevant institutional requirements in view. Installation, testing and use within a custodial facility follow the required institutional approvals and agreed procedures.
 
 ### C. Advocate legal intelligence
 
 The HAKI Evidence Intelligence Engine equips authorised advocates with source-linked, reviewable case information. Its analytical capabilities comprise Document Intelligence, Evidence Analysis and the Evidence Ledger, Chronology and Contradiction Analysis, Kenyan Legal Research, Adversarial Review, Deterministic Verification, Quality Control, and advocate review and reporting.
 
-The five specialised agents have defined roles, inputs, outputs and safeguards. Their responsibilities are set out in [Agent Specifications](agents/AGENT-SPECIFICATIONS.md). The agent layer is in development and operates within the architecture's privacy, source-traceability and human-review controls.
+It uses five specialised agents with defined roles, inputs, outputs and safeguards. Their responsibilities are set out in [Agent Specifications](agents/AGENT-SPECIFICATIONS.md). The agent layer is in development and operates within the architecture's privacy, source-traceability and human-review controls.
 
 ## 4. Event-driven document ingestion
 
@@ -79,6 +78,10 @@ Identifier detection operates within this trusted boundary. It identifies direct
 Before case content reaches analytical agents or an external model provider, direct identifiers are replaced with consistent, case-scoped pseudonyms where appropriate. Necessary relationships between people, events and documents remain intact. Dates, locations and other context receive task-specific treatment based on evidential relevance and privacy risk; indiscriminate masking does not destroy evidential meaning.
 
 The original document remains unchanged. The identity-to-token mapping is stored separately in a protected vault. Agents receive only the minimum pseudonymised content required for their task.
+
+**Controlled re-identification and identity reconstruction**
+
+When an authorised legal workflow requires a pseudonym to be resolved to a real identity, a separate server-side reconstruction service retrieves the corresponding identity from the protected token-mapping vault. Reconstruction is limited to authorised roles, case-level permissions and a defined purpose. Every reconstruction is access-controlled and auditable. Analytical agents and external model providers never receive the mapping vault or perform identity reconstruction. Reconstructed identity is returned only to the authorised HAKI workflow that requires it.
 
 Pseudonymisation is not anonymisation. Contextual information can still permit re-identification and remains subject to safeguards.
 
@@ -129,7 +132,7 @@ Agents do not access the identity-mapping vault. Their outputs include source re
 
 Trust and Privacy Infrastructure is a mandatory boundary across the entire platform, not a final-stage feature.
 
-It includes authentication and case-level authorisation; private document storage; identifier detection and task-scoped pseudonymisation; a separately protected identity-mapping vault; server-side identity reconstruction for authorised purposes; RLS and least-privilege service access; a secure model gateway; prompt-injection protections; auditability without raw sensitive content in logs; retention, deletion, backup and incident-response controls; and kiosk lockdown and session isolation as part of custodial access readiness.
+It includes authentication and case-level authorisation; private document storage; identifier detection and task-scoped pseudonymisation; a separately protected identity-mapping vault; controlled, server-side re-identification and identity reconstruction for authorised purposes; RLS and least-privilege service access; a secure model gateway; prompt-injection protections; auditability without raw sensitive content in logs; retention, deletion, backup and incident-response controls; and kiosk lockdown and session isolation as part of custodial access readiness.
 
 See [Pseudonymisation Architecture](privacy/PSEUDONYMISATION-ARCHITECTURE.md), [Token Mapping Vault](privacy/TOKEN-MAPPING-VAULT.md) and [Secure Reconstruction](privacy/SECURE-RECONSTRUCTION.md).
 
