@@ -2,9 +2,9 @@
 
 ## Purpose
 
-HAKI separates preliminary assessment of a potential matter from full case intelligence after an advocate accepts representation. Every authorised document upload enters secure intake, extraction and privacy preparation. Upload does not automatically trigger the five-agent full case analysis.
+HAKI separates preliminary assessment of a potential matter from full case intelligence after an advocate accepts representation. Every authorised document upload enters secure intake, extraction and privacy preparation. Upload starts Stage 1; it does not automatically start the five-agent full case analysis.
 
-The original document remains unchanged in private storage. Processing records preserve source-document, page and passage references.
+Original documents remain unchanged in private storage. Processing records preserve source-document, page and passage references.
 
 ## Common intake and privacy preparation
 
@@ -19,24 +19,24 @@ The original document remains unchanged in private storage. Processing records p
 9. **Pseudonymisation:** prepare task-scoped pseudonymised content. Store token-to-identity mappings separately in the protected vault.
 10. **Privacy validation:** check detection coverage, token consistency, contextual disclosure risk and preservation of evidential meaning. A failed or uncertain check blocks external AI processing and enters a review state.
 
-The same privacy boundary applies to both stages. External AI providers receive only task-specific, approved pseudonymised content under the applicable provider, security and data-protection safeguards. Original documents and identity mappings remain within the trusted HAKI environment.
+Both stages use the same privacy boundary. External AI providers receive only task-specific, approved pseudonymised content under applicable provider, security and data-protection safeguards. Original documents and identity mappings remain inside the trusted HAKI environment.
 
 ## Stage 1 — Preliminary Case Assessment
 
 ### Trigger
 
-A successfully uploaded and associated document enters preliminary assessment automatically as part of the intake workflow.
+An authorised legal-assistance request with uploaded and associated documents starts preliminary assessment after secure intake and privacy validation.
 
 ### Agent
 
-The **Case Intake and Assessment Agent** receives only the minimum necessary, privacy-validated, task-scoped pseudonymised content.
+The **Case Intake and Assessment Agent** receives only minimum-necessary, privacy-validated, task-scoped pseudonymised content.
 
 ### Assessment outputs
 
 The agent prepares a structured preliminary brief containing:
 - Nature of the matter and apparent legal-assistance need.
 - Parties and entities, represented internally by case-scoped tokens.
-- Allegations, claims or issues stated in the source documents.
+- Allegations, charges, claims or issues stated in the source documents.
 - Procedural history and important dates.
 - Urgent issues, including custody and upcoming court events.
 - Missing documents and information.
@@ -54,7 +54,7 @@ The advocate decides whether to accept representation, request more information,
 
 ## Representation decision
 
-The representation decision is an explicit advocate action recorded in HAKI. Accepting representation changes the matter's status and enables the full case-processing workflow, subject to the applicable permissions and privacy controls.
+The representation decision is an explicit advocate action recorded in HAKI. Accepting representation changes the matter's status and enables the full case-processing workflow, subject to applicable permissions and privacy controls.
 
 Declined or referred matters follow YOLARA's approved retention, deletion and referral procedures. The preliminary assessment does not automatically activate the five specialised analytical agents.
 
@@ -76,7 +76,7 @@ HAKI:
 5. Checks that privacy transformations preserve evidential meaning.
 6. Presents the proposed pseudonymisation, warnings and unresolved items to the advocate.
 
-The advocate reviews and approves or corrects the privacy preparation. External analytical processing remains blocked until the required review is approved. Corrections are recorded and the affected checks are rerun.
+The advocate reviews and approves or corrects the privacy preparation. External analytical processing remains blocked until the required review is approved. Corrections are recorded and affected checks are rerun.
 
 ### Five-agent analysis
 
