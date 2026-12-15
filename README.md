@@ -49,9 +49,9 @@ These AI capabilities are under development. The proposed systems and workflows 
 
 ## Privacy and responsibility
 
-HAKI may handle sensitive personal and legal information. Protecting that information is essential to the platform's design and development.
+HAKI handles sensitive personal and legal information. Protecting that information is essential to the platform's design and development.
 
-Our work considers access controls, confidentiality, secure document handling, data minimisation and responsible use of AI. Advocates remain responsible for legal advice, interpretation, strategy and decisions. AI must not make decisions about a person's guilt, innocence, liberty or legal rights.
+Our work ensures access controls, confidentiality, secure document handling, data minimisation and responsible use of AI. Advocates remain responsible for legal advice, interpretation, strategy and decisions. AI does not make decisions about a person's guilt, innocence, liberty or legal rights.
 
 ## Project status
 
@@ -78,8 +78,6 @@ HAKI is developed by **[Young Offenders Legal Aid and Reform Advocacy (YOLARA)](
 - **Reference architecture:** [HAKI reference architecture](docs/HAKI-REFERENCE-ARCHITECTURE.md)
 - **Privacy and responsible AI:** [Privacy-preserving AI](docs/PRIVACY-PRESERVING-AI.md) · [Responsible AI principles](docs/RESPONSIBLE-AI-PRINCIPLES.md)
 - **Custodial access:** [Custodial kiosk feasibility](docs/CUSTODIAL-KIOSK-FEASIBILITY.md)
-
-This is the public project repository and documentation showcase. It is not the production application codebase and does not contain confidential client records, private case documents or production credentials.
 
 ---
 
