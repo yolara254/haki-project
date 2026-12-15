@@ -40,7 +40,7 @@ Detection covers names and aliases, national identity/passport numbers, phone nu
 ## Context preservation
 
 Dates, locations and relationships carry evidential meaning. HAKI applies task-specific treatment:
-- Preserve details when they are necessary for the task and residual risk is within the approved threshold.
+- Preserve details when necessary for the task and residual risk is within the approved threshold.
 - Tokenise entities when stable relationships are required without exposing identity.
 - Generalise or mask details when precision is unnecessary and re-identification risk is material.
 - Route uncertain detections for authorised review.
