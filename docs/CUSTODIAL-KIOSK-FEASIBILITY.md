@@ -7,7 +7,9 @@
 
 Access to legal assistance depends on more than the existence of advocates or legal rights. People must be able to reach legal support, explain their circumstances, share relevant documents and maintain a practical connection with the legal-assistance process.
 
-People in custody can face additional barriers. They may not have personal smartphones, unrestricted internet access or a practical way to submit case documents and communicate through ordinary digital channels. A controlled kiosk could provide a structured route to HAKI without requiring unrestricted access to the internet or a personal device.
+For people in custody, access can be particularly difficult. Personal smartphones and unrestricted internet access may not be available. Physical prison visits also require advocates to spend time and money travelling. For grassroots legal-aid organisations with small teams and limited budgets, repeated journeys can take resources away from other client work. Yet people in custody should not be left with fewer ways to seek help simply because reaching them is costly.
+
+A controlled kiosk could provide a structured route to HAKI without requiring unrestricted access to the internet or a personal device. It may allow certain steps — such as requesting legal assistance or submitting permitted documents — to take place through a secure digital channel, while preserving the need for confidential consultations and physical visits where they are necessary.
 
 YOLARA is assessing how HAKI's existing digital legal-assistance platform could be made accessible through a controlled kiosk in a custodial environment. The kiosk is therefore not a standalone hardware experiment: it is a proposed physical access channel into the same platform that connects people seeking assistance with advocates.
 
@@ -120,6 +122,8 @@ YOLARA's custodial kiosk feasibility work focuses on **Nairobi Industrial Area P
 
 ## 9. Relationship to HAKI's wider mission
 
-The kiosk work is central to HAKI's access-to-justice purpose. Without an appropriate access channel, people in custody may be unable to use the digital legal-assistance service in the same way as people outside prison. The kiosk explores how that gap could be addressed through controlled technology that connects users to the existing platform and to authorised advocates.
+The kiosk work is part of HAKI's wider effort to make legal assistance more reachable. It recognises that access is shaped by practical realities: whether a person can communicate with an advocate, whether they can submit documents, and whether the organisations supporting them can sustain repeated travel.
+
+A controlled kiosk may help reduce the need for some physical journeys while making it easier for people in custody to initiate or continue the legal-assistance process. It cannot replace every prison visit or confidential consultation. Its value must be assessed by whether it safely improves access for the people it is intended to serve.
 
 Together, digital access, custodial kiosks and advocate legal intelligence form one model: making legal assistance more reachable, including in custodial settings, and strengthening the professional capacity needed to respond to the information people provide.
