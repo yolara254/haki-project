@@ -1,120 +1,114 @@
 # HAKI technical roadmap
-## Integrated digital justice and privacy-preserving legal intelligence
+## Integrated digital justice infrastructure
 
-## 1. Strategic direction
+## Purpose
 
-HAKI connects people seeking legal assistance with advocates and equips those advocates with privacy-preserving intelligence for document-intensive legal work.
+HAKI's roadmap is organised around one central purpose: making legal assistance more reachable for people navigating the criminal justice system, including people in custody, while strengthening the capacity of advocates to work with complex case information.
 
-Its technical development is organised around three connected layers:
+The roadmap has three connected delivery areas:
 
-1. **Digital Justice Infrastructure** — client access, legal-assistance intake, case management, document handling and advocate workflows.
-2. **Legal Intelligence Infrastructure** — document intelligence, evidence analysis, chronology, contradiction analysis, Kenyan legal research and adversarial review.
-3. **Trust and Privacy Infrastructure** — identity separation, pseudonymisation, authorisation, case isolation, source traceability, verification and accountability.
+1. **Digital access to legal assistance** — the online service and shared case-management platform through which people can seek assistance and advocates can manage matters.
+2. **Custodial access through kiosks** — a secure, controlled physical access channel being assessed to connect people in prison to the same HAKI service.
+3. **Advocate legal intelligence** — evidence-grounded AI capabilities in development to help authorised advocates organise, analyse, research and verify case information.
 
-The roadmap develops these layers as one integrated platform. The operational platform remains the foundation; intelligence capabilities connect to its existing case records, documents, authentication and security boundaries.
+Privacy, security, accessibility, institutional engagement and human accountability are cross-cutting requirements across all three areas. This is a development roadmap, not a claim that every listed capability is already implemented. The current state is described separately in [Platform Status](PLATFORM-STATUS.md).
 
-The current status of individual capabilities is maintained in [Platform Status](PLATFORM-STATUS.md).
+---
 
-## 2. Development priorities
+## Workstream 1 — Strengthen digital access to legal assistance
 
-The roadmap is organised into connected workstreams. Each workstream produces a defined technical capability and contributes to the wider HAKI architecture.
-
-## Workstream 1 — Digital justice foundation
-
-Strengthen the platform that connects people seeking legal assistance with advocates and authorised administrators.
-
-Development priorities:
+Continue improving the operational platform that connects people seeking legal assistance with advocates and authorised administrators.
 
 - Improve legal-assistance intake and the clarity of information requested from applicants.
-- Strengthen case records, timelines, document workflows and case-related communication.
+- Strengthen case records, case timelines, document workflows and case-related communication.
 - Improve advocate workflows for reviewing assigned matters and recording case activity.
-- Improve administrative case allocation and operational oversight.
+- Improve administrative case allocation and oversight.
 - Improve accessibility, reliability and usability across client and advocate journeys.
 - Gather structured feedback from people using the service and from advocates.
+- Identify barriers that prevent people from completing an intake or remaining connected to the legal-assistance process.
 
-**Outcome:** a dependable digital environment for requesting, managing and delivering legal assistance.
+**Intended outcome:** a dependable, accessible digital environment for requesting, managing and delivering legal assistance.
 
-## Workstream 2 — Evidence and provenance infrastructure
+## Workstream 2 — Develop custodial kiosk access
 
-Build the evidence model that makes legal intelligence inspectable and traceable.
+Assess and develop a controlled kiosk model that can extend HAKI's legal-assistance pathway to people who cannot reasonably rely on personal devices or unrestricted internet access in custody.
 
-Development priorities:
+The current feasibility focus is Nairobi Industrial Area Prison.
 
-- Map the existing case and document data model and reuse established identifiers.
-- Define source-document references, including document versions and page or passage locations.
-- Establish an evidence ledger linking candidate factual claims to documentary sources.
+### Kiosk access and user journey
+- Define an institutionally acceptable process for authorised access to the kiosk.
+- Design a simple touchscreen journey for requesting legal assistance and submitting permitted information.
+- Determine how a user can identify or retrieve an existing matter without exposing another person's information.
+- Define document-scanning workflows and safeguards against misfiling.
+- Agree identity-verification, supervision, confidentiality and communication procedures with the relevant authorities.
+- Establish an accessible process for users who need assistance navigating the interface.
+
+### Device and security architecture
+- Validate the Windows 11 Pro locked-down kiosk configuration.
+- Restrict browser access to the intended HAKI service and disable unrelated functions as appropriate.
+- Validate the touchscreen and kiosk hardware configuration.
+- Assess the Epson WorkForce DS-530 II scanner target and the local .NET 8 Windows Scanner Bridge design.
+- Test session isolation, inactivity warning and termination, sign-out, storage cleanup and secure return to the entry screen.
+- Assess network reliability, power protection, device maintenance and technical support.
+- Test confidentiality in the physical environment, including screen visibility and document handling.
+
+### Institutional and operational readiness
+- Map institutional rules and approval requirements.
+- Define responsibilities for access administration, device supervision, support and incident escalation.
+- Agree the permitted user journey and boundaries of use.
+- Use controlled testing to identify operational, technical and confidentiality risks.
+- Use findings to decide whether a limited pilot is appropriate.
+
+**Intended outcome:** a tested, institutionally agreed kiosk model and an evidence-informed decision about a controlled pilot. This workstream is currently at feasibility and institutional-engagement stage; it is not an operational prison service or approved prison-wide deployment.
+
+## Workstream 3 — Build the shared case and evidence foundation
+
+Establish the evidence and provenance model that makes legal intelligence reviewable without creating a parallel case-management system.
+
+- Audit existing case and document records before proposing schema changes.
+- Reuse existing case and document identifiers wherever possible.
+- Define a source-document reference model that can identify document versions, pages and passages.
+- Design an evidence ledger linking candidate factual claims to documentary sources.
 - Distinguish source text, extracted facts, inference, advocate annotation and external legal authority.
-- Preserve corrections and review history without overwriting original source material.
-- Represent unsupported, conflicting and incomplete claims explicitly.
-- Maintain traceability from analytical output back to the source record.
+- Preserve corrections and review history without silently overwriting source material.
+- Define how unsupported, conflicting and incomplete claims are represented.
 
-**Outcome:** an evidence infrastructure in which every material analytical claim can be examined against its supporting source.
+**Intended outcome:** an evidence model in which analytical claims can be inspected and traced to the material supporting them.
 
-## Workstream 3 — Privacy-preserving document intelligence
+## Workstream 4 — Develop privacy-preserving document intelligence
 
-Develop document-processing capabilities for authorised advocate workflows.
-
-Development priorities:
+Develop task-specific document processing for authorised advocate workflows.
 
 - Validate document formats, integrity and processing eligibility.
-- Extract text from scanned and digital legal documents.
-- Identify candidate entities, dates, events, references and document structures.
-- Preserve page- and passage-level source references.
-- Detect direct identifiers and assess contextual identification risks.
-- Apply task-scoped pseudonymisation and data minimisation.
-- Keep original documents intact and available for authorised professional review.
-- Surface extraction uncertainty, incomplete processing and failures.
+- Improve OCR and text extraction for scanned and digital legal documents.
+- Identify candidate entities, dates, events, references and document structure.
+- Preserve page- and passage-level source references wherever technically possible.
+- Assess identifier detection and contextual re-identification risks.
+- Apply task-scoped pseudonymisation and data minimisation where appropriate.
+- Keep original documents authoritative and available for authorised review.
+- Make extraction uncertainty and processing failures visible.
 
-**Outcome:** structured, source-linked case information prepared for secure analytical processing and advocate review.
+**Intended outcome:** structured, source-linked information that helps advocates review case documents without treating extracted text as a substitute for the originals.
 
-## Workstream 4 — Evidence Intelligence Engine
+## Workstream 5 — Develop advocate-centred analytical capabilities
 
-Develop the specialist analytical capabilities that help advocates examine case material systematically.
+Introduce specialised analytical capabilities incrementally, beginning with tasks that can be evaluated against source material.
 
-### Document Intelligence
+### Proposed analytical roles
 
-- Classifies selected documents.
-- Extracts text and structured information.
-- Identifies candidate entities, dates, events and document structure.
-- Preserves source references and flags ambiguous extraction.
+1. **Document Intelligence Agent** — classifies documents and extracts candidate information with source references.
+2. **Evidence Analyst Agent** — creates candidate claims and links them to supporting or conflicting source material.
+3. **Chronology and Contradiction Agent** — organises events and identifies potential inconsistencies for investigation.
+4. **Kenyan Legal Research Agent** — retrieves legislation and judicial authorities from identified legal sources and records verifiable references.
+5. **Adversarial Review Agent** — challenges preliminary analysis, identifies gaps and presents alternative interpretations.
 
-### Evidence Analysis and Evidence Ledger
+The system should use a small number of clearly defined analytical roles. Deterministic software should handle checks that do not require language-model reasoning.
 
-- Organises candidate factual claims.
-- Links claims to supporting, conflicting or qualifying source material.
-- Distinguishes direct source content from inference and interpretation.
-- Records missing or insufficient support.
+**Intended outcome:** advocate-facing analytical assistance that helps organise and interrogate case information while preserving uncertainty and source traceability.
 
-### Chronology and Contradiction Analysis
+## Workstream 6 — Independent verification and quality controls
 
-- Builds source-linked event timelines.
-- Identifies potential inconsistencies in dates, sequence, attribution and accounts.
-- Presents relevant source passages for comparison.
-- Leaves assessment of significance to the advocate.
-
-### Kenyan Legal Research
-
-- Retrieves relevant legislation and judicial authorities from identified legal sources.
-- Records citations and relevant passages.
-- Distinguishes retrieved legal authority from generated explanation.
-- Supports verification against the underlying authority.
-
-### Adversarial Review
-
-- Challenges preliminary analysis.
-- Identifies assumptions, evidentiary gaps and alternative interpretations.
-- Tests whether conclusions overstate what the sources establish.
-- Highlights issues requiring professional judgement.
-
-These capabilities operate as coordinated functions within the Evidence Intelligence Engine. Deterministic software performs checks that do not require language-model reasoning.
-
-**Outcome:** an integrated set of advocate-facing intelligence capabilities for examining documents, evidence, timelines and legal issues.
-
-## Workstream 5 — Verification and quality control
-
-Build independent verification and quality-control services around analytical outputs.
-
-Development priorities:
+Build verification and quality controls as distinct services rather than relying solely on a second language model to agree with the first.
 
 - Verify quotations against source text.
 - Check document, page and passage references.
@@ -122,16 +116,13 @@ Development priorities:
 - Validate legal citation structure and retrieve cited authorities from identified sources.
 - Flag missing citations, unsupported claims and inconsistent source references.
 - Distinguish passed checks, failed checks and checks that could not be completed.
-- Ensure incomplete analytical jobs are clearly identified and cannot appear as complete reports.
-- Preserve verification results and relevant review history.
+- Prevent incomplete analytical jobs from being presented as complete reports.
 
-**Outcome:** visible, testable controls that show advocates what has been checked, what has failed and what remains unresolved.
+**Intended outcome:** visible, testable controls that help advocates understand what has and has not been verified.
 
-## Workstream 6 — Secure orchestration and advocate workspace
+## Workstream 7 — Secure orchestration and advocate review
 
-Connect intelligence capabilities through controlled workflows inside HAKI.
-
-Development priorities:
+Connect analytical capabilities through a controlled workflow within the existing HAKI platform.
 
 - Require server-side authorisation before every sensitive analytical task.
 - Limit each task to the minimum information and documents required.
@@ -140,142 +131,84 @@ Development priorities:
 - Keep model credentials and privileged secrets server-side.
 - Provide clear states for pending, completed, partially completed and failed jobs.
 - Present source-linked claims, uncertainty, verification results and unresolved issues in the advocate workspace.
-- Enable advocates to correct, reject, annotate and decide whether to use analytical material.
+- Allow advocates to correct, reject, annotate and decide whether to use analytical material.
 - Record proportionate processing and review events.
 
-**Outcome:** legal intelligence integrated into authorised case workflows, with advocates directing and reviewing the work from within the HAKI environment.
+**Intended outcome:** an integrated advocate workflow in which legal intelligence is used within authorised case management, not through uncontrolled export to a separate AI product.
 
-## Workstream 7 — Privacy, security and governance
+## Workstream 8 — Privacy, security, accessibility and governance
 
-Apply privacy and security controls across the platform and intelligence workflows.
+Treat these as continuous requirements across digital access, custodial kiosks and advocate intelligence.
 
-Development priorities:
+- Audit authentication, role design, database permissions and row-level security.
+- Confirm storage privacy, signed access patterns and document lifecycle controls.
+- Threat-model prompt injection, contextual re-identification, sensitive logging and cross-case leakage.
+- Protect identity-to-token mappings separately from pseudonymised material.
+- Define retention and deletion rules for extracted text, intermediate outputs, embeddings and reports.
+- Threat-model shared-device risks, shoulder-surfing, session persistence, unauthorised peripherals and physical access.
+- Define incident handling, backup and recovery procedures.
+- Document data-protection responsibilities and review the lawful basis and purpose for each processing activity.
+- Test denial cases and unauthorised access, not only successful workflows.
+- Assess usability and accessibility with intended users and relevant stakeholders.
 
-- Maintain role-based and case-level authorisation across application and database layers.
-- Review authentication, database permissions and row-level security as capabilities are integrated.
-- Protect private document storage and controlled document-access workflows.
-- Keep identity-to-token mappings separate from pseudonymised processing material.
-- Assess prompt injection, contextual re-identification, sensitive logging and cross-case leakage.
-- Define retention and deletion controls for extracted text, intermediate outputs, embeddings and reports.
-- Establish incident handling, backup and recovery procedures.
-- Document data-protection responsibilities and the purpose governing each processing activity.
-- Test unauthorised access and denial cases alongside successful workflows.
+**Intended outcome:** a defensible, usable and context-appropriate system across online, custodial and advocate workflows.
 
-**Outcome:** privacy, confidentiality and security embedded throughout HAKI's technical and operational design.
+## Workstream 9 — Evaluation with advocates and affected communities
 
-## Workstream 8 — Evaluation and advocate-led validation
+Evaluate HAKI against the needs of the people seeking legal assistance as well as the professionals serving them.
 
-Evaluate HAKI against the demands of real legal workflows and the needs of people seeking assistance.
-
-Development priorities:
-
-- Use synthetic case files and controlled test scenarios for early development.
-- Define task-specific measures for extraction, source attribution, chronology, contradiction analysis and legal research.
+- Begin AI evaluation with synthetic case files and controlled test scenarios.
+- Define measures for intake completion, usability, document submission, case communication and service accessibility.
+- Assess kiosk usability, scanning reliability, session isolation, confidentiality, connectivity and support requirements in controlled conditions.
+- Define task-specific AI measures for extraction, source attribution, chronology, contradiction detection and legal research.
 - Measure unsupported claims, missed information, false positives, citation errors and failure rates.
-- Evaluate performance across document quality, formats and relevant language conditions.
 - Involve practising advocates in usability and usefulness assessment.
-- Gather feedback from people affected by the legal-assistance process.
-- Document findings, errors, corrections and resulting design changes.
-- Govern the use of live case information through the applicable legal, ethical, security and institutional requirements.
+- Seek feedback from people affected by the legal-assistance process and, where appropriate, custodial stakeholders.
+- Document limitations, incidents, corrections and design changes.
+- Use live case information or conduct custodial testing only where the required legal, ethical, security and institutional approvals are in place.
 
-**Outcome:** an evidence base for system performance, practical usefulness, limitations and safeguards.
+**Intended outcome:** evidence about whether HAKI improves access and usability, whether the kiosk model is viable, where AI is useful, where it fails and what safeguards are needed.
 
-## Workstream 9 — Custodial digital access
+---
 
-Develop the controlled kiosk model as an access channel within HAKI's wider digital justice architecture, with a focus on Nairobi Industrial Area Prison.
+## Indicative 12-month development ambition
 
-Development priorities:
+The following is a proposed sequence, subject to technical audit, resourcing, partner participation, institutional engagement and evaluation findings. It is not a guarantee that every capability will be production-ready within the period.
 
-- Assess the kiosk model against institutional procedures and operational conditions.
-- Evaluate restricted access, device lockdown and session isolation.
-- Develop secure document scanning and upload workflows.
-- Address confidentiality, physical observation and secure session teardown.
-- Assess accessibility, connectivity, maintenance and technical support.
-- Coordinate institutional engagement and testing.
-- Use findings to guide the design and implementation of a controlled custodial access model.
-
-**Outcome:** a secure custodial access pathway connected to HAKI's legal-assistance workflows.
-
-## 3. Sequenced development phases
-
-The workstreams progress through five connected phases. Privacy, security, advocate participation and evaluation remain active throughout.
-
-| Phase | Technical focus | Key deliverables |
+| Period | Focus | Intended milestone |
 |---|---|---|
-| **1. Foundation and integration** | Platform review, workflow mapping, data model and security boundaries | Architecture baseline, integration map, prioritised requirements and threat model |
-| **2. Evidence and privacy foundation** | Source references, evidence ledger, document extraction and pseudonymisation | Source-linked evidence model, document-processing workflow and identity-separation controls |
-| **3. Intelligence capabilities** | Document intelligence, evidence analysis, chronology, contradiction analysis and Kenyan legal research | Coordinated analytical functions with source references and advocate-facing outputs |
-| **4. Verification and orchestration** | Independent checks, quality control, job coordination and advocate review | Integrated intelligence workflow with verification results, error states and review records |
-| **5. Evaluation and controlled expansion** | Advocate evaluation, security testing, custodial access development and public documentation | Evaluation findings, strengthened safeguards, documented architecture and reusable public-interest outputs |
+| Months 1–2 | User and advocate discovery; platform, kiosk and security audit | Validated access needs, baseline, threat model and prioritised requirements |
+| Months 3–4 | Digital access improvements; kiosk user journey and institutional requirements | Improved intake workflows and documented kiosk operating model |
+| Months 5–6 | Kiosk technical validation; shared evidence model | Controlled kiosk security tests and synthetic-case evidence-ledger prototype |
+| Months 7–8 | Document intelligence; kiosk usability and scanning tests where authorised | Document-processing prototype and kiosk feasibility findings |
+| Months 9–10 | Chronology, contradiction and legal research prototypes; verification | Advocate-reviewable analytical workflows with source references |
+| Months 11–12 | Integrated evaluation across user, kiosk and advocate workflows | Evaluation report, security findings, documented architecture and next-stage decision |
 
-Progression between phases is informed by technical results, security review, advocate feedback and evaluation findings. The phases are sequenced to establish the evidence and privacy foundations before expanding analytical complexity.
+The sequence should be revised based on evidence. Access, privacy, security and stakeholder feedback are continuous workstreams, not final-stage checks.
 
-## 4. Technical integration principles
+## Intended public-interest outputs
 
-Every intelligence capability integrates with the existing HAKI platform through controlled interfaces.
+HAKI aims to leave behind more than a working application. Subject to safety review and appropriate licensing, intended outputs include:
 
-- Preserve the existing application, database, authentication model, roles, row-level security and private document storage.
-- Reuse existing case and document identifiers wherever appropriate.
-- Keep original case records and documents authoritative.
-- Make changes additive and backward-compatible.
-- Enforce authorisation at the server and data layers.
-- Keep case context isolated across analytical tasks.
-- Keep model credentials and privileged service keys server-side.
-- Separate identity mappings from pseudonymised processing material.
-- Preserve source references throughout extraction and analysis.
-- Make errors, partial processing and failed verification visible.
-- Record material processing and review events.
-- Maintain rollback and recovery capability for platform changes.
-
-## 5. Evaluation framework
-
-Evaluation examines each capability against its intended legal workflow.
-
-| Capability | Evaluation focus |
-|---|---|
-| Document reading and OCR | Extraction fidelity, completeness and performance across document quality and formats |
-| Identifier detection and pseudonymisation | Identifier detection, replacement accuracy, token consistency and contextual identification risk |
-| Evidence analysis | Claim accuracy, source attribution, unsupported assertions and treatment of conflicting material |
-| Chronology analysis | Date extraction, event ordering and source traceability |
-| Contradiction analysis | Relevant inconsistency detection, false positives and quality of supporting passages |
-| Kenyan legal research | Authority relevance, citation accuracy, source retrieval and quotation fidelity |
-| Verification and quality control | Detection of errors, missing sources, failed checks and incomplete outputs |
-| Advocate workspace | Usability, review time, correction patterns and professional usefulness |
-| Security and privacy | Access control, case isolation, information leakage, retention and deletion behaviour |
-
-Evaluation uses controlled synthetic material during early development. Advocate-led assessment examines whether outputs are understandable, verifiable and useful within actual legal workflows.
-
-## 6. Public-interest technical outputs
-
-HAKI's technical development produces reusable knowledge and infrastructure for the wider digital justice field.
-
-Public-interest outputs include:
-
-- A documented reference architecture for privacy-preserving legal intelligence.
+- A documented model for connecting digital legal assistance with custodial access.
+- Kiosk security and session-management design guidance.
+- A reference architecture for integrated digital justice and privacy-preserving legal intelligence.
 - An evidence-ledger specification and source-provenance model.
-- Document-processing and pseudonymisation design patterns.
-- Evaluation methods and synthetic legal case test material.
-- Technical documentation on verification, case isolation and advocate review.
-- Research on the opportunities and risks of AI in legal workflows.
-- Reusable software components where release is safe, lawful and appropriately licensed.
+- Reusable evaluation methods and synthetic test cases.
+- Technical documentation on verification, case isolation and human review.
+- Openly documented lessons about access barriers, custodial technology and the limits and risks of AI in legal workflows.
+- Reusable software components where release is safe, lawful and technically appropriate.
 
-The public repository documents HAKI's architecture, methods and development. The production application and sensitive operational information remain governed separately. Software components are released deliberately, with appropriate security, privacy and licensing review.
+The public repository is a project showcase and documentation space, not the production application codebase. Publication of documentation does not imply that production code or sensitive operational details are open source.
 
-## 7. Delivery and governance
+## Delivery principles
 
-The roadmap is delivered through coordinated technical and professional oversight.
-
-- **YOLARA** provides organisational direction and governance of HAKI's public-interest purpose.
-- **Advocates** guide legal workflows, assess analytical usefulness and retain professional responsibility for legal work.
-- **Technical development** maintains application integrity, integration quality, privacy controls and system reliability.
-- **Security and privacy oversight** reviews access, data handling, retention, incident response and changes to processing.
-- **Evaluation** informs improvements through structured testing, advocate feedback and documented findings.
-
-The roadmap is a living technical plan. Priorities are refined as implementation progresses, new evidence emerges and the needs of people using HAKI become clearer.
-
-## 8. Related documentation
-
-- [HAKI Reference Architecture](HAKI-REFERENCE-ARCHITECTURE.md)
-- [Privacy-Preserving AI](PRIVACY-PRESERVING-AI.md)
-- [Responsible AI Principles](RESPONSIBLE-AI-PRINCIPLES.md)
-- [Platform Status](PLATFORM-STATUS.md)
+- Keep access to justice as the organising purpose of HAKI.
+- Preserve the existing HAKI application; do not rebuild it as separate products.
+- Treat custodial kiosks as a core access workstream, not a peripheral hardware project.
+- Audit the actual implementation before proposing database or application changes.
+- Make changes incrementally and keep them backward-compatible.
+- Do not weaken existing access controls or row-level security.
+- Use synthetic data for early AI development and evaluation.
+- Do not claim accuracy, impact, kiosk operation or institutional approval without documented evidence.
+- Keep advocates responsible for professional judgement and legal decisions.
