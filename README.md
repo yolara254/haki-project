@@ -45,6 +45,8 @@ Grassroots legal-aid organisations often work with small teams and limited resou
 
 We are developing privacy-conscious AI tools to help authorised advocates organise case material, examine evidence, build timelines, identify issues for further review and support legal research. The purpose is to strengthen advocates' work — not replace their professional judgement.
 
+The intended document workflow is automatic: when a document is submitted through an authorised HAKI upload process, the upload starts routine processing. An advocate does not need to initiate ordinary analysis. The advocate reviews, corrects or rejects the resulting findings and may request additional targeted analysis where needed. This upload-triggered workflow is under development.
+
 These AI capabilities are under development. The proposed systems and workflows described in the technical documentation should not be taken to mean that every capability is already available in the live platform.
 
 ## Privacy and responsibility
