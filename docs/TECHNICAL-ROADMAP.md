@@ -77,7 +77,7 @@ Establish the evidence and provenance model that makes legal intelligence review
 
 ## Workstream 4 — Develop privacy-preserving document intelligence
 
-Develop task-specific document processing for authorised advocate workflows.
+Develop automatic, event-driven document processing for files submitted through authorised HAKI upload workflows. Routine processing should begin from the trusted document-ingested event, not from an advocate manually initiating analysis.
 
 - Validate document formats, integrity and processing eligibility.
 - Improve OCR and text extraction for scanned and digital legal documents.
@@ -126,7 +126,8 @@ Connect analytical capabilities through a controlled workflow within the existin
 
 - Require server-side authorisation before every sensitive analytical task.
 - Limit each task to the minimum information and documents required.
-- Coordinate processing through an orchestrator with explicit job states and dependencies.
+- Start routine ingestion and analysis automatically from authorised document-upload events.
+- Coordinate processing through an orchestrator with explicit job states and dependencies; do not require an advocate to trigger the standard pipeline.
 - Isolate case context and prevent cross-case retrieval or information leakage.
 - Keep model credentials and privileged secrets server-side.
 - Provide clear states for pending, completed, partially completed and failed jobs.
