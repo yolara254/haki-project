@@ -1,53 +1,72 @@
 # Privacy-preserving AI for legal-document intelligence
 
-HAKI's AI development focuses on supporting legal professionals with document-intensive workflows while protecting the confidentiality of legal information.
+HAKI's legal-intelligence design treats privacy as an architectural boundary that applies before, during and after AI processing. Legal documents may contain names, identity numbers, addresses, contact details, case references, family relationships and sensitive narratives. The objective is to make useful analysis possible while limiting unnecessary exposure of identifiable information.
 
-Legal documents may contain names, identity numbers, addresses, contact details, case references and sensitive narratives. HAKI's privacy-conscious approach considers how document reading, OCR, information extraction and case analysis can be supported while limiting unnecessary exposure of personal information.
+The intended design uses **trusted extraction, identifier detection, task-scoped pseudonymisation, a separately protected token mapping vault and authorised reconstruction**. These are design requirements; this document does not claim that every control is already implemented or independently validated.
 
-## AI-assisted capabilities under development
+## 1. Privacy boundary in the document lifecycle
 
-- **Document reading and OCR:** converting scanned and digital legal documents into text that can be searched and reviewed.
-- **Information extraction:** identifying and organising relevant details such as dates, names, references and events.
-- **Pseudonymisation:** replacing or masking direct identifiers in appropriately authorised processing workflows.
-- **Case analysis:** organising and examining case information to support advocate review.
-- **Human verification:** keeping qualified legal professionals responsible for validating information and deciding how it is used.
+1. An authorised HAKI workflow receives and securely stores the original document.
+2. A trusted processing service extracts text and page-level references; OCR is used for scanned documents where an approved service is configured.
+3. Identifier detection identifies direct identifiers and contextual details that may contribute to re-identification.
+4. A pseudonymisation service replaces or masks identifiers according to the task and risk.
+5. A separate protected vault stores the mapping between original identifiers and case-scoped tokens.
+6. Analytical agents receive only minimum-necessary pseudonymised content and source references.
+7. Agent outputs are checked and stored as draft findings.
+8. An authorised advocate reviews findings and, where necessary, accesses the original source through existing case permissions or a controlled reconstruction service.
 
-## Privacy and security design
+The mapping vault is not an agent tool and must not be included in model context, prompts, logs or ordinary analysis payloads.
 
-HAKI's privacy-preserving approach is built around the following safeguards:
+## 2. Pseudonymisation principles
 
-1. **Purpose limitation:** define the specific purpose for each processing activity.
-2. **Data minimisation:** use only the information required for the task.
-3. **Identifier detection:** identify direct identifiers and consider contextual details that may reveal identity.
-4. **Task-scoped pseudonymisation:** replace or mask identifiers where appropriate for the authorised task.
-5. **Separate identity mapping:** protect any identifier-to-token mapping separately from the pseudonymised material.
-6. **Controlled authorisation:** limit each operation by user, case and purpose.
-7. **Restricted model inputs:** exclude identity mappings, credentials and unnecessary source material from model inputs.
-8. **Output validation:** check structured outputs against the source documents.
-9. **Professional review:** require advocate review before information is used in legal work.
-10. **Lifecycle controls:** define retention, deletion, backup and incident-handling requirements for each processing workflow.
+- **Case-scoped consistency:** the same person or entity should receive a consistent token within the relevant case and authorised processing scope.
+- **Purpose limitation:** tokenisation and masking must be appropriate to the specific analytical task.
+- **Context preservation:** dates, locations, relationships and sequence information should not be indiscriminately removed where they are material to evidence analysis.
+- **Original preservation:** original documents remain unchanged and authoritative.
+- **Separate mapping:** identity mappings are stored separately from pseudonymised text and agent outputs.
+- **Least privilege:** only explicitly authorised services and users may access mappings or request reconstruction.
+- **Traceability:** extracted passages and tokenised content retain stable references to the original document and page or passage.
+- **Honest uncertainty:** OCR and identifier detection can fail; uncertain detections must be flagged and not silently treated as complete.
+- **No anonymity claim:** pseudonymisation reduces direct identification but does not eliminate re-identification risk.
 
-Pseudonymisation replaces direct personal identifiers with reference codes, but other details in a case may still reveal a person's identity. Any information linking those codes to actual clients must remain securely protected and accessible only to authorised personnel.
+## 3. Identifier detection
 
-## Risks to manage
+Detection should consider names and aliases, national identity/passport numbers, phone numbers, email addresses, physical and postal addresses, dates of birth, case/file/occurrence-book references, vehicle registrations, institutional references, relatives or associates, and combinations of contextual facts.
 
-The design must account for risks including:
+The system should distinguish direct identifiers from contextual identifiers. A date or location may be central to a legal chronology; masking it by default could destroy evidential meaning. Task-specific treatment may include preservation, generalisation, masking or tokenisation, with the choice recorded.
 
-- Identifiers missed during OCR or information extraction.
-- Token collisions or incorrect replacement of identifiers.
-- Re-identification through contextual details.
-- Prompt injection or malicious instructions embedded in documents.
-- Inaccurate extraction or fabricated legal facts.
-- Sensitive information appearing in logs.
-- Disclosure of identity mappings.
-- Information from one case appearing in another case's workflow.
+## 4. Token design and mapping
 
-## Human oversight
+Tokens should be opaque, non-semantic and scoped to a case or processing context. Human-readable labels such as CLIENT_001 and WITNESS_001 are illustrative only; production token generation must avoid predictable identifiers.
 
-AI-supported information is intended to assist legal professionals. It must not independently determine legal rights, guilt, innocence, entitlement to representation or final legal strategy.
+The mapping record should be protected independently from pseudonymised case text. It should include the token, protected original value or secure reference, entity type, case scope, creation metadata and authorised reconstruction policy. It must not be stored in an agent-accessible table or returned by general case-analysis queries.
 
-Advocates remain responsible for reviewing outputs against source documents, applying professional judgement and deciding what information may be used in a matter.
+## 5. Model and service boundary
 
-## Custodial context
+Before content is sent to an AI provider, apply task-specific data minimisation, remove or pseudonymise identifiers as required, assess residual contextual re-identification risk, exclude identity mappings and unnecessary source material, and use approved providers with appropriate contractual, security and data-protection safeguards.
 
-The same privacy principles apply to HAKI's kiosk feasibility work at **Nairobi Industrial Area Prison**. A custodial environment requires additional attention to restricted sessions, confidentiality, physical observation, device controls, scanning workflows, institutional procedures and secure session teardown.
+If pseudonymisation or required safeguards fail, the system must stop or route the task for authorised review. It must not silently fall back to sending unpseudonymised content.
+
+## 6. Secure reconstruction
+
+An authorised advocate may need to interpret a finding in the context of the original record. Reconstruction must occur only through a separate server-side service that confirms case assignment and purpose, resolves only the tokens required, retrieves the original through existing case-level access controls, records the event and does not expose the mapping to agents or ordinary frontend queries.
+
+Where possible, the interface should show the pseudonymised finding alongside a controlled link to the original source passage rather than creating another copy of identifiable content.
+
+## 7. Security controls
+
+Required controls include server-side authorisation, case-level checks, RLS or equivalent data-layer enforcement, private storage, separate mapping permissions, encryption in transit and at rest, managed key access, no privileged keys in frontend code, no sensitive content in logs, prompt-injection protections, cross-case isolation tests, retention/deletion rules and incident response.
+
+## 8. Risks and failure handling
+
+The design must account for OCR errors, missed or incorrectly detected identifiers, token collisions, inconsistent pseudonyms, contextual re-identification, prompt injection, sensitive output leakage, mapping disclosure, cross-case leakage and partial processing.
+
+If a required privacy control fails, downstream external AI processing must not proceed. Partial outputs must be labelled and must not appear complete.
+
+## 9. Custodial context
+
+The same privacy requirements apply when documents enter through an authorised custodial kiosk. Additional controls are needed for shared-device session isolation, physical observation, document scanning, restricted local storage, secure teardown and institutionally agreed procedures.
+
+## 10. Status and validation
+
+The architecture described here is a design specification. Implementation status must be reported accurately in [Platform Status](PLATFORM-STATUS.md). Before real client documents are used for model processing, YOLARA should validate identifier-detection performance, residual re-identification risk, access controls, provider safeguards, retention/deletion behaviour and the full synthetic-data workflow.
