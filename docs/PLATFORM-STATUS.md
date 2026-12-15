@@ -31,8 +31,6 @@ The approach combines privacy-conscious processing, controlled access, source tr
 
 YOLARA is assessing a controlled HAKI kiosk model focused on **Nairobi Industrial Area Prison**. The work considers secure access to legal assistance, restricted sessions, document scanning, device hardening, confidentiality, accessibility, institutional procedures and data-protection safeguards.
 
-This work is at the feasibility and institutional-engagement stage. It is not a claim of a completed pilot, operational prison service or prison-wide deployment. Any testing or implementation is subject to the relevant institutional approvals and agreed procedures.
-
 ## Human oversight and privacy
 
 Human oversight and privacy safeguards are core design considerations for HAKI. Advocates remain responsible for legal judgement and decisions. Any AI-supported information must be reviewed against source material before it is relied upon in legal work.
