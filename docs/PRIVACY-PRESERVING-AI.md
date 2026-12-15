@@ -1,8 +1,8 @@
 # Privacy-preserving AI for legal-document intelligence
 
-HAKI's privacy architecture protects sensitive information across preliminary case assessment and full case intelligence. Legal documents contain names, identity numbers, addresses, contact details, case references, family relationships and sensitive narratives. HAKI separates identifiable source records from the content used for authorised AI analysis while ensuring that advocates receive usable, identity-resolved information.
+HAKI's privacy architecture protects sensitive information across preliminary case assessment and full case intelligence. Legal documents contain names, identity numbers, addresses, contact details, case references, family relationships and sensitive narratives. HAKI separates identifiable source records from content used for authorised AI analysis while ensuring that advocates receive usable, identity-resolved information.
 
-The architecture uses trusted extraction, identifier detection, contextual re-identification assessment, task-scoped pseudonymisation, a separately protected token-mapping vault, privacy validation and controlled identity reconstruction.
+The architecture combines trusted extraction, identifier detection, contextual re-identification assessment, task-scoped pseudonymisation, a separately protected token-mapping vault, privacy validation and controlled identity reconstruction.
 
 ## 1. Privacy across the two-stage lifecycle
 
@@ -35,9 +35,9 @@ Both stages use the same trusted intake and privacy boundary. Their triggers and
 
 Original documents, raw identifiable text and identity mappings remain within the trusted HAKI environment. External AI providers receive only task-specific, privacy-validated pseudonymised content under approved provider, security and data-protection safeguards.
 
-Pseudonymisation does not guarantee anonymity. Contextual details and combinations of facts remain capable of identifying a person. Privacy validation assesses residual risk and limits the content released to each task. If required controls fail or uncertainty exceeds the approved threshold, external processing stops and the material enters an authorised review state.
+Pseudonymisation does not guarantee anonymity. Contextual details and combinations of facts create re-identification risk. Privacy validation assesses residual risk and limits the content released to each task. If required controls fail or uncertainty exceeds the approved threshold, external processing stops and the material enters an authorised review state.
 
-Local or private model processing remains an option for tasks whose risk profile does not support external processing. The same access controls, auditability and human oversight apply.
+Local or private model processing remains available for tasks whose risk profile does not support external processing. The same access controls, auditability and human oversight apply.
 
 ## 3. Pseudonymisation principles
 
@@ -86,7 +86,7 @@ The service confirms advocate assignment, case-level permissions and purpose; re
 
 Stage 1 reconstruction occurs after preliminary source checks and before the case brief reaches the advocate. Stage 2 reconstruction occurs after agent analysis, verification and quality control and before findings reach the advocate-facing Evidence Ledger and workspace.
 
-Agents and external model providers never access the mapping vault or perform identity reconstruction. An unresolved token is flagged for review and is not silently presented as an identified person.
+Agents and external model providers never access the mapping vault or perform identity reconstruction. An unresolved token is flagged for review and is never silently presented as an identified person.
 
 ## 8. Security controls
 
