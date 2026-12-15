@@ -8,7 +8,7 @@
 
 The platform supports client registration and authentication, legal assistance requests, private document uploads, case timelines, client–advocate communication, advocate case workflows and administrative assignment.
 
-YOLARA has reported 200+ legal assistance requests and 40+ cases opened and assigned since October 2026. These are early usage figures, not resolved-case or outcome figures.
+YOLARA has reported 200+ legal assistance requests and 40+ cases opened and assigned since October 2026.
 
 ## AI-assisted legal-document capabilities
 
