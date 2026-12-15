@@ -87,7 +87,7 @@ HAKI's approach is to combine task-specific AI assistance with an evidence ledge
 
 The emerging design uses specialised analytical capabilities supported by non-LLM orchestration, verification and quality-control services. The goal is not to add agents for their own sake, but to make complex analysis more traceable, reviewable and useful in professional workflows.
 
-See the [Evidence Intelligence documentation](docs/evidence-intelligence/) as it is developed.
+See the [Evidence Intelligence documentation](docs/evidence-intelligence/README.md) and the [Public-Interest Technology Thesis](docs/PUBLIC-INTEREST-TECHNOLOGY-THESIS.md).
 
 ## Human agency and responsible use
 
