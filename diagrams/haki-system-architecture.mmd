@@ -1,85 +1,65 @@
 ---
-title: HAKI system architecture
+title: HAKI integrated platform and GPT legal intelligence
 ---
 flowchart TB
-
-    %% HAKI — digital legal assistance, case management and AI development
-
     subgraph ACCESS["1. ACCESS TO HAKI"]
         direction LR
-        CLIENT["Person seeking<br/>legal assistance"]
+        CLIENT["Person seeking legal assistance"]
         ADVOCATE["Legal advocate"]
         ADMIN["Authorised administrator"]
-        KIOSK["Custodial kiosk<br/>feasibility at Nairobi<br/>Industrial Area Prison"]
+        KIOSK["Custodial kiosk feasibility"]
     end
-
-    subgraph PLATFORM["2. HAKI DIGITAL PLATFORM"]
-        direction TB
+    subgraph PLATFORM["2. HAKI DIGITAL PLATFORM — OPERATIONAL"]
         PORTAL["Secure web platform"]
-        INTAKE["Legal assistance<br/>request and intake"]
-        CASES["Case records<br/>and case timelines"]
-        DOCS["Private case documents"]
-        WORKSPACE["Advocate workspace<br/>and case management"]
-        ADMINOPS["Case assignment<br/>and operational oversight"]
-
-        PORTAL --> INTAKE
-        INTAKE --> CASES
+        INTAKE["Legal assistance request and intake"]
+        CASES["Case records and timelines"]
+        DOCS["Private original case documents"]
+        WORKSPACE["Advocate workspace"]
+        ADMINOPS["Case allocation and oversight"]
+        PORTAL --> INTAKE --> CASES
         CASES --> DOCS
         CASES --> WORKSPACE
         WORKSPACE --> ADMINOPS
     end
-
     CLIENT --> PORTAL
     ADVOCATE --> WORKSPACE
     ADMIN --> ADMINOPS
-    KIOSK -. "proposed controlled access" .-> PORTAL
-
-    subgraph AI["3. AI-ASSISTED DOCUMENT WORKFLOW — IN DEVELOPMENT"]
-        direction TB
-        INGEST["Authorised document<br/>selection and validation"]
-        OCR["OCR and text reading"]
-        IDENTIFY["Identify relevant<br/>case information"]
-        PSEUDO["Detect and pseudonymise<br/>identifiers"]
-        ANALYSE["AI-assisted case<br/>analysis"]
-        OUTPUT["Structured information<br/>and draft summaries"]
-
-        INGEST --> OCR
-        OCR --> IDENTIFY
-        IDENTIFY --> PSEUDO
-        PSEUDO --> ANALYSE
-        ANALYSE --> OUTPUT
+    KIOSK -. "feasibility; institutional approval required" .-> PORTAL
+    subgraph TRUST["3. TRUSTED DOCUMENT AND PRIVACY PIPELINE — DEVELOPMENT"]
+        EXTRACT["Document extraction and OCR"]
+        DETECT["Identifier and contextual risk detection"]
+        MASK["Case-scoped pseudonymisation"]
+        VALIDATE["Privacy validation"]
+        HUMAN["Advocate review and explicit approval"]
+        DOCS --> EXTRACT --> DETECT --> MASK --> VALIDATE --> HUMAN
     end
-
-    DOCS -. "only when an AI workflow is authorised" .-> INGEST
-
-    subgraph OVERSIGHT["4. HUMAN REVIEW AND GOVERNANCE"]
-        direction TB
-        REVIEW["Advocate checks outputs<br/>against original documents"]
-        DECISION["Advocate makes<br/>legal decisions"]
-        AUDIT["Access controls,<br/>audit and accountability"]
-        PRIVACY["Privacy, confidentiality<br/>and data-protection safeguards"]
-
-        REVIEW --> DECISION
+    subgraph ENGINE["4. ONE GPT-POWERED LEGAL INTELLIGENCE ENGINE — DEVELOPMENT"]
+        ORCH["AI Intelligence Orchestrator"]
+        D1["Document Intelligence"]
+        D2["Evidence Analysis"]
+        D3["Chronology and Contradiction Analysis"]
+        D4["Kenyan Legal Research"]
+        D5["Adversarial Review"]
+        ORCH --> D1 --> D2 --> D3 --> D4 --> D5
+        HUMAN --> ORCH
     end
-
-    OUTPUT --> REVIEW
-    DOCS --> REVIEW
-    WORKSPACE --> REVIEW
-
+    subgraph CONTROLS["5. INDEPENDENT CONTROLS AND ADVOCATE OUTPUT"]
+        VERIFY["Independent Verification"]
+        QC["Quality Control"]
+        VAULT["Protected identity-mapping vault"]
+        RECON["Separate permission-controlled identity reconstruction"]
+        LEDGER["Identity-resolved Evidence Ledger"]
+        REVIEW["Advocate review and legal decisions"]
+        D5 --> VERIFY --> QC --> RECON --> LEDGER --> REVIEW
+        VAULT -. "server-side authorised lookup only" .-> RECON
+    end
+    subgraph PRINCIPLES["CROSS-CUTTING SAFEGUARDS"]
+        PRIVACY["Privacy, data minimisation and case isolation"]
+        AUDIT["Auditability and least-privilege access"]
+        RIGHTS["Human agency; no AI decisions on liberty or rights"]
+    end
+    PRIVACY -.-> TRUST
+    PRIVACY -.-> ENGINE
     AUDIT -.-> PLATFORM
-    AUDIT -.-> AI
-    PRIVACY -.-> PLATFORM
-    PRIVACY -.-> AI
-    PRIVACY -.-> OVERSIGHT
-
-    classDef people fill:#EAF4FF,stroke:#3973A8,color:#17324D,stroke-width:1.5px;
-    classDef platform fill:#E8F7EF,stroke:#26945D,color:#123D2A,stroke-width:1.5px;
-    classDef ai fill:#FFF3D9,stroke:#C28A24,color:#563B0A,stroke-width:1.5px;
-    classDef human fill:#F0EAFE,stroke:#7856B8,color:#30204D,stroke-width:1.5px;
-    classDef feasibility fill:#FCE8E8,stroke:#B75A5A,color:#542525,stroke-width:1.5px;
-
-    class CLIENT,ADVOCATE,ADMIN people;
-    class PORTAL,INTAKE,CASES,DOCS,WORKSPACE,ADMINOPS platform;
-    class INGEST,OCR,IDENTIFY,PSEUDO,ANALYSE,OUTPUT ai;
-    class REVIEW,DECISION,AUDIT,PRIVACY human;
-    class KIOSK feasibility;
+    AUDIT -.-> ENGINE
+    RIGHTS -.-> REVIEW
