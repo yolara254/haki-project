@@ -1,54 +1,29 @@
 flowchart TB
-    subgraph INPUT["1. Authorised case material"]
-        A["Advocate selects case documents"]
-        B["Original documents remain the source of truth"]
-        A --> B
-    end
-
-    subgraph AI["2. AI-assisted support — in development"]
-        C["Document reading and OCR"]
-        D["Extract relevant information"]
-        E["Pseudonymise identifying information"]
-        F["Prepare a structured draft summary"]
-        C --> D --> E --> F
-    end
-
-    subgraph REVIEW["3. Mandatory human review"]
-        G["Advocate reviews the draft"]
-        H{"Does it accurately reflect the source documents?"}
-        I["Correct, investigate or reject the draft"]
-        J["Advocate verifies relevant details against the originals"]
-        G --> H
-        H -- "No" --> I
-        I --> G
-        H -- "Yes" --> J
-    end
-
-    subgraph DECISION["4. Human decision and accountability"]
-        K["Advocate independently decides what, if anything, to use"]
-        L["Advocate remains responsible for legal advice and case decisions"]
-        M["Only advocate-approved information enters the case workflow"]
-        K --> L --> M
-    end
-
-    B --> C
-    F --> G
-    J --> K
-
-    N["Privacy, access controls and auditability apply throughout"]
-    N -.-> A
-    N -.-> C
-    N -.-> G
-    N -.-> M
-
-    classDef source fill:#E8F1FF,stroke:#3973B9,color:#17365D,stroke-width:1.5px;
-    classDef development fill:#FFF3D6,stroke:#C58A19,color:#664400,stroke-width:1.5px;
-    classDef review fill:#E8F6EC,stroke:#398653,color:#174D2B,stroke-width:1.5px;
-    classDef decision fill:#F0EAFE,stroke:#7956B5,color:#392568,stroke-width:1.5px;
-    classDef safeguard fill:#FCE8E8,stroke:#B94A48,color:#702B2B,stroke-width:1.5px;
-
-    class A,B source;
-    class C,D,E,F development;
-    class G,H,I,J review;
-    class K,L,M decision;
-    class N safeguard;
+    A["Person submits legal-assistance request and original documents"]
+    B["Advocate reviews request and original material"]
+    C{"Advocate authorises detailed processing?"}
+    D["Advocate continues legal assessment"]
+    E["Document extraction and OCR"]
+    F["Identifier and contextual risk detection"]
+    G["Server-side pseudonymisation"]
+    H["Privacy validation"]
+    I["Advocate checks, corrects and approves pseudonymised material"]
+    J{"Validation passed and advocate approved?"}
+    K["Hold for authorised correction"]
+    L["One GPT-powered engine performs five analytical functions"]
+    M["Independent Verification and Quality Control"]
+    N["Separate permission-controlled identity reconstruction"]
+    O["Advocate reviews identity-resolved findings against original sources"]
+    P["Advocate decides what, if anything, to use"]
+    A --> B --> C
+    C -->|No| D
+    C -->|Yes| E --> F --> G --> H
+    H -->|Failed| K
+    H -->|Passed| I --> J
+    J -->|No| K
+    J -->|Yes| L --> M --> N --> O --> P
+    Q["Original documents remain unchanged and authoritative"]
+    Q -.-> B
+    Q -.-> O
+    R["Advocates retain responsibility for legal interpretation, advice, strategy and decisions"]
+    R -.-> P
