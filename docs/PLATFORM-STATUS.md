@@ -23,7 +23,7 @@ YOLARA has started exploring how HAKI kiosks extend the same digital legal-assis
 The technical design and feasibility work cover:
 - Windows 11 Pro locked-down kiosk configuration.
 - Touchscreen access and restricted browser use.
-- Controlled document scanning, with the Epson WorkForce DS-530 II identified as the scanner target.
+- Controlled document scanning through the kiosk's local scanner integration.
 - A local .NET 8 Windows Scanner Bridge design.
 - Session isolation, inactivity handling, sign-out and secure session teardown.
 - Device restrictions, confidentiality, accessibility, connectivity, maintenance and institutional procedures.
