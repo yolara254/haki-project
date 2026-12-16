@@ -75,35 +75,41 @@ Grassroots legal-aid organisations often have to do more with less. A small team
 
 HAKI is developing a privacy-preserving Evidence Intelligence Engine for **authorised advocates and legal professionals**. Its purpose is to help advocates use their time more effectively and strengthen case preparation — not to replace advocates or outsource legal judgement to a machine.
 
-### Stage 1 — Preliminary Case Assessment
+## GPT-powered Legal Intelligence Engine
 
-When a person submits an authorised legal-assistance request and uploads documents, HAKI securely stores the originals and begins trusted extraction, OCR and privacy preparation.
+HAKI is developing one GPT-powered Legal Intelligence Engine for authorised advocates. The same underlying GPT model performs five specialised analytical functions through separate, coordinated processing tasks. This preserves specialist analysis without requiring five independent AI agents.
 
-The new **Case Intake and Assessment Agent** prepares an evidence-linked brief explaining what the matter is about: the parties, allegations, procedural history, important dates, urgent issues, missing information and questions requiring clarification. Every factual statement links back to the uploaded document and page or passage.
+### Advocate-led review and privacy approval
 
-Sensitive information is protected before external AI processing. The preliminary assessment uses task-scoped pseudonymised content that has passed privacy validation. HAKI reconstructs identities through a separate protected server-side service before the brief reaches the advocate. The advocate sees actual names and identities, not pseudonyms.
+A person seeking assistance submits a request and relevant documents through HAKI. HAKI securely stores the original documents unchanged. An advocate first reviews the request and original material, assesses the matter and authorises detailed AI-assisted processing.
 
-The advocate reviews the brief and decides whether to accept representation, request further information, decline or refer the matter. Urgent issues are surfaced immediately.
+Once authorised, HAKI uses document-processing services—not an AI agent—to extract text from digital documents and OCR scanned pages. This makes the contents searchable and machine-readable while preserving document and page references. Extraction and OCR do not themselves perform legal analysis.
 
-### Stage 2 — Full Case Processing
+A dedicated server-side privacy pipeline identifies direct identifiers and contextual details that could expose identity, then replaces identifying information with consistent, case-scoped pseudonymous references. The identity mapping is stored separately in a protected server-side vault.
 
-When an advocate accepts representation, the advocate starts detailed analysis using a dedicated **Full Case Processing** control in the advocate workspace.
+HAKI validates the pseudonymised material and presents it to the advocate. The advocate checks proposed replacements and contextual risks, corrects issues and explicitly approves the material before external AI processing. If validation or approval is incomplete, external AI processing does not proceed.
 
-HAKI prepares case-scoped pseudonymisation and a privacy review. The advocate checks and approves or corrects the proposed pseudonymisation before external analytical processing begins.
+The GPT engine receives only approved pseudonymised text and controlled document/page references needed to ground its analysis. It does not receive original identifiable files or access to the identity-mapping vault. Original records remain authoritative and available to the advocate through HAKI's controlled access and source-reference workflow.
 
-The five specialised agents then analyse the approved pseudonymised material:
+### Five specialised analytical functions
 
-1. **Document Intelligence Agent** — classifies documents and structures extracted information.
-2. **Evidence Analyst Agent** — identifies factual propositions and connects them to supporting and contradicting passages.
-3. **Chronology and Contradiction Agent** — builds timelines and identifies inconsistencies across documents and accounts.
-4. **Kenyan Legal Research Agent** — researches relevant Kenyan legislation and judicial authorities with traceable references.
-5. **Adversarial Review Agent** — challenges unsupported assertions, identifies alternative interpretations and surfaces evidential or legal gaps.
+1. **Document Intelligence** — classifies documents, identifies purpose and structure, organises extracted information and locates important passages.
+2. **Evidence Analysis** — examines factual propositions, evidential relevance, supporting and contradicting material, evidentiary gaps and matters requiring investigation.
+3. **Chronology and Contradiction Analysis** — constructs source-linked timelines and identifies inconsistent accounts, dates, sequences and unresolved differences.
+4. **Kenyan Legal Research** — researches relevant Kenyan legislation, case law and legal principles using appropriate legal sources, with references for advocate inspection.
+5. **Adversarial Review** — tests arguments, identifies unsupported assertions, examines alternative interpretations and surfaces evidential or legal weaknesses.
 
-The Intelligence Orchestrator coordinates the work. Independent Verification and Quality Control check source references, quotations, dates, citations and completeness. Once those checks finish, HAKI automatically reconstructs identities before findings reach the advocate-facing Evidence Ledger and workspace.
+The **AI Intelligence Orchestrator** coordinates tasks, manages structured outputs and carries relevant case context between analytical stages. Independent Verification checks source references, quotations, dates and legal citation metadata where deterministic checks are possible. Quality Control identifies incomplete tasks, missing source links and unresolved failures. These are separate control processes, not additional AI agents.
 
-**Pseudonyms protect identities during AI processing. Advocates work with real names and identities, not pseudonym-only reports.**
+After analysis and verification, a separate permission-controlled server-side service reconstructs identities before the authorised advocate reviews results in the Evidence Ledger and workspace. The advocate receives identity-resolved findings and source references, not pseudonym-only reports.
 
-The ambition is practical: help a small legal-aid team work with greater reach and consistency, so that limited organisational resources do not translate into limited preparation for the people it serves.
+**One GPT Engine. Five Specialised Functions. One Advocate-Led Workflow.**
+
+The advocate establishes the legal context, authorises processing, approves the pseudonymised material and evaluates the results. GPT supports professional preparation; it does not replace legal judgment or decide guilt, innocence, bail, sentencing, detention or other matters affecting liberty or legal rights.
+
+### Development status
+
+The five analytical functions and end-to-end workflow remain in development and require controlled synthetic testing and validation. A configured model or implemented provider adapter does not by itself establish validated legal-intelligence performance.
 
 ## How the three capabilities work together
 
@@ -138,9 +144,9 @@ HAKI combines an operational digital legal-assistance and case-management platfo
 - [Platform and development status](docs/PLATFORM-STATUS.md)
 - [HAKI public profile](docs/HAKI-PUBLIC-PROFILE.md)
 - [Reference architecture](docs/HAKI-REFERENCE-ARCHITECTURE.md)
-- [Automatic document intake and two-stage processing](docs/architecture/AUTOMATIC-DOCUMENT-INGESTION.md)
+- [Advocate-led document processing](docs/architecture/AUTOMATIC-DOCUMENT-INGESTION.md)
 - [Intelligence orchestration](docs/architecture/INTELLIGENCE-ORCHESTRATION.md)
-- [Six agent specifications](docs/agents/AGENT-SPECIFICATIONS.md)
+- [GPT engine and five analytical functions](docs/agents/AGENT-SPECIFICATIONS.md)
 - [Evidence Ledger design](docs/evidence-ledger/EVIDENCE-LEDGER.md)
 - [Pseudonymisation architecture](docs/privacy/PSEUDONYMISATION-ARCHITECTURE.md)
 - [Token mapping vault](docs/privacy/TOKEN-MAPPING-VAULT.md)
