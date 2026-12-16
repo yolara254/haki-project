@@ -10,12 +10,12 @@ These principles apply across HAKI's digital justice platform and legal-intellig
 
 HAKI's central position is that **AI strengthens the capacity of people and institutions to pursue justice while preserving human agency, privacy, evidentiary integrity and accountability.**
 
-## 2. Two-stage intelligence and human agency
+## 2. GPT-powered intelligence and human agency
 
 HAKI separates preliminary case assessment from full case intelligence.
 
-- **Stage 1:** an authorised intake upload starts secure intake, privacy preparation and the Case Intake and Assessment Agent. The identity-resolved preliminary brief supports the advocate's representation decision.
-- **Stage 2:** after accepting representation, the advocate initiates the dedicated **Full Case Processing** control and reviews the proposed pseudonymisation. The five specialised agents begin only after the required privacy approval.
+- **Advocate-led processing:** an advocate reviews the request and original documents, authorises detailed processing and approves the pseudonymised material before external AI analysis.
+- **One GPT engine:** the same underlying model performs five specialised analytical functions through coordinated tasks; these are not five independent AI GPT analytical tasks.
 
 AI supports legal work; it does not assume the responsibilities of an advocate, judicial officer or other authorised decision-maker.
 
