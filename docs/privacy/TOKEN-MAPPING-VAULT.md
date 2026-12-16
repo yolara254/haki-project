@@ -2,11 +2,11 @@
 
 ## Purpose
 
-The token mapping vault stores the protected relationship between original identities and pseudonyms used in task-scoped AI processing. It is a separate trust boundary. It is unavailable to all six specialised agents, ordinary model prompts, general case-analysis queries and public repository artefacts.
+The token mapping vault stores the protected relationship between original identities and pseudonyms used in task-scoped AI processing. It is a separate trust boundary. It is unavailable to the GPT Legal Intelligence Engine, ordinary model prompts, general case-analysis queries and public repository artefacts.
 
 ## Design requirements
 
-- Store mappings separately from extracted text, agent outputs and Evidence Ledger entries.
+- Store mappings separately from extracted text, GPT outputs and Evidence Ledger entries.
 - Use opaque, non-semantic, collision-resistant tokens scoped to a case and approved processing purpose.
 - Protect values with encryption at rest and in transit, with managed key access.
 - Enforce server-side authorisation and least-privilege service identities.
@@ -24,7 +24,7 @@ The final schema follows an audit of HAKI's actual database and storage architec
 
 ## Access model
 
-The orchestrator and all agents receive no mapping-vault access. An authorised reconstruction service resolves only the tokens required for a specific workflow after checking case assignment, role and purpose.
+The orchestrator and GPT analytical tasks receive no mapping-vault access. An authorised reconstruction service resolves only the tokens required for a specific workflow after checking case assignment, role and purpose.
 
 Stage 1 reconstruction occurs after preliminary source checks and before the identity-resolved case brief reaches the advocate.
 
