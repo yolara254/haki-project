@@ -2,40 +2,24 @@
 
 ## Purpose and position
 
-Pseudonymisation protects identities during AI processing in both stages of HAKI's intelligence workflow. It follows trusted document extraction, identifier detection and contextual re-identification assessment. It precedes external analytical processing.
+Pseudonymisation protects personal and sensitive information before authorised content is processed by the GPT-powered Legal Intelligence Engine. It is applied to extracted text; it does not change original documents. Pseudonymisation is not anonymisation and does not eliminate contextual re-identification risk.
 
-Pseudonymisation is not anonymisation. Original identities remain recoverable only through the separately protected mapping vault and controlled server-side reconstruction service. Contextual details remain part of the re-identification risk assessment.
+## Advocate-led processing
 
-## Two-stage processing
-
-### Stage 1 — Preliminary Case Assessment
-
-1. Receive and privately store the original document through an authorised HAKI upload workflow.
-2. Extract text and page/passage references inside the trusted processing boundary.
-3. Detect direct and contextual identifiers.
-4. Assess task purpose and determine which details require tokenisation, masking, generalisation or protected retention.
-5. Generate stable, opaque, case-scoped pseudonyms.
-6. Store identity mappings in the separate protected vault.
-7. Validate identifier coverage, token consistency, contextual disclosure risk and preservation of evidential meaning.
-8. Release only minimum-necessary approved pseudonymised content to the Case Intake and Assessment Agent.
-9. Run source and output checks.
-10. Reconstruct identities server-side before the preliminary brief reaches the authorised advocate.
-
-### Stage 2 — Full Case Processing
-
-1. The advocate accepts representation and initiates the dedicated **Full Case Processing** control.
-2. HAKI prepares case-scoped pseudonymisation across relevant documents.
-3. The system checks direct identifiers, contextual re-identification risk, token consistency and evidential meaning.
-4. HAKI presents the proposed pseudonymisation for advocate review.
-5. The advocate approves or corrects the preparation.
-6. External analytical processing begins only after the required approval.
-7. The five specialised agents receive approved task-scoped pseudonymised content.
-8. Agent outputs retain internal tokens through analysis, verification and quality control.
-9. The reconstruction service resolves identities before findings reach the advocate-facing Evidence Ledger and workspace.
+1. HAKI stores the original document unchanged.
+2. An advocate reviews the request and original material and authorises detailed processing.
+3. Trusted document-processing services extract digital text and OCR scanned pages.
+4. Identifier detection assesses direct identifiers and contextual details that could reveal identity.
+5. A server-side service applies consistent case-scoped pseudonymous references to extracted text.
+6. The token-to-identity mapping is stored separately in the protected server-side vault.
+7. Privacy validation checks identifier coverage, token consistency, contextual disclosure risk and preservation of evidential meaning.
+8. The advocate reviews the prepared content, corrects issues and explicitly approves it before external GPT processing.
+9. If validation or approval is incomplete, external processing remains blocked.
+10. Only approved pseudonymised text and controlled source references are passed to GPT tasks.
 
 ## Identifier categories
 
-Detection covers names and aliases, national identity/passport numbers, phone numbers, email addresses, addresses, dates of birth, unique case references, vehicle registrations, institutional references, relatives and associates, and combinations of contextual facts.
+Detection considers names and aliases, national identity/passport numbers, phone numbers, email addresses, addresses, dates of birth, unique case references, vehicle registrations, institutional references, relatives and associates, and combinations of contextual facts.
 
 ## Context preservation
 
@@ -49,7 +33,7 @@ The selected treatment and policy version are recorded without exposing original
 
 ## Token requirements
 
-Production tokens are opaque, non-semantic, collision-resistant and scoped to the relevant case or processing purpose. Human-readable examples such as CLIENT_001 are illustrative labels, not secure token-generation guidance.
+Production tokens are opaque, non-semantic, collision-resistant and scoped to the case and approved processing purpose. Human-readable examples such as CLIENT_001 are illustrative labels, not secure token-generation guidance.
 
 The same entity resolves consistently within the permitted scope. Cross-case token reuse does not enable linkage between unrelated matters.
 
@@ -59,7 +43,7 @@ If identifier detection, pseudonymisation or privacy validation fails, external 
 
 ## Security boundary
 
-The pseudonymisation service and token vault operate server-side. Agents and model providers have no vault credentials, direct vault access or reconstruction tools. The original source remains in private storage and is accessed under existing case permissions.
+The pseudonymisation service and token vault operate server-side. The GPT engine and model provider have no vault credentials, direct vault access or reconstruction tools. The original source remains in private storage and is accessed under existing case permissions.
 
 ## Validation
 
