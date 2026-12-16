@@ -2,37 +2,27 @@
 
 ## Purpose
 
-Identity reconstruction resolves internal case-scoped pseudonyms to the real identities required for an authorised advocate to understand and use case findings. Pseudonyms are an internal privacy control for AI processing; they are not the identity format of the advocate workspace.
+Identity reconstruction resolves internal case-scoped pseudonyms to the real identities required for an authorised advocate to understand and use case findings. Pseudonyms are an internal privacy control for GPT processing; they are not the identity format of the advocate workspace.
 
-Reconstruction is performed by a separate server-side service. It is not an agent capability and is unavailable to external model providers.
+Reconstruction is performed by a separate server-side service. It is not an AI task or model capability and is unavailable to the GPT engine and external model provider.
 
-## Two-stage reconstruction sequence
+## Advocate-led reconstruction sequence
 
-### Stage 1 — Preliminary Case Assessment
-
-1. An authorised intake upload passes trusted extraction and privacy validation.
-2. The Case Intake and Assessment Agent prepares an evidence-linked preliminary brief using pseudonymised content.
-3. Source and output checks verify the brief's references and structure.
-4. The server verifies the advocate's role, assignment, case permissions and purpose.
-5. The reconstruction service resolves only the tokens needed for the brief using the protected mapping vault.
-6. HAKI presents the preliminary brief with actual names and identities to the authorised advocate.
-7. The reconstruction event is recorded without copying identity values into logs.
-
-### Stage 2 — Full Case Processing
-
-1. The advocate accepts representation and initiates the dedicated **Full Case Processing** control.
-2. The advocate reviews and approves or corrects the proposed pseudonymisation.
-3. The five specialised agents analyse approved pseudonymised content.
-4. Verification and quality control complete.
-5. The server verifies current advocate assignment, role, case permissions and purpose.
-6. The reconstruction service resolves only the tokens required for the findings.
-7. HAKI presents identity-resolved findings in the Evidence Ledger and advocate workspace.
-8. The reconstruction event is recorded.
+1. An advocate reviews the request and original documents and authorises detailed processing.
+2. HAKI extracts text and uses OCR for scanned pages, retaining controlled source references.
+3. A server-side privacy pipeline detects identifiers and contextual risks, pseudonymises the extracted text and validates the result.
+4. The advocate reviews, corrects and explicitly approves the pseudonymised material.
+5. The GPT engine performs five coordinated analytical functions using only approved pseudonymised content and controlled source references.
+6. Independent Verification and Quality Control check outputs.
+7. The server verifies current advocate assignment, role, case permissions and purpose.
+8. The reconstruction service resolves only the tokens required for advocate review.
+9. HAKI presents identity-resolved findings in the Evidence Ledger and advocate workspace.
+10. The reconstruction event is recorded without copying identity values into logs.
 
 ## Controls
 
 - No direct vault access from the browser.
-- No vault access for any AI agent or external model provider.
+- No vault access for the GPT engine or external model provider.
 - No unrestricted bulk resolution.
 - Case-level authorisation on every request.
 - Purpose-bound reconstruction and minimum-token resolution.
@@ -45,7 +35,7 @@ Reconstruction is performed by a separate server-side service. It is not an agen
 
 ## Advocate experience
 
-The advocate-facing brief, Evidence Ledger and analysis reports display actual names and identities, subject to case permissions. The interface preserves source-document and page/passage references and distinguishes evidence, allegation, inference, uncertainty and verification status.
+The advocate-facing Evidence Ledger and analysis reports display actual names and identities, subject to case permissions. The interface preserves source-document and page/passage references and distinguishes evidence, allegation, inference, uncertainty and verification status.
 
 The advocate does not decode pseudonyms or work from pseudonym-only findings. Original documents remain available through the existing private-storage access path.
 
