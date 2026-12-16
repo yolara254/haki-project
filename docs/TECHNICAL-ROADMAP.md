@@ -1,19 +1,14 @@
 # HAKI technical roadmap
+
 ## Integrated digital justice infrastructure
 
-## Purpose
+**Connecting people to justice. Equipping advocates with intelligence.**
 
-HAKI's roadmap centres on making legal assistance more reachable for people navigating the criminal justice system, including people in custody, while strengthening the capacity of advocates to work with complex case information.
+HAKI is one connected platform: digital access to legal assistance, custodial kiosk feasibility and legal intelligence for advocates. The roadmap is grounded in the barriers people face when they cannot afford transport, live far from a legal-aid office or lose essential wages by taking time away from casual work. Small legal-aid teams also face limited staff, long case files, prison travel and limited research capacity.
 
-The roadmap has three connected delivery areas:
+The digital legal-assistance and case-management platform is operational. Kiosk work remains at feasibility and institutional-engagement stage. The GPT-powered Legal Intelligence Engine and its end-to-end privacy workflow remain in development.
 
-1. **Digital access to legal assistance** — the online service and shared case-management platform through which people seek assistance and advocates manage matters.
-2. **Custodial access through kiosks** — YOLARA's feasibility work to extend the same HAKI legal-assistance service into prisons and correctional facilities, beginning at Nairobi Industrial Area Remand Prison.
-3. **Advocate legal intelligence** — a two-stage, evidence-grounded AI workflow that helps advocates understand potential matters and analyse accepted cases.
-
-Privacy, security, accessibility, institutional engagement and human accountability apply across all three areas. Current implementation maturity is recorded in [Platform Status](PLATFORM-STATUS.md).
-
-## Workstream 1 — Digital access to legal assistance
+## Workstream 1 — Digital access and case management
 
 Continue improving the operational platform connecting people seeking legal assistance with advocates and authorised administrators.
 
@@ -21,211 +16,145 @@ Continue improving the operational platform connecting people seeking legal assi
 - Strengthen case records, timelines, document workflows and case-related communication.
 - Improve advocate workflows for reviewing assigned matters and recording case activity.
 - Improve administrative case allocation and oversight.
-- Improve accessibility, reliability and usability across client and advocate journeys.
-- Gather structured feedback from people using the service and from advocates.
-- Identify barriers that prevent people from completing intake or remaining connected to legal assistance.
+- Improve accessibility, reliability and usability.
+- Gather structured feedback from people using the service and advocates.
 
 **Intended outcome:** a dependable digital environment for requesting, managing and delivering legal assistance.
 
 ## Workstream 2 — Custodial kiosk access
 
-YOLARA has started exploring how HAKI kiosks extend the same digital legal-assistance service into prisons and correctional facilities. Feasibility testing has started at **Nairobi Industrial Area Remand Prison**.
+YOLARA is exploring how HAKI kiosks could extend the same digital legal-assistance service into prisons and correctional facilities. Feasibility and institutional-engagement work concerns Nairobi Industrial Area Remand Prison. No operational kiosk or approved prison-wide deployment is claimed.
 
-### Kiosk access and user journey
 - Define an institutionally acceptable process for authorised kiosk access.
-- Design a simple touchscreen journey for requesting legal assistance and submitting permitted information.
-- Define secure retrieval of an existing matter without exposing another person's information.
-- Define document-scanning workflows and safeguards against misfiling.
-- Agree identity-verification, supervision, confidentiality and communication procedures with relevant authorities.
-- Establish an accessible process for users requiring interface assistance.
+- Design a clear touchscreen journey for requesting legal assistance and submitting permitted information.
+- Validate a locked-down Windows kiosk and restricted browser configuration.
+- Assess controlled scanning and the local scanner integration design.
+- Test session isolation, inactivity handling, sign-out and secure session teardown.
+- Assess confidentiality, accessibility, connectivity, maintenance, support and institutional procedures.
+- Document requirements and evidence needed before any controlled pilot.
 
-### Device and security architecture
-- Validate the Windows 11 Pro locked-down kiosk configuration.
-- Restrict browser access to the intended HAKI service and disable unrelated functions.
-- Validate touchscreen and kiosk hardware.
-- Assess the Epson WorkForce DS-530 II scanner target and local .NET 8 Windows Scanner Bridge design.
-- Test session isolation, inactivity warning and termination, sign-out, storage cleanup and secure return to the entry screen.
-- Assess network reliability, power protection, device maintenance and technical support.
-- Test confidentiality in the physical environment, including screen visibility and document handling.
+**Intended outcome:** a documented, institutionally appropriate pathway for custodial digital access.
 
-### Institutional and operational readiness
-- Map institutional rules and approval requirements.
-- Define responsibilities for access administration, device supervision, support and incident escalation.
-- Agree the permitted user journey and boundaries of use.
-- Conduct controlled testing to identify operational, technical and confidentiality risks.
-- Document feasibility findings and the requirements for any subsequent pilot.
+## Workstream 3 — Shared document and evidence foundation
 
-**Current position:** feasibility testing and institutional engagement. This is not an operational prison service or approved prison-wide deployment.
+Establish the trusted document and provenance model connecting case records to advocate intelligence.
 
-## Workstream 3 — Shared case, document and evidence foundation
-
-Establish the evidence and provenance model connecting legal intelligence to the existing HAKI case-management system.
-
-- Audit existing case and document records before schema changes.
 - Reuse existing case and document identifiers.
-- Define a source-document reference model for document versions, pages and passages.
-- Maintain a source-linked Evidence Ledger.
-- Distinguish source text, extracted information, allegations, inference, advocate annotation and external legal authority.
-- Preserve corrections and review history without changing original source material.
-- Represent unsupported, conflicting and incomplete claims explicitly.
-- Maintain identity-resolved advocate views while keeping internal processing tokens separate.
+- Preserve original documents unchanged.
+- Extract text from digital documents and OCR scanned pages through trusted document-processing services.
+- Preserve page- and passage-level references, extraction method, confidence and review history.
+- Distinguish original source text, extracted text, advocate corrections, AI-generated propositions, external legal authorities and advocate annotations.
+- Maintain an Evidence Ledger in which every analytical claim is traceable to source material.
+- Represent incomplete, conflicting and unsupported information explicitly.
 
-**Intended outcome:** an evidence model in which every analytical claim is inspectable and traceable to its sources.
+**Intended outcome:** reliable document preparation and a source-linked evidence foundation.
 
-## Workstream 4 — Stage 1: Preliminary Case Assessment
+## Workstream 4 — Advocate-led privacy and pseudonymisation
 
-Build the automated preliminary assessment that starts after an authorised intake upload passes trusted intake and privacy preparation.
+Build and validate the privacy gate before any external AI processing.
 
-### Shared secure intake
-- Validate document formats, integrity and processing eligibility.
-- Extract digital text and perform OCR on scanned documents through approved services.
-- Preserve page- and passage-level source references.
-- Detect direct identifiers and contextual re-identification risks.
-- Apply task-scoped pseudonymisation.
-- Validate token consistency, privacy risk and preservation of evidential meaning.
+- Detect direct identifiers and contextual combinations that could reveal identity.
+- Apply consistent case-scoped pseudonymisation to extracted text.
+- Store identity mappings in a separate protected server-side vault.
+- Validate identifier coverage, token consistency, contextual disclosure risk and preservation of evidential meaning.
+- Present proposed pseudonymisation to the advocate for review, correction and explicit approval.
+- Block external AI processing when validation or approval is incomplete.
+- Test cross-case isolation, unknown-name detection, output leakage and secure identity reconstruction.
 - Keep original documents unchanged and authoritative.
-- Block external AI processing when privacy checks fail.
 
-### Case Intake and Assessment Agent
-- Summarise the nature of the matter and apparent legal-assistance need.
-- Identify parties, allegations, charges, claims and issues in the source material.
-- Extract procedural history and important dates.
-- Identify urgent issues, including custody and upcoming court events.
-- Identify missing documents, information and clarification questions.
-- Link every factual statement to the uploaded document and page or passage.
-- Distinguish source-recorded facts, allegations, client-reported information, inference and unresolved questions.
+**Intended outcome:** approved pseudonymised input for controlled AI analysis, with residual privacy risks visible.
 
-### Advocate representation decision
-- Run source checks on the preliminary brief.
-- Reconstruct identities through the protected server-side service before advocate presentation.
-- Present actual names and identities in the advocate workspace.
-- Record accept, request-information, decline or referral decisions.
-- Surface urgent issues immediately, independently of the representation decision.
-- Apply YOLARA's approved retention, deletion and referral procedures to declined or referred matters.
+## Workstream 5 — GPT-powered Legal Intelligence Engine
 
-**Intended outcome:** an accurate, source-linked and identity-resolved preliminary brief that helps an advocate make an informed representation decision.
+Build one GPT-powered engine that performs five specialised analytical functions through separate, coordinated tasks. Do not implement five independent AI agents solely to represent these functions.
 
-## Workstream 5 — Stage 2: Full Case Processing
+### Five analytical functions
 
-Build the advocate-initiated full analysis workflow for accepted matters.
+1. **Document Intelligence** — classify documents, identify purpose and structure, organise extracted information and locate relevant passages.
+2. **Evidence Analysis** — identify candidate propositions and supporting or contradicting passages, evidentiary gaps and follow-up questions.
+3. **Chronology and Contradiction Analysis** — construct source-linked timelines and identify unresolved inconsistencies.
+4. **Kenyan Legal Research** — research relevant Kenyan law and judicial authorities using appropriate sources and traceable references.
+5. **Adversarial Review** — test arguments, surface unsupported assertions, alternative interpretations and evidential or legal weaknesses.
 
-### Advocate control and privacy review
-- Record acceptance of representation.
-- Provide a dedicated **Full Case Processing** control in the advocate workspace.
-- Prepare case-scoped pseudonymisation and contextual re-identification assessment.
-- Check token consistency across relevant documents and relationships.
-- Preserve evidential meaning while limiting identity exposure.
-- Present the pseudonymisation review to the advocate.
-- Record approval or correction before external analytical processing.
-- Re-run affected privacy checks after corrections.
+### Orchestration and controls
 
-### Five specialised agents
-1. **Document Intelligence Agent** — classifies documents and structures extracted information with source references.
-2. **Evidence Analyst Agent** — creates candidate propositions and links them to supporting or contradicting material.
-3. **Chronology and Contradiction Agent** — organises events and identifies inconsistencies for investigation.
-4. **Kenyan Legal Research Agent** — retrieves legislation and judicial authorities from identified legal sources and records verifiable references.
-5. **Adversarial Review Agent** — challenges preliminary analysis, identifies gaps and presents alternative interpretations.
+- Coordinate tasks through the AI Intelligence Orchestrator.
+- Pass only minimum-necessary, approved pseudonymised context between tasks.
+- Preserve structured outputs, case isolation, task dependencies and processing versions.
+- Run independent verification of quotations, page references, dates and citation metadata where deterministic checks are possible.
+- Apply quality control for completeness, missing source links and unresolved failures.
+- Reconstruct identities through a separate permission-controlled server-side service only after analysis and verification and before advocate presentation.
+- Keep all outputs as drafts for advocate review.
 
-The Intelligence Orchestrator manages dependencies, minimum-necessary context, asynchronous jobs, case isolation and recovery. Agents receive only approved task-scoped pseudonymised content and never access the identity-mapping vault.
+**Intended outcome:** source-grounded analytical support without multiplying independent model agents or transferring legal judgment to AI.
 
-### Verification, quality control and identity reconstruction
-- Verify quotations against source text.
-- Check document, page and passage references.
-- Validate dates, chronology ordering and arithmetic where deterministic checks are possible.
-- Validate legal citation structure and retrieve cited authorities from identified sources.
-- Flag missing citations, unsupported claims and inconsistent source references.
-- Distinguish passed, failed and incomplete checks.
-- Prevent incomplete analysis from appearing complete.
-- Reconstruct identities automatically after analysis, verification and quality control.
-- Present real names and identities in the advocate-facing Evidence Ledger and workspace.
+## Workstream 6 — Evidence Ledger and advocate workspace
 
-**Intended outcome:** advocate-facing analytical assistance with source-linked findings, identity-resolved information, visible uncertainty and professional oversight.
-
-## Workstream 6 — Evidence Ledger and advocate review
-
-Develop the Evidence Ledger as the shared provenance record for both stages.
-
-- Maintain a Preliminary Evidence View for representation assessment.
-- Maintain a Full Case Evidence Ledger for accepted matters.
 - Link every proposition to source documents, versions, pages and passages.
 - Preserve supporting and contradicting material.
-- Record chronology, legal research, adversarial review and verification results.
-- Retain internal pseudonymous tokens while presenting identity-resolved information to authorised advocates.
+- Record chronology, legal research, adversarial observations and verification results.
+- Distinguish source statements, allegations, inference, AI analysis and advocate conclusions.
 - Preserve versions, corrections and review history.
 - Display incomplete extraction, unresolved contradictions and failed checks.
-- Keep internal advocate analysis and legal strategy inaccessible to clients unless explicitly approved for client-facing release.
+- Present identity-resolved findings only to authorised advocates.
+- Keep advocate analysis and legal strategy separate from client-facing information unless explicitly approved for release.
 
-**Intended outcome:** one traceable evidence environment connecting intake, analysis and professional review.
+**Intended outcome:** one traceable evidence environment connecting document preparation, AI analysis and professional review.
 
 ## Workstream 7 — Privacy, security, accessibility and governance
 
-Treat privacy and security as continuous requirements across digital access, custodial kiosks and advocate intelligence.
-
-- Audit authentication, role design, database permissions and row-level security.
-- Confirm private storage, signed access patterns and document lifecycle controls.
+- Test authentication, role design, database permissions and row-level security.
+- Validate private storage, source integrity and document lifecycle controls.
 - Threat-model prompt injection, contextual re-identification, sensitive logging and cross-case leakage.
-- Protect identity-to-token mappings separately from pseudonymised material.
-- Define retention and deletion for extracted text, intermediate outputs, embeddings and reports.
-- Threat-model shared-device risks, shoulder-surfing, session persistence, unauthorised peripherals and physical access.
+- Protect identity mappings separately from pseudonymised material.
+- Define retention and deletion for extracted text, intermediate outputs and reports.
 - Define incident handling, backup and recovery procedures.
-- Document data-protection responsibilities and lawful basis and purpose for each processing activity.
-- Test denial cases and unauthorised access alongside successful workflows.
-- Assess usability and accessibility with intended users and stakeholders.
+- Document data-protection responsibilities, lawful basis and purpose for each processing activity.
+- Test shared-device risks and kiosk session controls before custodial use.
+- Involve affected communities, advocates and institutional stakeholders.
 
-**Intended outcome:** a defensible, usable and context-appropriate system across online, custodial and advocate workflows.
+**Intended outcome:** a defensible and usable system across online, custodial and advocate workflows.
 
 ## Workstream 8 — Evaluation with advocates and affected communities
 
-Evaluate HAKI against the needs of people seeking legal assistance and the professionals serving them.
+Use synthetic Kenyan criminal-case files and controlled scenarios before any real-client AI processing.
 
-- Begin AI evaluation with synthetic case files and controlled test scenarios.
-- Define measures for intake completion, usability, document submission, case communication and service accessibility.
-- Assess kiosk usability, scanning reliability, session isolation, confidentiality, connectivity and support requirements in controlled conditions.
-- Define task-specific measures for preliminary assessment, extraction, source attribution, chronology, contradiction detection and legal research.
-- Measure unsupported claims, missed information, false positives, citation errors and failure rates.
-- Involve practising advocates in usability and usefulness assessment.
-- Seek feedback from people affected by the legal-assistance process and relevant custodial stakeholders.
-- Document limitations, incidents, corrections and design changes.
-- Use live case information or conduct custodial testing only after the required legal, ethical, security and institutional approvals.
+- Measure extraction completeness and OCR limitations.
+- Evaluate identifier detection, pseudonymisation leakage and contextual re-identification risk.
+- Measure each analytical function separately: document classification, proposition/source-link accuracy, chronology and contradiction quality, legal citation validity and adversarial issue detection.
+- Record false positives, missed information, unsupported assertions, citation errors and task failure rates.
+- Evaluate source attribution and completeness of the Evidence Ledger.
+- Involve practising advocates in assessing usefulness, correctness and review burden.
+- Document limitations, corrections and design changes.
+- Publish reproducible test instructions and aggregate results where safe.
+- Use live case information or conduct custodial testing only after required legal, ethical, security and institutional approvals.
 
-**Intended outcome:** documented evidence about access, usability, kiosk feasibility, AI usefulness, failure modes and required safeguards.
+**Intended outcome:** measured evidence about access, usability, privacy protection, analytical usefulness and failure modes.
 
 ## Indicative 12-month development ambition
 
 | Period | Focus | Intended milestone |
 |---|---|---|
-| Months 1–2 | User and advocate discovery; platform, kiosk and security audit | Validated access needs, baseline, threat model and prioritised requirements |
-| Months 3–4 | Digital access improvements; two-stage intake and representation workflow | Improved intake and Stage 1 synthetic prototype |
-| Months 5–6 | Privacy preparation, identity reconstruction and shared evidence model | Tested privacy gate and identity-resolved preliminary brief |
-| Months 7–8 | Full Case Processing control and five-agent prototypes | Advocate-approved pseudonymisation and Stage 2 synthetic workflow |
-| Months 9–10 | Verification, quality control and kiosk feasibility validation | Advocate-reviewable analysis and documented kiosk findings |
-| Months 11–12 | Integrated evaluation across user, kiosk and advocate workflows | Evaluation report, security findings, architecture and next-stage decision |
+| Months 1–2 | Platform, access and security review | Validated user needs, threat model and baseline |
+| Months 3–4 | Document extraction and evidence foundation | Synthetic document-processing workflow |
+| Months 5–6 | Pseudonymisation and advocate approval | Tested privacy gate and identity-mapping controls |
+| Months 7–8 | GPT engine and five analytical functions | Coordinated synthetic analysis workflow |
+| Months 9–10 | Verification, quality control and Evidence Ledger | Source-grounded advocate-reviewable outputs |
+| Months 11–12 | User, advocate and security evaluation | Evaluation report and next-stage decision |
 
-The sequence is revised based on evidence, resourcing, partner participation, institutional engagement and evaluation findings. Access, privacy, security and stakeholder feedback remain continuous workstreams.
+The sequence depends on evidence, resourcing, partner participation, institutional engagement and evaluation findings. Privacy, access, security and stakeholder feedback remain continuous workstreams.
 
 ## Intended public-interest outputs
 
-Subject to safety review and appropriate licensing, intended outputs include:
-- A documented model connecting digital legal assistance with custodial access.
-- Kiosk security and session-management design guidance.
-- A reference architecture for integrated digital justice and privacy-preserving legal intelligence.
-- A two-stage case-intelligence workflow specification.
-- An evidence-ledger and source-provenance model.
-- Reusable evaluation methods and synthetic test cases.
-- Technical documentation on verification, case isolation and human review.
-- Publicly documented lessons about access barriers, custodial technology and the limits and risks of AI in legal workflows.
-- Reusable software components where release is safe, lawful and technically appropriate.
-
-The public repository is a project showcase and documentation space, not the production application codebase. Publication of documentation does not imply that production code or sensitive operational details are open source.
+Subject to safety review and appropriate licensing, intended outputs include reusable architecture, a documented privacy gate, an evidence provenance model, synthetic test cases, evaluation methods, technical documentation and lessons about access barriers and responsible AI in criminal legal workflows.
 
 ## Delivery principles
 
-- Keep access to justice as the organising purpose of HAKI.
+- Keep access to justice as the organising purpose.
 - Preserve the existing HAKI application; do not rebuild it as separate products.
 - Treat custodial kiosks as a core access workstream.
-- Audit the actual implementation before database or application changes.
-- Make changes incrementally and keep them backward-compatible.
-- Preserve existing access controls and row-level security.
-- Use synthetic data for early AI development and evaluation.
-- Do not claim accuracy, impact, kiosk operation or institutional approval without documented evidence.
-- Keep advocates responsible for professional judgement and legal decisions.
+- Use one GPT-powered engine with five specialised analytical functions.
+- Keep legal judgment and decisions with advocates.
+- Use synthetic data for development and evaluation.
+- Do not claim accuracy, impact, kiosk operation, institutional approval or validated AI performance without documented evidence.
+- Preserve access controls, case isolation and privacy safeguards.
