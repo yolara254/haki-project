@@ -32,38 +32,19 @@ The work remains at feasibility and institutional-engagement stage. This status 
 
 The kiosk work is a core access-to-justice workstream. It extends the same HAKI legal-assistance service into a controlled custodial access environment.
 
-## 3. Two-stage AI-assisted legal intelligence
+## 3. GPT-powered legal intelligence
 
-**Development status: Architecture defined; implementation and validation in development**
+**Development status: Engine and workflow defined; implementation and end-to-end validation in development**
 
-HAKI separates preliminary understanding of a potential matter from full case intelligence after an advocate accepts representation.
+HAKI is developing one GPT-powered Legal Intelligence Engine for advocates. The same underlying GPT model performs five specialised analytical functions through separate, coordinated tasks: Document Intelligence, Evidence Analysis, Chronology and Contradiction Analysis, Kenyan Legal Research, and Adversarial Review.
 
-### Stage 1 — Preliminary Case Assessment
+The workflow is advocate-led. An advocate reviews the request and original documents, assesses the matter and authorises detailed processing. HAKI extracts digital text and performs OCR on scanned pages, then applies server-side identifier detection, contextual risk assessment, pseudonymisation and privacy validation. The advocate reviews, corrects and approves the proposed pseudonymised material before external AI processing. A failed check or missing approval blocks external processing.
 
-An authorised intake upload starts secure document intake, extraction, OCR, identifier detection, contextual re-identification assessment, pseudonymisation and privacy validation.
+The AI Intelligence Orchestrator coordinates the five functions. Independent Verification checks source references, quotations, dates and legal citation metadata where deterministic checks are possible. Quality Control checks completeness and unresolved failures. A separate permission-controlled server-side service reconstructs identities after analysis and checks and before advocate presentation.
 
-The **Case Intake and Assessment Agent** prepares an evidence-linked preliminary brief covering the nature of the matter, parties, allegations, procedural history, important dates, urgent issues, missing information and questions requiring clarification.
+The GPT engine receives approved pseudonymised text and controlled source references—not original identifiable files or the identity-mapping vault. Original documents remain unchanged and authoritative.
 
-The brief undergoes source checks and controlled server-side identity reconstruction before it reaches the authorised advocate. The advocate sees real names and identities and records the representation decision: accept, request more information, decline or refer.
-
-Stage 1 is specified in the architecture. The complete automated pipeline and end-to-end validation remain in development.
-
-### Stage 2 — Full Case Processing
-
-After accepting representation, the advocate initiates full analysis through a dedicated **Full Case Processing** control in the advocate workspace.
-
-HAKI prepares case-scoped pseudonymisation and contextual risk checks, then presents the privacy review to the advocate. External analytical processing begins only after the required approval.
-
-Five specialised agents then process approved task-scoped pseudonymised content:
-1. Document Intelligence Agent.
-2. Evidence Analyst Agent.
-3. Chronology and Contradiction Agent.
-4. Kenyan Legal Research Agent.
-5. Adversarial Review Agent.
-
-The Intelligence Orchestrator coordinates agent dependencies. The Verification Engine checks deterministic source and citation properties. The Quality Control Engine checks completeness and unresolved failures. HAKI reconstructs identities through a separate protected server-side service after analysis, verification and quality control and before findings reach the advocate-facing Evidence Ledger and workspace.
-
-Stage 2, the five-agent workflow, the privacy review gate and automatic identity reconstruction are specified in the architecture. Implementation and end-to-end validation remain in development.
+The five analytical functions, orchestration, privacy approval workflow and end-to-end identity reconstruction are defined in the architecture. Implementation and end-to-end validation remain in development. A configured model or provider adapter does not establish validated legal-intelligence performance.
 
 ## 4. Trust, privacy and human oversight
 
@@ -81,7 +62,5 @@ Advocates retain responsibility for legal judgement and decisions. AI does not a
 |---|---|---|
 | Digital legal assistance and case management | Operational | The online platform supports legal-assistance and case-management workflows. |
 | Custodial kiosk access | Feasibility testing and institutional engagement | Kiosk feasibility work has started at Nairobi Industrial Area Remand Prison; no operational prison deployment is claimed. |
-| Stage 1 preliminary case assessment | Architecture defined; implementation in development | Upload-triggered privacy preparation, preliminary agent assessment, source checks and identity-resolved advocate brief are specified. |
-| Stage 2 full case processing | Architecture defined; implementation in development | Advocate initiation, pseudonymisation review, five-agent analysis, verification, quality control and identity reconstruction are specified. |
-| Six specialised agent roles | Specified; implementation and validation in development | One Case Intake and Assessment Agent and five full-analysis agents are defined. |
+| Five specialised analytical functions | Specified; implementation and validation in development | One GPT-powered engine performs five coordinated analytical tasks; these are not five independent AI agents. |
 | Trust, privacy and security | Cross-cutting architecture and ongoing validation | Safeguards cover both intelligence stages and all platform access channels. |
