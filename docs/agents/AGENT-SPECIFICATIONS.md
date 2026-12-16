@@ -1,107 +1,113 @@
-# HAKI Evidence Intelligence Agent Specifications
+# HAKI GPT Legal Intelligence Engine — analytical function specifications
 
-## Agent architecture and status
+## Purpose and status
 
-HAKI's two-stage intelligence architecture uses **six specialised agent roles**:
+HAKI uses one GPT-powered Legal Intelligence Engine. The same underlying GPT model performs five specialised analytical functions through separately instructed, coordinated processing tasks. The functions are not five independent AI agents and do not require separate model instances.
 
-- One Case Intake and Assessment Agent for Stage 1.
-- Five specialised analytical agents for Stage 2.
+The specifications define task responsibilities, expected outputs and dependencies. They do not imply that the end-to-end engine is operational. Implementation and validation remain in development.
 
-The specifications define the system's agent architecture. Agent implementation and end-to-end validation remain in development. Synthetic case material is used for testing before reliance in legal workflows.
+## Advocate-led release gate
 
-## Stage 1 — Case Intake and Assessment Agent
+An advocate reviews the request and original documents, assesses the matter and authorises detailed processing. HAKI performs text extraction and OCR, identifier detection, contextual risk assessment, pseudonymisation and privacy validation. The advocate checks and approves or corrects the pseudonymised material. External AI processing remains blocked until validation and explicit advocate approval are complete.
 
-**Trigger:** an authorised intake document upload after secure extraction, identifier detection, pseudonymisation and privacy validation.
+The engine receives only approved pseudonymised text and controlled source references. It has no access to original identifiable files or the protected identity-mapping vault.
 
-**Purpose:** prepare an evidence-linked preliminary brief that helps an advocate understand a potential matter before deciding whether to accept representation.
+## Five analytical functions
+
+### 1. Document Intelligence
+
+**Purpose:** Understand and organise extracted, pseudonymised case-document content.
 
 **Responsibilities:**
-- Summarise the nature of the matter and apparent legal-assistance need.
-- Identify parties and entities using internal case-scoped tokens.
-- Extract allegations, charges, claims and issues stated in uploaded documents.
-- Summarise procedural history and important dates.
-- Identify urgent matters, including custody-related concerns and upcoming court events.
-- Identify missing documents and information.
-- Flag inconsistencies, unclear passages and questions requiring clarification.
-- Link every factual statement to the source document and page or passage.
-- Distinguish source-recorded facts, allegations, client-reported information, inference and unresolved questions.
-- Report OCR limitations, uncertainty and incomplete inputs.
+- Classify document type and likely purpose.
+- Identify structure, sections, parties by pseudonymous reference and procedural details.
+- Organise extracted information and locate relevant passages.
+- Identify unreadable, incomplete or ambiguous extracted text.
+- Preserve page and passage references.
+- Distinguish document content from allegations, submissions, observations and other statement types.
 
-**Output:** structured preliminary case brief, source-linked facts and allegations, procedural timeline, urgency flags, missing-information list, clarification questions, uncertainty and processing status.
+**Output:** Structured document inventory, classifications, relevant passages, extraction limitations and source references.
 
-**Boundary:** this agent does not decide whether representation is accepted, determine guilt or innocence, recommend a legal outcome, or make decisions about bail, liberty or legal rights. Its output undergoes source checks and server-side identity reconstruction before presentation to the authorised advocate.
+### 2. Evidence Analysis
 
-## Stage 2 — Five specialised analytical agents
+**Purpose:** Identify candidate factual propositions and their evidential support.
 
-Stage 2 begins only after an advocate accepts representation, selects the dedicated **Full Case Processing** control and approves the case-scoped pseudonymisation review.
+**Responsibilities:**
+- Extract candidate propositions from approved source text.
+- Link each proposition to supporting and contradicting passages.
+- Distinguish allegations, witness accounts, documentary content, expert opinion and inference.
+- Identify evidential gaps, source limitations and matters requiring investigation.
+- Preserve conflicting accounts without silently resolving them.
+- Record uncertainty and provenance.
 
-### 1. Document Intelligence Agent
+**Output:** Source-linked proposition register, supporting and contradicting material, gaps and follow-up questions.
 
-**Purpose:** classify and structure documents after secure ingestion and trusted extraction.
+### 3. Chronology and Contradiction Analysis
 
-**Responsibilities:** document classification; extraction quality assessment; candidate entity and event identification; paragraph and passage segmentation; duplicate detection; page-level traceability; unreadable or missing-page flags.
+**Purpose:** Organise events and identify unresolved differences across the case material.
 
-**Output:** document type, metadata, extracted passage references, candidate entities, dates and events, extraction confidence, warnings and processing status.
+**Responsibilities:**
+- Construct a chronology using source-supported dates and permitted date transformations.
+- Link events to source documents and page or passage references.
+- Identify inconsistent dates, sequences, accounts and descriptions.
+- Distinguish genuine contradictions from differences that may be explained by context.
+- Flag uncertain, missing or relative dates for advocate review.
+- Never silently select one conflicting version as true.
 
-### 2. Evidence Analyst Agent
+**Output:** Source-linked timeline, contradiction register, unresolved sequence issues and questions for investigation.
 
-**Purpose:** create candidate evidence entries from source material.
+### 4. Kenyan Legal Research
 
-**Responsibilities:** identify factual assertions; distinguish allegations, observations, opinions and documentary content; identify people and sources through internal pseudonymous references; identify supporting and contradicting passages; flag missing corroboration and evidential gaps.
+**Purpose:** Support advocates with traceable research into applicable Kenyan law.
 
-**Output:** candidate proposition, evidence category, source references, related tokenised entities, evidential significance, supporting/contradicting links, uncertainty and review status.
+**Responsibilities:**
+- Identify legal issues arising from the advocate-approved case context.
+- Research relevant constitutional provisions, statutes, regulations and judicial decisions.
+- Record court, case name, citation, date, proposition and source location where available.
+- Distinguish binding authority, persuasive authority, legislation and secondary commentary.
+- Identify contrary, limiting or subsequent authority.
+- Flag unavailable, incomplete or unverified citations.
+- Never present model recollection as verified legal research.
 
-### 3. Chronology and Contradiction Agent
+**Output:** Research memorandum with legal issues, authorities, propositions, source references, contrary authority and verification status.
 
-**Purpose:** organise events and compare accounts without silently resolving differences.
+### 5. Adversarial Review
 
-**Responsibilities:** extract and normalise dates; create a source-linked timeline; compare accounts across documents; identify date, sequence, attribution and factual inconsistencies; distinguish exact, approximate, reported, inferred and missing dates.
+**Purpose:** Challenge the developing analysis and identify weaknesses before the advocate relies on it.
 
-**Output:** timeline events, contradiction candidates, paired source passages, possible explanations labelled as hypotheses, significance and review status.
+**Responsibilities:**
+- Identify unsupported or overstated propositions.
+- Test alternative interpretations and plausible opposing arguments.
+- Identify evidential, procedural and legal gaps.
+- Examine source reliability, inconsistencies and assumptions.
+- Identify authorities that qualify or undermine a proposed position.
+- Distinguish confirmed source conflicts from analytical possibilities.
+- Recommend questions for further investigation, not legal decisions.
 
-### 4. Kenyan Legal Research Agent
+**Output:** Adversarial review note identifying weaknesses, alternative interpretations, risks and questions for advocate consideration.
 
-**Purpose:** identify legal issues and retrieve potentially relevant Kenyan legal sources.
+## Orchestration and quality controls
 
-**Responsibilities:** map evidence-related issues to potentially relevant constitutional, statutory, procedural and evidentiary law; retrieve identifiable judgments and legislation; distinguish binding from persuasive authority; identify contrary authority; flag amendments, overruling or currency questions where verifiable.
+The **AI Intelligence Orchestrator** coordinates these functions as a sequence of controlled tasks. It manages dependencies, minimum-necessary task context, structured outputs, case isolation, processing state and recovery. Tasks run concurrently only where their inputs and dependencies permit.
 
-**Preferred sources:** Kenya Law, official legislation and official court materials. Other sources are identified as such.
+Independent Verification checks deterministic properties such as quotations against source text, document/page references, dates, arithmetic and legal citation metadata where possible. Quality Control checks completeness, missing source links, task failures and unresolved verification results. These are control processes, not additional AI agents and not substitutes for human review.
 
-**Output:** issue, authority metadata, court or issuing body, citation/section, date, relevant passage, source URL, relevance explanation, contrary authority and verification status.
+A separate server-side identity reconstruction service resolves pseudonyms only after analysis and verification, following case-level authorisation checks. No analytical task or external model provider receives mapping-vault access.
 
-The agent does not invent a case name, citation, statutory section, quotation or legal principle. A search result or model recollection is not verification.
+## Common output requirements
 
-### 5. Adversarial Review Agent
+Every analytical output must:
+- Identify the task and processing version.
+- Retain document and page/passage source references.
+- Distinguish source material, allegation, inference and model-generated interpretation.
+- Preserve uncertainty, conflicting accounts and missing information.
+- Avoid inventing facts, authorities, quotations or citations.
+- Remain a draft for advocate review.
+- Make incomplete or failed checks visible.
+- Avoid conclusions on guilt, innocence, plea, bail, sentencing, detention or other legal decisions.
 
-**Purpose:** stress-test the emerging analysis.
+## Evaluation requirements
 
-**Responsibilities:** identify unsupported assertions, alternative interpretations, missing evidence, gaps in reasoning, potential opposing arguments, weaknesses in source reliability and legal authorities that undermine a proposed position.
+Use synthetic Kenyan criminal-case files to evaluate each function independently and the full workflow. Record task-level accuracy, source-link precision, missed information, false positives, unsupported assertions, citation validity, failure handling, latency and cost. Include adversarial examples, OCR errors, contextual identity clues and conflicting accounts. Evaluation results and limitations must be published before any claim of validated legal-intelligence performance.
 
-**Output:** issue, affected proposition, supporting source references, possible opposing argument, significance, suggested follow-up, severity and advocate response status.
-
-## Shared agent contract
-
-Every agent:
-- Receives only authorised, task-scoped, pseudonymised inputs.
-- Never accesses the identity-mapping vault.
-- Returns structured output with source document and page/passage references.
-- Distinguishes source content, allegation, inference, hypothesis and suggested investigation.
-- Reports uncertainty, missing inputs and processing limitations.
-- Does not invent facts, quotations, citations or legal authorities.
-- Includes job, agent, prompt and model version metadata.
-- Fails explicitly rather than returning fabricated placeholder results.
-- Treats uploaded documents as untrusted input and resists embedded prompt instructions.
-
-## Identity reconstruction and advocate presentation
-
-Agent outputs retain internal case-scoped tokens. After the applicable source checks, verification and quality-control steps, a separate server-side reconstruction service resolves those tokens through the protected mapping vault.
-
-The preliminary Stage 1 brief is identity-resolved before advocate presentation. Stage 2 findings are identity-resolved after verification and quality control and before they reach the advocate-facing Evidence Ledger and workspace.
-
-Advocates see real names and identities, not pseudonym-only reports. Agents and external model providers never receive the mapping vault.
-
-## Agent coordination and professional boundaries
-
-Agents exchange structured outputs through the Intelligence Orchestrator. They do not directly query unrestricted case tables or each other's private context. The orchestrator supplies minimum-necessary task information and stores outputs with source references.
-
-The agents support advocates. They do not decide guilt, innocence, bail, sentencing, detention, entitlement to representation or other matters affecting liberty or legal rights.
+The advocate remains responsible for professional interpretation, advice, strategy and decisions.
