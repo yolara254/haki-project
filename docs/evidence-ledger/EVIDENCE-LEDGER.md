@@ -4,8 +4,7 @@
 
 The Evidence Ledger is the persistent, source-linked record of information extracted or developed from case documents. It supports two distinct stages:
 
-1. **Preliminary Evidence View:** supports an advocate's decision about whether to accept representation.
-2. **Full Case Evidence Ledger:** supports detailed analysis after representation is accepted and the advocate initiates Full Case Processing.
+The Evidence Ledger supports advocate-led review and detailed analysis after the advocate authorises processing and approves the pseudonymised material.
 
 The ledger distinguishes source material, extracted text, AI-generated propositions, verification results and advocate annotations. Every factual proposition retains a traceable source reference.
 
@@ -13,7 +12,7 @@ The ledger distinguishes source material, extracted text, AI-generated propositi
 
 Internal processing records use case-scoped pseudonymous entity references. The identity-to-token mapping remains in a separate protected vault.
 
-Before the preliminary brief reaches an authorised advocate, HAKI reconstructs identities through a controlled server-side service. For full case analysis, identity reconstruction takes place after agent analysis, verification and quality control and before findings reach the advocate-facing ledger.
+Before the preliminary brief reaches an authorised advocate, HAKI reconstructs identities through a controlled server-side service. For full case analysis, identity reconstruction takes place after GPT analysis, verification and quality control and before findings reach the advocate-facing ledger.
 
 **The advocate-facing Evidence Ledger displays real names and identities, not pseudonyms.** Advocates do not manually decode tokens. Access to identity-resolved findings follows case assignment and role permissions.
 
@@ -31,7 +30,7 @@ Stage 1 records:
 - OCR limitations, uncertainty and unresolved association or privacy issues.
 - Identity-resolved advocate presentation status.
 
-The Case Intake and Assessment Agent prepares the preliminary case brief. The view supports the advocate's representation decision; it does not decide whether representation is accepted.
+The Evidence Ledger presents source-linked case information for authorised advocate review.
 
 ## Full Case Evidence Ledger
 
@@ -49,7 +48,7 @@ The full ledger includes:
 - Advocate annotations, corrections and decisions.
 - Processing history and version relationships.
 
-Agent outputs retain internal pseudonyms until analysis, verification and quality control are complete. HAKI reconstructs identities before the findings are displayed to the advocate.
+GPT-generated outputs retain internal pseudonyms until analysis, verification and quality control are complete. HAKI reconstructs identities before the findings are displayed to the advocate.
 
 ## Evidence entry model
 
@@ -66,7 +65,7 @@ Each entry records:
 - Supporting and contradicting evidence links.
 - Evidential significance and limitations.
 - Origin: extraction, AI analysis, external authority or advocate annotation.
-- Processing, agent, prompt and model version metadata where applicable.
+- Processing, task, prompt and model version metadata where applicable.
 - Verification state.
 - Advocate review state and review history.
 - Identity reconstruction status for the advocate-facing view.
